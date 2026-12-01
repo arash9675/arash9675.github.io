@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM-assisted meta-research extraction · Arash Astanboos</title>
+<title>LLM-assisted meta-research extraction, Arash Astanboos</title>
 <meta name="description" content="metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale to thousands of papers.">
-<meta property="og:title" content="LLM-assisted meta-research extraction · Arash Astanboos">
+<meta property="og:title" content="LLM-assisted meta-research extraction, Arash Astanboos">
 <meta property="og:description" content="metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale to thousands of papers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">AA</span>Arash Astanboos</a>
-  <div style="display:flex;gap:8px;align-items:center">
+  <a class="brand" href="../index.html">Arash Astanboos</a>
+  <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="../index.html#about">About</a>
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#experience">Experience</a>
       <a href="../index.html#skills">Skills</a>
@@ -31,12 +30,12 @@
 <main id="main">
 
 <div class="wrap">
-  <p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+  <p class="crumbs"><a href="../index.html#projects">All projects</a></p>
   <section class="p-hero">
-    <div class="eyebrow">LLM pipeline · Evaluation · Usable security · 10/2026 – 02/2027</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">LLM-assisted meta-research extraction</h1>
+    <p class="p-meta"><span class="p-year">10/2026 – 02/2027</span> LLM pipeline, Evaluation, Usable security</p>
+    <h1>LLM-assisted meta-research extraction</h1>
     <p class="lead">metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale to thousands of papers.</p>
-    <div class="facts"><div class="fact"><small>Context</small><span>Lab, University of Bonn</span></div><div class="fact"><small>Role</small><span>Researcher / developer</span></div><div class="fact"><small>Best result</small><span>88% accuracy · κ 0.71</span></div><div class="fact"><small>Corpus</small><span>10,352 papers, 5 venues</span></div></div>
+    <dl class="facts"><div><dt>Context</dt><dd>Lab, University of Bonn</dd></div><div><dt>Role</dt><dd>Researcher / developer</dd></div><div><dt>Best result</dt><dd>88% accuracy, κ 0.71</dd></div><div><dt>Corpus</dt><dd>10,352 papers, 5 venues</dd></div></dl>
   </section>
   
   <div class="p-layout">
@@ -64,23 +63,23 @@ first pass and checks how far their answers can be trusted.</p>
 coders, and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. Results are written up in LaTeX
 lab reports and an exposé for the lab.</p>
 
-      <h2>Pipeline</h2><div class="gallery "><figure class="shot reveal"><button aria-label="Enlarge: metaex pipeline"><img src="../assets/img/metaex/pipeline.svg" alt="metaex pipeline: From the paper corpus to verified, benchmarked extractions." loading="lazy"></button><figcaption><b>metaex pipeline.</b> From the paper corpus to verified, benchmarked extractions.</figcaption></figure></div>
+      <h2>Pipeline</h2><div class="gallery "><figure class="shot"><button aria-label="Enlarge: metaex pipeline"><img src="../assets/img/metaex/pipeline.svg" alt="metaex pipeline: From the paper corpus to verified, benchmarked extractions." loading="lazy"></button><figcaption><b>metaex pipeline.</b> From the paper corpus to verified, benchmarked extractions.</figcaption></figure></div>
     </article>
     <aside class="p-side">
-      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">Researcher and developer in a university lab. I built the extraction toolkit, designed the benchmark, ran the model comparisons and wrote the lab reports.</p></div>
-      <div class="side-box"><h3>Tools</h3><ul class="chips"><li class="chip">Python</li><li class="chip">Ollama</li><li class="chip">Self-hosted LLMs</li><li class="chip">TypeSafe JEV API</li><li class="chip">SQLite</li><li class="chip">OpenAlex</li><li class="chip">LaTeX</li></ul></div>
-      <div class="side-box"><h3>Links</h3><p class="small muted" style="margin:0">No public repository.</p></div>
+      <div class="role"><h3>My role</h3><p>Researcher and developer in a university lab. I built the extraction toolkit, designed the benchmark, ran the model comparisons and wrote the lab reports.</p></div>
+      <div><h3>Tools</h3><ul class="tool-list"><li>Python</li><li>Ollama</li><li>Self-hosted LLMs</li><li>TypeSafe JEV API</li><li>SQLite</li><li>OpenAlex</li><li>LaTeX</li></ul></div>
+      <div><h3>Links</h3><p class="muted">No public repository.</p></div>
     </aside>
   </div>
   <nav class="next-prev" aria-label="More projects">
-    <a href="gras-dashboard.html">← Forest-map comparison dashboard</a>
-    <a href="termincheck.html">TerminCheck →</a>
+    <a href="gras-dashboard.html"><small>Newer</small>Forest-map comparison dashboard</a>
+    <a href="termincheck.html"><small>Older</small>TerminCheck</a>
   </nav>
 </div>
 </main>
 <footer><div class="wrap">
-  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
-  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+  <span>© <span data-year>2026</span> Arash Astanboos, Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
 </div></footer>
 </body>
 </html>

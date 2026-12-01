@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-hosted AI automation with n8n · Arash Astanboos</title>
+<title>Self-hosted AI automation with n8n, Arash Astanboos</title>
 <meta name="description" content="n8n workflows on my own server: a job-matching pipeline that fetches postings via API and has an LLM score each one against my CV, plus a Telegram-triggered YouTube pipeline.">
-<meta property="og:title" content="Self-hosted AI automation with n8n · Arash Astanboos">
+<meta property="og:title" content="Self-hosted AI automation with n8n, Arash Astanboos">
 <meta property="og:description" content="n8n workflows on my own server: a job-matching pipeline that fetches postings via API and has an LLM score each one against my CV, plus a Telegram-triggered YouTube pipeline.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">AA</span>Arash Astanboos</a>
-  <div style="display:flex;gap:8px;align-items:center">
+  <a class="brand" href="../index.html">Arash Astanboos</a>
+  <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="../index.html#about">About</a>
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#experience">Experience</a>
       <a href="../index.html#skills">Skills</a>
@@ -31,12 +30,12 @@
 <main id="main">
 
 <div class="wrap">
-  <p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+  <p class="crumbs"><a href="../index.html#projects">All projects</a></p>
   <section class="p-hero">
-    <div class="eyebrow">Automation · LLM · APIs · 2026</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Self-hosted AI automation with n8n</h1>
+    <p class="p-meta"><span class="p-year">2026</span> Automation, LLM, APIs</p>
+    <h1>Self-hosted AI automation with n8n</h1>
     <p class="lead">n8n workflows on my own server: a job-matching pipeline that fetches postings via API and has an LLM score each one against my CV, plus a Telegram-triggered YouTube pipeline.</p>
-    <div class="facts"><div class="fact"><small>Type</small><span>Personal project</span></div><div class="fact"><small>Hosting</small><span>VPS with Docker</span></div><div class="fact"><small>LLM</small><span>Gemini API</span></div><div class="fact"><small>Triggers</small><span>Schedule · Telegram</span></div></div>
+    <dl class="facts"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Hosting</dt><dd>VPS with Docker</dd></div><div><dt>LLM</dt><dd>Gemini API</dd></div><div><dt>Triggers</dt><dd>Schedule, Telegram</dd></div></dl>
   </section>
   
   <div class="p-layout">
@@ -51,23 +50,23 @@
 <h2>YouTube content pipeline</h2>
 <p>A Telegram bot starts the upload flow through the YouTube Data API and reports channel metrics back.</p>
 
-      <h2>Workflow</h2><div class="gallery two"><figure class="shot reveal"><button aria-label="Enlarge: n8n editor"><img src="../assets/img/n8n/workflow.webp" alt="n8n editor: Telegram-triggered and scheduled workflows." loading="lazy"></button><figcaption><b>n8n editor.</b> Telegram-triggered and scheduled workflows.</figcaption></figure></div>
+      <h2>Workflow</h2><div class="gallery two"><figure class="shot"><button aria-label="Enlarge: n8n editor"><img src="../assets/img/n8n/workflow.webp" alt="n8n editor: Telegram-triggered and scheduled workflows." loading="lazy"></button><figcaption><b>n8n editor.</b> Telegram-triggered and scheduled workflows.</figcaption></figure></div>
     </article>
     <aside class="p-side">
-      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">Personal project, designed, built and hosted by me.</p></div>
-      <div class="side-box"><h3>Tools</h3><ul class="chips"><li class="chip">n8n</li><li class="chip">JavaScript</li><li class="chip">Gemini API</li><li class="chip">Telegram Bot API</li><li class="chip">YouTube Data API</li><li class="chip">Docker</li></ul></div>
-      <div class="side-box"><h3>Links</h3><a class="btn btn-primary" href="https://github.com/arash9675/n8n-nodes-automation">View code on GitHub</a><p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">github.com/arash9675/n8n-nodes-automation</p></div>
+      <div class="role"><h3>My role</h3><p>Personal project, designed, built and hosted by me.</p></div>
+      <div><h3>Tools</h3><ul class="tool-list"><li>n8n</li><li>JavaScript</li><li>Gemini API</li><li>Telegram Bot API</li><li>YouTube Data API</li><li>Docker</li></ul></div>
+      <div><h3>Links</h3><a class="btn btn-solid" href="https://github.com/arash9675/n8n-nodes-automation">View code on GitHub</a><p class="repo-url">github.com/arash9675/n8n-nodes-automation</p></div>
     </aside>
   </div>
   <nav class="next-prev" aria-label="More projects">
-    <a href="termincheck.html">← TerminCheck</a>
-    <a href="traffic-forecasting.html">Traffic speed forecasting with Graph Transformers →</a>
+    <a href="termincheck.html"><small>Newer</small>TerminCheck</a>
+    <a href="traffic-forecasting.html"><small>Older</small>Traffic speed forecasting with Graph Transformers</a>
   </nav>
 </div>
 </main>
 <footer><div class="wrap">
-  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
-  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+  <span>© <span data-year>2026</span> Arash Astanboos, Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
 </div></footer>
 </body>
 </html>

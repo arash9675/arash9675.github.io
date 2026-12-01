@@ -15,7 +15,7 @@ ROOT = Path(__file__).parent
 
 PERSON = {
     "name": "Arash Astanboos",
-    "title": "AI & Automation · Data Analytics & Dashboards",
+    "title": "AI and automation, data analytics and dashboards",
     "location": "Bonn, Germany",
     "email": "arash.astan@uni-bonn.de",
     "linkedin": "https://linkedin.com/in/arash-astanboos",
@@ -165,7 +165,7 @@ colours and solves quick calculations at the same time. Developed by the team in
 <h2>Introducing Unbound Game Studio</h2>
 <p>The studio's introduction film.</p>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3Qhs7waHnWc" title="Introducing Unbound Game Studio" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-<p class="small"><a href="https://youtu.be/3Qhs7waHnWc">Watch on YouTube →</a></p>
+<p class="small"><a href="https://youtu.be/3Qhs7waHnWc">Watch on YouTube</a></p>
 <h2>Leading the hyper-casual team</h2>
 <p>From 09/2018 I led several hyper-casual projects: I introduced Kanban and Scrum, ran A/B tests on game variants and
 used user metrics to decide which fixes came first.</p>
@@ -277,7 +277,7 @@ short horizons.</p>
     {
         "slug": "repolarity-studio",
         "start": "2020-01",
-        "title": "Murder in Shelter · Repolarity Studio",
+        "title": "Murder in Shelter at Repolarity Studio",
         "kicker": "Game studio · Co-founder · Game design",
         "tags": "games",
         "year": "2020 – 2022",
@@ -420,10 +420,15 @@ CERTS = ["Data Visualisation in Tableau (Great Learning, 2026)", "Data Visualiza
 
 # ---------------------------------------------------------------- templates
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">')
 
 SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 MENU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+
+
+def kick(s):
+    """Kicker strings are stored with middle dots; show them as a plain comma list."""
+    return escape(s.replace(" · ", ", "))
 
 
 def head(title, desc, base):
@@ -436,7 +441,7 @@ def head(title, desc, base):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
 {FONTS}
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <script src="{base}assets/js/main.js"></script>
@@ -444,10 +449,9 @@ def head(title, desc, base):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="{base}index.html"><span class="mark">AA</span>{escape(PERSON['name'])}</a>
-  <div style="display:flex;gap:8px;align-items:center">
+  <a class="brand" href="{base}index.html">{escape(PERSON['name'])}</a>
+  <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="{base}index.html#about">About</a>
       <a href="{base}index.html#projects">Projects</a>
       <a href="{base}index.html#experience">Experience</a>
       <a href="{base}index.html#skills">Skills</a>
@@ -464,8 +468,8 @@ def head(title, desc, base):
 def foot():
     return f"""</main>
 <footer><div class="wrap">
-  <span>© <span data-year>2026</span> {escape(PERSON['name'])} · {escape(PERSON['location'])}</span>
-  <span><a href="{PERSON['github']}">GitHub</a> · <a href="{PERSON['linkedin']}">LinkedIn</a></span>
+  <span>© <span data-year>2026</span> {escape(PERSON['name'])}, {escape(PERSON['location'])}</span>
+  <span><a href="{PERSON['github']}">GitHub</a> <a href="{PERSON['linkedin']}">LinkedIn</a></span>
 </div></footer>
 </body>
 </html>
@@ -474,111 +478,109 @@ def foot():
 
 # Newest first; the featured project leads its year.
 PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
-PERIODS = [("2026", "Now", lambda y: y >= 2026), ("2025", "", lambda y: y == 2025),
-           ("2020 – 2022", "", lambda y: 2020 <= y <= 2024),
-           ("2018 – 2019", "", lambda y: y <= 2019)]
+PERIODS = [("2026", lambda y: y >= 2026), ("2025", lambda y: y == 2025),
+           ("2020–22", lambda y: 2020 <= y <= 2024), ("2018–19", lambda y: y <= 2019)]
 
 
 def placeholder(label, hint):
     return f'<div class="placeholder"><div><strong>{escape(label)}</strong>{escape(hint)}</div></div>'
 
 
-def card(p, base=""):
+def entry(p, base=""):
     pos = f' style="object-position:{p["cover_pos"]}"' if p.get("cover_pos") else ""
-    media = (f'<img src="{base}{p["cover"]}" alt="{escape(p["title"])}" loading="lazy"{pos}>' if p.get("cover")
+    media = (f'<img src="{base}{p["cover"]}" alt="" loading="lazy"{pos}>' if p.get("cover")
              else placeholder(p.get("cover_note", "Image"), "to be added"))
     badge = f'<span class="badge">{escape(p["badge"])}</span>' if p.get("badge") else ""
-    chips = "".join(f'<li class="chip">{escape(s)}</li>' for s in p["stack"][:4])
-    cls = "card reveal featured" if p.get("featured") else "card reveal"
-    return f"""<a class="{cls}" href="{base}projects/{p['slug']}.html" data-tags="{p['tags']}">
-  <div class="card-media">{media}{badge}</div>
-  <div class="card-body">
-    <div class="card-meta"><span>{escape(p['kicker'])}</span><span>{escape(p['year'])}</span></div>
-    <h3>{escape(p['title'])}</h3>
+    tools = ", ".join(escape(s) for s in p["stack"][:4])
+    cls = "entry featured" if p.get("featured") else "entry"
+    return f"""<article class="{cls}">
+  <a class="entry-media" href="{base}projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
+  <div class="entry-body">
+    <p class="entry-meta"><span>{escape(p['year'])}</span>{badge}</p>
+    <h3><a href="{base}projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
+    <p class="entry-kind">{kick(p['kicker'])}</p>
     <p>{escape(p['summary'])}</p>
-    <ul class="chips">{chips}</ul>
-    <span class="card-cta">View project →</span>
+    <p class="entry-tools">{tools}</p>
   </div>
-</a>"""
+</article>"""
 
 
 def index_page():
     groups, jump = [], []
-    for label, note, match in PERIODS:
+    for label, match in PERIODS:
         ps = [p for p in PROJECTS if match(int(p["start"][:4]))]
         if not ps:
             continue
         gid = "y" + label[:4]
-        sub = f'<span>{escape(note)}</span>' if note else ""
-        groups.append(f'<div class="period" id="{gid}"><h3 class="period-head"><b>{escape(label)}</b>{sub}</h3>\n'
-                      f'<div class="grid">\n' + "\n".join(card(p) for p in ps) + "\n</div></div>")
+        groups.append(f'<section class="period" id="{gid}" aria-labelledby="{gid}-h">'
+                      f'<h3 class="period-year" id="{gid}-h">{escape(label)}</h3>\n<div class="entries">\n'
+                      + "\n".join(entry(p) for p in ps) + "\n</div></section>")
         jump.append(f'<a href="#{gid}">{escape(label)}</a>')
-    cards = "\n".join(groups)
-    jumps = "".join(jump)
     tl = []
     for kind, title, org, when, bullets, link in EXPERIENCE:
         lis = "".join(f"<li>{escape(b)}</li>" for b in bullets)
-        more = f'<a class="tl-link" href="{link}">See the project →</a>' if link else ""
-        tl.append(f"""<li class="tl-item {'edu' if kind == 'edu' else ''} reveal" data-tags="{kind}">
-  <div class="tl-card"><div class="tl-top"><h3>{escape(title)}</h3><span class="tl-when">{escape(when)}</span></div>
-  <div class="tl-org">{escape(org)}</div><ul>{lis}</ul>{more}</div></li>""")
+        more = f'<a class="tl-link" href="{link}">See the project</a>' if link else ""
+        tl.append(f"""<li class="tl-item tl-{kind}" data-tags="{kind}">
+  <span class="tl-when">{escape(when)}</span>
+  <div><h3>{escape(title)}</h3><p class="tl-org">{escape(org.replace(' · ', ', '))}</p><ul>{lis}</ul>{more}</div></li>""")
     skills = "\n".join(
-        f'<div class="skill reveal"><h3>{escape(h)}</h3><ul class="chips">'
-        + "".join(f'<li class="chip">{escape(s)}</li>' for s in items) + "</ul></div>" for h, items in SKILLS)
+        f'<div class="skill"><h3>{escape(h)}</h3><ul>'
+        + "".join(f'<li>{escape(s)}</li>' for s in items) + "</ul></div>" for h, items in SKILLS)
     certs = "".join(f"<li>{escape(c)}</li>" for c in CERTS)
-    photo = (f'<img src="{PERSON["photo"]}" alt="{escape(PERSON["name"])}">' if PERSON["photo"] else "Photo")
-    cv_btn = (f'<a class="btn btn-ghost" href="{PERSON["cv_pdf"]}">Download CV</a>' if PERSON["cv_pdf"] else "")
-    return head(f"{PERSON['name']} · Portfolio",
+    photo = (f'<img class="photo" src="{PERSON["photo"]}" alt="{escape(PERSON["name"])}">' if PERSON["photo"] else "")
+    cv_btn = (f'<a class="btn btn-line" href="{PERSON["cv_pdf"]}">Download CV</a>' if PERSON["cv_pdf"] else "")
+    return head(f"{PERSON['name']}, portfolio",
                 "Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.",
                 "") + f"""
-<section class="hero" id="about"><div class="wrap hero-grid">
-  <div class="reveal">
-    <div class="eyebrow">Portfolio · {escape(PERSON['location'])}</div>
-    <h1>I build <span>dashboards</span>, data pipelines and games.</h1>
-    <p class="lead">I'm Arash, an M.Sc. Computer Science student at the University of Bonn specialising in data science.
-    I spent two years in business intelligence at Toyota Kreditbank building ETL and Power BI / Tableau dashboards,
-    and before that I made games: as a Unity programmer and project lead at Unbound Game Studio and as co-founder of
-    Repolarity Studio. Today I build geospatial dashboards, LLM pipelines and automation, and still make games on the side.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#projects">See my projects</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      {cv_btn}
+<section class="hero" id="about"><div class="wrap">
+  <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
+  <div class="hero-grid">
+    <div>
+      <p class="lead">I build dashboards, data pipelines and games.</p>
+      <p class="intro">I'm an M.Sc. Computer Science student at the University of Bonn, specialising in data science.
+      I spent two years in business intelligence at Toyota Kreditbank building ETL and Power BI / Tableau dashboards.
+      Before that I made games, as a Unity programmer and project lead at Unbound Game Studio and as co-founder of
+      Repolarity Studio. Today I build geospatial dashboards, LLM pipelines and automation, and still make games on the side.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#projects">See my projects</a>
+        <a class="btn btn-line" href="#contact">Get in touch</a>
+        {cv_btn}
+      </div>
     </div>
+    <aside class="hero-facts">
+      {photo}
+      <dl>
+        <dt>Focus</dt><dd>{escape(PERSON['title'])}</dd>
+        <dt>Studying</dt><dd>M.Sc. Computer Science, University of Bonn, expected 12/2027</dd>
+        <dt>Based in</dt><dd>{escape(PERSON['location'])}</dd>
+        <dt>Languages</dt><dd>{escape(LANGUAGES.replace(' · ', ', '))}</dd>
+      </dl>
+    </aside>
   </div>
-  <aside class="hero-card reveal">
-    <div class="photo-slot">{photo}</div>
-    <dl>
-      <dt>Focus</dt><dd>{escape(PERSON['title'])}</dd>
-      <dt>Studying</dt><dd>M.Sc. Computer Science, University of Bonn (expected 12/2027)</dd>
-      <dt>Based in</dt><dd>{escape(PERSON['location'])}</dd>
-      <dt>Languages</dt><dd>{escape(LANGUAGES)}</dd>
-    </dl>
-  </aside>
-</div>
-<div class="wrap"><div class="stats">
-  <div class="stat reveal"><b>2 yrs</b><span>BI &amp; data analytics at Toyota Kreditbank</span></div>
-  <div class="stat reveal"><b>5+</b><span>Power BI and Tableau dashboards used by Finance and Operations</span></div>
-  <div class="stat reveal"><b>3</b><span>released games I worked on</span></div>
-  <div class="stat reveal"><b>140+</b><span>participants at the game jam I organised</span></div>
-</div></div>
-</section>
+  <ul class="stats">
+    <li><b>2 yrs</b><span>in BI and data analytics at Toyota Kreditbank</span></li>
+    <li><b>5+</b><span>Power BI and Tableau dashboards used by Finance and Operations</span></li>
+    <li><b>3</b><span>released games I worked on</span></li>
+    <li><b>140+</b><span>participants at the game jam I organised</span></li>
+  </ul>
+</div></section>
 
 <section class="block" id="projects"><div class="wrap">
   <div class="section-head">
-    <div><div class="eyebrow">Selected work</div><h2>Projects</h2>
-    <p class="muted">Newest first. Click any project for screenshots, my role and the code.</p></div>
-    <nav class="tabs jump" aria-label="Jump to period">{jumps}</nav>
+    <h2>Projects</h2>
+    <p>Newest first. Open a project for screenshots, my role and the code.</p>
+    <nav class="jump" aria-label="Jump to year">{''.join(jump)}</nav>
   </div>
   <div class="periods" id="project-grid">
-{cards}
+{chr(10).join(groups)}
   </div>
 </div></section>
 
 <section class="block" id="experience"><div class="wrap">
   <div class="section-head">
-    <div><div class="eyebrow">Career</div><h2>Experience &amp; education</h2></div>
-    <div class="tabs" data-filter-group="#timeline" role="group" aria-label="Filter timeline">
-      <button data-filter="all" aria-pressed="true">All</button>
+    <h2>Experience and education</h2>
+    <div class="filters" data-filter-group="#timeline" role="group" aria-label="Show">
+      <button data-filter="all" aria-pressed="true">Everything</button>
       <button data-filter="work" aria-pressed="false">Work</button>
       <button data-filter="edu" aria-pressed="false">Education</button>
       <button data-filter="vol" aria-pressed="false">Volunteering</button>
@@ -590,34 +592,27 @@ def index_page():
 </div></section>
 
 <section class="block" id="skills"><div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">Toolbox</div><h2>Skills</h2></div></div>
+  <div class="section-head"><h2>Skills</h2></div>
   <div class="skills">
 {skills}
-  </div>
-  <div class="skills" style="margin-top:14px">
-    <div class="skill reveal"><h3>Languages</h3><p class="muted small" style="margin:0">{escape(LANGUAGES)}</p></div>
-    <div class="skill reveal" style="grid-column: span 2"><h3>Certificates</h3><ul class="muted small" style="margin:0;padding-left:18px">{certs}</ul></div>
+    <div class="skill"><h3>Languages</h3><ul>{''.join(f'<li>{escape(x)}</li>' for x in LANGUAGES.split(' · '))}</ul></div>
+    <div class="skill"><h3>Certificates</h3><ul>{certs}</ul></div>
   </div>
 </div></section>
 
-<section class="block" id="contact"><div class="wrap">
-  <div class="contact reveal">
-    <div><h2>Let's work together</h2>
-    <p>I'm looking for working-student roles in data, AI and automation in NRW or remote. Write to me any time.</p></div>
-    <div class="contact-links">
-      <a href="mailto:{PERSON['email']}"><span>Email</span><span>{escape(PERSON['email'])}</span></a>
-      <a href="{PERSON['linkedin']}"><span>LinkedIn</span><span>arash-astanboos</span></a>
-      <a href="{PERSON['github']}"><span>GitHub</span><span>arash9675</span></a>
-    </div>
-  </div>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Hiring a working student in data, AI or automation?</h2>
+  <p>I'm looking for roles in NRW or remote. Email is the fastest way to reach me.</p>
+  <a class="contact-mail" href="mailto:{PERSON['email']}">{escape(PERSON['email'])}</a>
+  <p class="contact-more"><a href="{PERSON['linkedin']}">LinkedIn</a> <a href="{PERSON['github']}">GitHub</a></p>
 </div></section>
 """ + foot()
 
 
 def project_page(i, p):
     base = "../"
-    facts = "".join(f'<div class="fact"><small>{escape(k)}</small><span>{escape(v)}</span></div>' for k, v in p["facts"])
-    chips = "".join(f'<li class="chip">{escape(s)}</li>' for s in p["stack"])
+    facts = "".join(f'<div><dt>{escape(k)}</dt><dd>{kick(v)}</dd></div>' for k, v in p["facts"])
+    tools = "".join(f'<li>{escape(s)}</li>' for s in p["stack"])
     video = ""
     if p.get("youtube"):
         video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{p["youtube"]}" '
@@ -625,37 +620,32 @@ def project_page(i, p):
     elif p.get("video"):
         vp = f' poster="{base}{p["video_poster"]}"' if p.get("video_poster") else ""
         video = f'<div class="video"><video src="{base}{p["video"]}"{vp} controls preload="metadata"></video></div>'
-    elif "video_note" in p:
-        video = ('<div class="video empty">' + placeholder(p["video_note"], "Add a YouTube id or a video file in build.py") + "</div>")
     shots = ""
     real_shots = [x for x in p["shots"] if x[0]]  # media still to come is left out of the public build
     if real_shots:
         figs = []
         for src, title, cap in real_shots:
-            if src:
-                inner = f'<button aria-label="Enlarge: {escape(title)}"><img src="{base}{src}" alt="{escape(title)}: {escape(cap)}" loading="lazy"></button>'
-            else:
-                inner = placeholder(title, "Screenshot to add")
-            figs.append(f'<figure class="shot reveal">{inner}<figcaption><b>{escape(title)}.</b> {escape(cap)}</figcaption></figure>')
-        two = p.get("shots_cols", "two" if p.get("shots_two", True) else "")
-        shots = f'<h2>{escape(p["shots_title"])}</h2><div class="gallery {two}">{"".join(figs)}</div>'
+            inner = f'<button aria-label="Enlarge: {escape(title)}"><img src="{base}{src}" alt="{escape(title)}: {escape(cap)}" loading="lazy"></button>'
+            figs.append(f'<figure class="shot">{inner}<figcaption><b>{escape(title)}.</b> {escape(cap)}</figcaption></figure>')
+        cols = p.get("shots_cols", "two" if p.get("shots_two", True) else "")
+        shots = f'<h2>{escape(p["shots_title"])}</h2><div class="gallery {cols}">{"".join(figs)}</div>'
     links = ""
     if p.get("repo"):
-        links += f'<a class="btn btn-primary" href="{p["repo"]}">View code on GitHub</a>'
-        links += f'<p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">{escape(p["repo"].replace("https://", ""))}</p>'
+        links += f'<a class="btn btn-solid" href="{p["repo"]}">View code on GitHub</a>'
+        links += f'<p class="repo-url">{escape(p["repo"].replace("https://", ""))}</p>'
     if p.get("store"):
-        links += f'<a class="btn btn-ghost" href="{p["store"]}">Store page</a>'
+        links += f'<a class="btn btn-line" href="{p["store"]}">Store page</a>'
     if not links:
-        links = '<p class="small muted" style="margin:0">No public repository.</p>'
+        links = '<p class="muted">No public repository.</p>'
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
-    return head(f"{p['title']} · {PERSON['name']}", p["summary"], base) + f"""
+    return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
 <div class="wrap">
-  <p class="crumbs"><a href="{base}index.html#projects">← All projects</a></p>
+  <p class="crumbs"><a href="{base}index.html#projects">All projects</a></p>
   <section class="p-hero">
-    <div class="eyebrow">{escape(p['kicker'])} · {escape(p['year'])}</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{escape(p['title'])}</h1>
+    <p class="p-meta"><span class="p-year">{escape(p['year'])}</span> {kick(p['kicker'])}</p>
+    <h1>{escape(p['title'])}</h1>
     <p class="lead">{escape(p['summary'])}</p>
-    <div class="facts">{facts}</div>
+    <dl class="facts">{facts}</dl>
   </section>
   {video}
   <div class="p-layout">
@@ -664,14 +654,14 @@ def project_page(i, p):
       {shots}
     </article>
     <aside class="p-side">
-      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">{escape(p['role'])}</p></div>
-      <div class="side-box"><h3>Tools</h3><ul class="chips">{chips}</ul></div>
-      <div class="side-box"><h3>Links</h3>{links}</div>
+      <div class="role"><h3>My role</h3><p>{escape(p['role'])}</p></div>
+      <div><h3>Tools</h3><ul class="tool-list">{tools}</ul></div>
+      <div><h3>Links</h3>{links}</div>
     </aside>
   </div>
   <nav class="next-prev" aria-label="More projects">
-    <a href="{prev_p['slug']}.html">← {escape(prev_p['title'])}</a>
-    <a href="{next_p['slug']}.html">{escape(next_p['title'])} →</a>
+    <a href="{prev_p['slug']}.html"><small>Newer</small>{escape(prev_p['title'])}</a>
+    <a href="{next_p['slug']}.html"><small>Older</small>{escape(next_p['title'])}</a>
   </nav>
 </div>
 """ + foot()

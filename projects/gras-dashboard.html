@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forest-map comparison dashboard · Arash Astanboos</title>
+<title>Forest-map comparison dashboard, Arash Astanboos</title>
 <meta name="description" content="Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?">
-<meta property="og:title" content="Forest-map comparison dashboard · Arash Astanboos">
+<meta property="og:title" content="Forest-map comparison dashboard, Arash Astanboos">
 <meta property="og:description" content="Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">AA</span>Arash Astanboos</a>
-  <div style="display:flex;gap:8px;align-items:center">
+  <a class="brand" href="../index.html">Arash Astanboos</a>
+  <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="../index.html#about">About</a>
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#experience">Experience</a>
       <a href="../index.html#skills">Skills</a>
@@ -31,12 +30,12 @@
 <main id="main">
 
 <div class="wrap">
-  <p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+  <p class="crumbs"><a href="../index.html#projects">All projects</a></p>
   <section class="p-hero">
-    <div class="eyebrow">Geospatial data · Dashboard · LLM assistant · 10/2026</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Forest-map comparison dashboard</h1>
+    <p class="p-meta"><span class="p-year">10/2026</span> Geospatial data, Dashboard, LLM assistant</p>
+    <h1>Forest-map comparison dashboard</h1>
     <p class="lead">Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?</p>
-    <div class="facts"><div class="fact"><small>Type</small><span>Individual project</span></div><div class="fact"><small>Context</small><span>Job-application assignment</span></div><div class="fact"><small>Stack</small><span>PostGIS · Earth Engine · Streamlit</span></div><div class="fact"><small>Quality</small><span>27 tests · CI</span></div></div>
+    <dl class="facts"><div><dt>Type</dt><dd>Individual project</dd></div><div><dt>Context</dt><dd>Job-application assignment</dd></div><div><dt>Stack</dt><dd>PostGIS, Earth Engine, Streamlit</dd></div><div><dt>Quality</dt><dd>27 tests, CI</dd></div></dl>
   </section>
   
   <div class="p-layout">
@@ -67,23 +66,23 @@ those polygons, where the two disagree, and what each one can safely be used for
       against a throwaway PostGIS, and an image build on every push.</li>
 </ul>
 
-      <h2>Pages of the app</h2><div class="gallery two"><figure class="shot reveal"><button aria-label="Enlarge: Choose data"><img src="../assets/img/gras/start.webp" alt="Choose data: Pick the reference polygons or upload your own GeoJSON; cached results open instantly." loading="lazy"></button><figcaption><b>Choose data.</b> Pick the reference polygons or upload your own GeoJSON; cached results open instantly.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Overview"><img src="../assets/img/gras/overview.webp" alt="Overview: Headline numbers per region with 95% bootstrap intervals, and ForTy&#x27;s class mix." loading="lazy"></button><figcaption><b>Overview.</b> Headline numbers per region with 95% bootstrap intervals, and ForTy&#x27;s class mix.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Insights"><img src="../assets/img/gras/insights.webp" alt="Insights: Eleven named SQL queries, each with its answer, chart, SQL and rows." loading="lazy"></button><figcaption><b>Insights.</b> Eleven named SQL queries, each with its answer, chart, SQL and rows.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Compare datasets"><img src="../assets/img/gras/compare.webp" alt="Compare datasets: Pixel cross-tab of the two maps, per-polygon scatter, size and year effects." loading="lazy"></button><figcaption><b>Compare datasets.</b> Pixel cross-tab of the two maps, per-polygon scatter, size and year effects.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Polygon table"><img src="../assets/img/gras/polygons.webp" alt="Polygon table: Every number per polygon; sort, download CSV or open it on the map." loading="lazy"></button><figcaption><b>Polygon table.</b> Every number per polygon; sort, download CSV or open it on the map.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Findings"><img src="../assets/img/gras/findings.webp" alt="Findings: Findings and recommendations, recomputed for whichever polygon set is selected." loading="lazy"></button><figcaption><b>Findings.</b> Findings and recommendations, recomputed for whichever polygon set is selected.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Datasets &amp; method"><img src="../assets/img/gras/about.webp" alt="Datasets &amp; method: Definitions, class handling and how each number is computed." loading="lazy"></button><figcaption><b>Datasets &amp; method.</b> Definitions, class handling and how each number is computed.</figcaption></figure></div>
+      <h2>Pages of the app</h2><div class="gallery two"><figure class="shot"><button aria-label="Enlarge: Choose data"><img src="../assets/img/gras/start.webp" alt="Choose data: Pick the reference polygons or upload your own GeoJSON; cached results open instantly." loading="lazy"></button><figcaption><b>Choose data.</b> Pick the reference polygons or upload your own GeoJSON; cached results open instantly.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Overview"><img src="../assets/img/gras/overview.webp" alt="Overview: Headline numbers per region with 95% bootstrap intervals, and ForTy&#x27;s class mix." loading="lazy"></button><figcaption><b>Overview.</b> Headline numbers per region with 95% bootstrap intervals, and ForTy&#x27;s class mix.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Insights"><img src="../assets/img/gras/insights.webp" alt="Insights: Eleven named SQL queries, each with its answer, chart, SQL and rows." loading="lazy"></button><figcaption><b>Insights.</b> Eleven named SQL queries, each with its answer, chart, SQL and rows.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Compare datasets"><img src="../assets/img/gras/compare.webp" alt="Compare datasets: Pixel cross-tab of the two maps, per-polygon scatter, size and year effects." loading="lazy"></button><figcaption><b>Compare datasets.</b> Pixel cross-tab of the two maps, per-polygon scatter, size and year effects.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Polygon table"><img src="../assets/img/gras/polygons.webp" alt="Polygon table: Every number per polygon; sort, download CSV or open it on the map." loading="lazy"></button><figcaption><b>Polygon table.</b> Every number per polygon; sort, download CSV or open it on the map.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Findings"><img src="../assets/img/gras/findings.webp" alt="Findings: Findings and recommendations, recomputed for whichever polygon set is selected." loading="lazy"></button><figcaption><b>Findings.</b> Findings and recommendations, recomputed for whichever polygon set is selected.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Datasets &amp; method"><img src="../assets/img/gras/about.webp" alt="Datasets &amp; method: Definitions, class handling and how each number is computed." loading="lazy"></button><figcaption><b>Datasets &amp; method.</b> Definitions, class handling and how each number is computed.</figcaption></figure></div>
     </article>
     <aside class="p-side">
-      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">Individual project. I scoped the question, designed the analysis, the data model and every page, and built the Earth Engine to PostGIS pipeline and the dashboard with AI coding assistants, then reviewed, tested and shipped it with Docker, 27 tests and CI.</p></div>
-      <div class="side-box"><h3>Tools</h3><ul class="chips"><li class="chip">Python</li><li class="chip">PostgreSQL / PostGIS</li><li class="chip">Google Earth Engine</li><li class="chip">Streamlit</li><li class="chip">MapLibre GL</li><li class="chip">Plotly</li><li class="chip">Gemini API</li><li class="chip">AI coding assistants</li><li class="chip">Docker Compose</li><li class="chip">GitHub Actions</li><li class="chip">pytest</li></ul></div>
-      <div class="side-box"><h3>Links</h3><a class="btn btn-primary" href="https://github.com/arash9675/gras-dashboard">View code on GitHub</a><p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">github.com/arash9675/gras-dashboard</p></div>
+      <div class="role"><h3>My role</h3><p>Individual project. I scoped the question, designed the analysis, the data model and every page, and built the Earth Engine to PostGIS pipeline and the dashboard with AI coding assistants, then reviewed, tested and shipped it with Docker, 27 tests and CI.</p></div>
+      <div><h3>Tools</h3><ul class="tool-list"><li>Python</li><li>PostgreSQL / PostGIS</li><li>Google Earth Engine</li><li>Streamlit</li><li>MapLibre GL</li><li>Plotly</li><li>Gemini API</li><li>AI coding assistants</li><li>Docker Compose</li><li>GitHub Actions</li><li>pytest</li></ul></div>
+      <div><h3>Links</h3><a class="btn btn-solid" href="https://github.com/arash9675/gras-dashboard">View code on GitHub</a><p class="repo-url">github.com/arash9675/gras-dashboard</p></div>
     </aside>
   </div>
   <nav class="next-prev" aria-label="More projects">
-    <a href="unbound-games.html">← Games at Unbound Game Studio</a>
-    <a href="metaex-lab.html">LLM-assisted meta-research extraction →</a>
+    <a href="unbound-games.html"><small>Newer</small>Games at Unbound Game Studio</a>
+    <a href="metaex-lab.html"><small>Older</small>LLM-assisted meta-research extraction</a>
   </nav>
 </div>
 </main>
 <footer><div class="wrap">
-  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
-  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+  <span>© <span data-year>2026</span> Arash Astanboos, Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
 </div></footer>
 </body>
 </html>

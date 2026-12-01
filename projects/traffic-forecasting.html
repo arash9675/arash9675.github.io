@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traffic speed forecasting with Graph Transformers · Arash Astanboos</title>
+<title>Traffic speed forecasting with Graph Transformers, Arash Astanboos</title>
 <meta name="description" content="University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.">
-<meta property="og:title" content="Traffic speed forecasting with Graph Transformers · Arash Astanboos">
+<meta property="og:title" content="Traffic speed forecasting with Graph Transformers, Arash Astanboos">
 <meta property="og:description" content="University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <script src="../assets/js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="mark">AA</span>Arash Astanboos</a>
-  <div style="display:flex;gap:8px;align-items:center">
+  <a class="brand" href="../index.html">Arash Astanboos</a>
+  <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="../index.html#about">About</a>
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#experience">Experience</a>
       <a href="../index.html#skills">Skills</a>
@@ -31,12 +30,12 @@
 <main id="main">
 
 <div class="wrap">
-  <p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+  <p class="crumbs"><a href="../index.html#projects">All projects</a></p>
   <section class="p-hero">
-    <div class="eyebrow">Machine learning · Graph neural networks · Summer 2025</div>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Traffic speed forecasting with Graph Transformers</h1>
+    <p class="p-meta"><span class="p-year">Summer 2025</span> Machine learning, Graph neural networks</p>
+    <h1>Traffic speed forecasting with Graph Transformers</h1>
     <p class="lead">University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.</p>
-    <div class="facts"><div class="fact"><small>Context</small><span>Lab, University of Bonn</span></div><div class="fact"><small>Team</small><span>3 people</span></div><div class="fact"><small>Data</small><span>METR-LA · PEMS-Bay</span></div><div class="fact"><small>Best RMSE</small><span>3.77 mph (1 day)</span></div></div>
+    <dl class="facts"><div><dt>Context</dt><dd>Lab, University of Bonn</dd></div><div><dt>Team</dt><dd>3 people</dd></div><div><dt>Data</dt><dd>METR-LA, PEMS-Bay</dd></div><div><dt>Best RMSE</dt><dd>3.77 mph (1 day)</dd></div></dl>
   </section>
   
   <div class="p-layout">
@@ -56,23 +55,23 @@ Spatio-Temporal Data Analytics”, University of Bonn.</p>
 <p>Across the team's comparison, all learned models beat the historical-average baseline, by the widest margin at
 short horizons.</p>
 
-      <h2>Figures from the report</h2><div class="gallery "><figure class="shot reveal"><button aria-label="Enlarge: GPS vs Graph Transformer"><img src="../assets/img/traffic/gps-vs-gt.webp" alt="GPS vs Graph Transformer: Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day." loading="lazy"></button><figcaption><b>GPS vs Graph Transformer.</b> Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Graph structures on PEMS-Bay"><img src="../assets/img/traffic/adjacency-comparison.webp" alt="Graph structures on PEMS-Bay: All models compared across the four adjacency matrices (team figure)." loading="lazy"></button><figcaption><b>Graph structures on PEMS-Bay.</b> All models compared across the four adjacency matrices (team figure).</figcaption></figure></div>
+      <h2>Figures from the report</h2><div class="gallery "><figure class="shot"><button aria-label="Enlarge: GPS vs Graph Transformer"><img src="../assets/img/traffic/gps-vs-gt.webp" alt="GPS vs Graph Transformer: Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day." loading="lazy"></button><figcaption><b>GPS vs Graph Transformer.</b> Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Graph structures on PEMS-Bay"><img src="../assets/img/traffic/adjacency-comparison.webp" alt="Graph structures on PEMS-Bay: All models compared across the four adjacency matrices (team figure)." loading="lazy"></button><figcaption><b>Graph structures on PEMS-Bay.</b> All models compared across the four adjacency matrices (team figure).</figcaption></figure></div>
     </article>
     <aside class="p-side">
-      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">My part: the Graph Transformer and GPS models in PyTorch Geometric, with random-walk positional encodings, their experiments over 4 graph structures and 3 time resolutions, and the ablation on positional encodings. Teammates built the classic GNNs, Graphormer and the adjacency matrices.</p></div>
-      <div class="side-box"><h3>Tools</h3><ul class="chips"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">PyTorch Geometric</li><li class="chip">Graph Transformer</li><li class="chip">GPS</li><li class="chip">Jupyter</li></ul></div>
-      <div class="side-box"><h3>Links</h3><a class="btn btn-primary" href="https://github.com/arash9675/traffic-speed-forecasting">View code on GitHub</a><p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">github.com/arash9675/traffic-speed-forecasting</p></div>
+      <div class="role"><h3>My role</h3><p>My part: the Graph Transformer and GPS models in PyTorch Geometric, with random-walk positional encodings, their experiments over 4 graph structures and 3 time resolutions, and the ablation on positional encodings. Teammates built the classic GNNs, Graphormer and the adjacency matrices.</p></div>
+      <div><h3>Tools</h3><ul class="tool-list"><li>Python</li><li>PyTorch</li><li>PyTorch Geometric</li><li>Graph Transformer</li><li>GPS</li><li>Jupyter</li></ul></div>
+      <div><h3>Links</h3><a class="btn btn-solid" href="https://github.com/arash9675/traffic-speed-forecasting">View code on GitHub</a><p class="repo-url">github.com/arash9675/traffic-speed-forecasting</p></div>
     </aside>
   </div>
   <nav class="next-prev" aria-label="More projects">
-    <a href="n8n-automation.html">← Self-hosted AI automation with n8n</a>
-    <a href="skydive.html">Skydiving VR simulator →</a>
+    <a href="n8n-automation.html"><small>Newer</small>Self-hosted AI automation with n8n</a>
+    <a href="skydive.html"><small>Older</small>Skydiving VR simulator</a>
   </nav>
 </div>
 </main>
 <footer><div class="wrap">
-  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
-  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+  <span>© <span data-year>2026</span> Arash Astanboos, Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
 </div></footer>
 </body>
 </html>
