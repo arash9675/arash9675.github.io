@@ -492,7 +492,7 @@ def entry(p, base=""):
              else placeholder(p.get("cover_note", "Image"), "to be added"))
     badge = f'<span class="badge">{escape(p["badge"])}</span>' if p.get("badge") else ""
     tools = ", ".join(escape(s) for s in p["stack"][:4])
-    cls = "entry featured" if p.get("featured") else "entry"
+    cls = ("entry featured" if p.get("featured") else "entry") + f" motif m-{MOTIF.get(p['slug'], 'contours')}"
     return f"""<article class="{cls}">
   <a class="entry-media" href="{base}projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
   <div class="entry-body">

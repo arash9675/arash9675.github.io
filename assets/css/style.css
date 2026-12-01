@@ -276,3 +276,10 @@ footer a { color: var(--ink-2); margin-left: 16px; }
   .m-contours, .m-chart, .p-hero.motif { --minset: -20px -40px auto 20%; }
   .m-path { --minset: 10px -20px auto 10%; }
 }
+
+/* Home page: each project row carries its own project's pattern, low and to the right */
+.entry.motif { --minset: 0 0 0 auto; --mpos: right bottom; --msize: 100% auto; }
+.entry.motif::before { width: min(52%, 520px); opacity: .08; }
+.entry.featured.motif::before { width: min(40%, 460px); }
+.entry.m-chart { --mpos: right center; }
+@media (max-width: 700px) { .entry.motif::before { width: 70%; opacity: .06; } }
