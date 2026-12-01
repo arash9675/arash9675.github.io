@@ -21,6 +21,7 @@ PERSON = {
     "linkedin": "https://linkedin.com/in/arash-astanboos",
     "github": "https://github.com/arash9675",
     "photo": "assets/img/arash.webp",
+    "name_fa": "",  # name in Persian script, shown small under the photo once Arash confirms the spelling
     "cv_pdf": "",  # e.g. "assets/Arash_Astanboos_CV.pdf" (the CV page only, without phone number)
 }
 
@@ -601,10 +602,10 @@ def head(title, desc, base):
   <a class="brand" href="{base}index.html">{escape(PERSON['name'])}</a>
   <div class="header-right">
     <nav class="nav" aria-label="Main">
+      <a href="{base}index.html#work">Work</a>
       <a href="{base}index.html#story">Story</a>
-      <a href="{base}index.html#projects">Projects</a>
-      <a href="{base}index.html#experience">Experience</a>
-      <a href="{base}index.html#skills">Skills</a>
+      <a href="{base}index.html#volunteering">Outside work</a>
+      <a href="{base}index.html#cv">CV</a>
       <a href="{base}index.html#contact">Contact</a>
     </nav>
     <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme">{SUN}</button>
@@ -628,179 +629,208 @@ def foot():
 
 # Newest first; the featured project leads its year.
 PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
-PERIODS = [("2026", lambda y: y >= 2026), ("2025", lambda y: y == 2025),
-           ("2020–22", lambda y: 2020 <= y <= 2024), ("2018–19", lambda y: y <= 2019)]
+CASES = {
+    "gras-dashboard": {
+        "num": "89.8% <small>vs</small> 37.5%",
+        "num_note": "tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020",
+        "did": ["Earth Engine to PostGIS pipeline on a 10 m grid", "Bootstrap intervals and k-means clusters per region",
+                "An LLM assistant that answers only from the data and checks its own numbers"],
+    },
+    "metaex-lab": {
+        "num": "90%",
+        "num_note": "of closed fields coded right by a fully local set-up, tested against 54 hand-coded papers; 80% of its answers need no human review",
+        "did": ["24 model set-ups benchmarked in three stages", "Calibration and bootstrap confidence intervals, not just accuracy",
+                "A plan to scale from 54 to about 12,700 papers"],
+    },
+}
+
+# Illustrative rows for the hero: messy cell text -> cleaned text. A row with clean=None is a duplicate that gets dropped.
+DEMO_ROWS = [
+    [("P-001", None), ("uganda ", "Uganda"), ("12,4 ha", "12.4 ha"), ("yes", "tree"), ("0", "no tree")],
+    [("p_002", "P-002"), ("UG", "Uganda"), ("0.087 km²", "8.7 ha"), ("Y", "tree"), ("N", "no tree")],
+    "drop",
+    [("P-003", None), ("Brasil", "Brazil"), ("31ha", "31.0 ha"), ("1", "tree"), ("NULL", "no tree")],
+    [("P-004 ", "P-004"), ("BR", "Brazil"), ("5.2", "5.2 ha"), ("TRUE", "tree"), ("true", "tree")],
+]
 
 
-def placeholder(label, hint):
-    return f'<div class="placeholder"><div><strong>{escape(label)}</strong>{escape(hint)}</div></div>'
-
-
-def entry(p, base=""):
-    pos = f' style="object-position:{p["cover_pos"]}"' if p.get("cover_pos") else ""
-    media = (f'<img src="{base}{p["cover"]}" alt="" loading="lazy"{pos}>' if p.get("cover")
-             else placeholder(p.get("cover_note", "Image"), "to be added"))
-    badge = f'<span class="badge">{escape(p["badge"])}</span>' if p.get("badge") else ""
-    tools = ", ".join(escape(s) for s in p["stack"][:4])
-    cls = ("entry featured" if p.get("featured") else "entry") + f" motif m-{MOTIF.get(p['slug'], 'contours')}"
-    return f"""<article class="{cls}">
-  <a class="entry-media" href="{base}projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
-  <div class="entry-body">
-    <p class="entry-meta"><span>{escape(p['year'])}</span>{badge}</p>
-    <h3><a href="{base}projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
-    <p class="entry-kind">{kick(p['kicker'])}</p>
-    <p>{escape(p['summary'])}</p>
-    <p class="entry-tools">{tools}</p>
+def demo():
+    rows = []
+    for r in DEMO_ROWS:
+        if r == "drop":
+            rows.append('<tr class="dup" data-drop><td>p_002</td><td>UG</td><td>0.087 km²</td><td>Y</td><td>N</td></tr>')
+            continue
+        cells = "".join(f'<td data-clean="{escape(c)}">{escape(m)}</td>' if c else f"<td>{escape(m)}</td>" for m, c in r)
+        rows.append(f"<tr>{cells}</tr>")
+    return f"""<figure class="demo" data-demo aria-label="Animation: messy rows are cleaned and become a chart">
+  <div class="demo-bar"><span class="demo-file">polygons_raw.csv</span><span class="demo-state" aria-hidden="true">raw</span>
+    <button class="demo-replay" type="button">Replay</button></div>
+  <div class="demo-stage">
+    <table class="demo-table" aria-hidden="true">
+      <thead><tr><th>polygon</th><th>country</th><th>area</th><th>ForTy</th><th>GFC2020</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table>
+    <div class="demo-chart">
+      <p class="demo-q">Share of polygon area each map calls tree cover, all 198 polygons</p>
+      <div class="bar" style="--v:89.8"><span>ForTy</span><i></i><b>89.8%</b></div>
+      <div class="bar b2" style="--v:37.5"><span>GFC2020</span><i></i><b>37.5%</b></div>
+      <p class="demo-a">Every polygon was forest before 2020. One of the two maps misses most of it.</p>
+    </div>
   </div>
+  <figcaption>The rows are an illustration. The chart is the real result of my <a href="projects/gras-dashboard.html">forest-map dashboard</a>.</figcaption>
+</figure>"""
+
+
+def case(p):
+    c = CASES[p["slug"]]
+    media = f'<img src="{p["cover"]}" alt="{escape(p["title"])}" loading="lazy">'
+    did = "".join(f"<li>{escape(d)}</li>" for d in c["did"])
+    status = f' <span class="case-status">{escape(p["badge"])}</span>' if p.get("badge") else ""
+    return f"""<article class="case">
+  <div class="case-text">
+    <p class="case-meta">{escape(p['year'])}{status}</p>
+    <h3><a href="projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
+    <p class="case-num">{c['num']}</p>
+    <p class="case-note">{escape(c['num_note'])}</p>
+    <ul class="case-did">{did}</ul>
+    <a class="case-link" href="projects/{p['slug']}.html">Read the case</a>
+  </div>
+  <a class="case-media" href="projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
 </article>"""
 
 
+def index_row(p):
+    img = f' data-img="{p["cover"]}"' if p.get("cover") else ""
+    thumb = f'<img class="ix-thumb" src="{p["cover"]}" alt="" loading="lazy">' if p.get("cover") else ""
+    return f"""<li><a class="ix-row" href="projects/{p['slug']}.html"{img}>
+  <span class="ix-year">{escape(p['year'])}</span>
+  <span class="ix-title">{escape(p['title'])}</span>
+  <span class="ix-kind">{kick(p['kicker'])}</span>{thumb}</a></li>"""
+
+
 def index_page():
-    groups, jump = [], []
-    for label, match in PERIODS:
-        ps = [p for p in PROJECTS if match(int(p["start"][:4]))]
-        if not ps:
-            continue
-        gid = "y" + label[:4]
-        groups.append(f'<section class="period" id="{gid}" aria-labelledby="{gid}-h">'
-                      f'<h3 class="period-year" id="{gid}-h">{escape(label)}</h3>\n<div class="entries">\n'
-                      + "\n".join(entry(p) for p in ps) + "\n</div></section>")
-        jump.append(f'<a href="#{gid}">{escape(label)}</a>')
-    tl = []
+    cases = [p for p in PROJECTS if p["slug"] in CASES]
+    cases.sort(key=lambda p: list(CASES).index(p["slug"]))
+    rest = [p for p in PROJECTS if p["slug"] not in CASES]
+    cv = []
     for kind, title, org, when, bullets, link in EXPERIENCE:
+        if kind == "vol":
+            continue
         lis = "".join(f"<li>{escape(b)}</li>" for b in bullets)
-        more = f'<a class="tl-link" href="{link}">See the project</a>' if link else ""
-        tl.append(f"""<li class="tl-item tl-{kind}" data-tags="{kind}">
-  <span class="tl-when">{escape(when)}</span>
-  <div><h3>{escape(title)}</h3><p class="tl-org">{escape(org.replace(' · ', ', '))}</p><ul>{lis}</ul>{more}</div></li>""")
-    skills = "\n".join(
-        f'<div class="skill"><h3>{escape(h)}</h3><ul>'
-        + "".join(f'<li>{escape(s)}</li>' for s in items) + "</ul></div>" for h, items in SKILLS)
-    certs = "".join(f"<li>{escape(c)}</li>" for c in CERTS)
+        more = f' <a href="{link}">See the project</a>' if link else ""
+        cv.append(f"""<li class="cv-{kind}"><span class="cv-when">{escape(when)}</span>
+  <details><summary><b>{escape(title)}</b><span>{escape(org.replace(' · ', ', '))}</span></summary>
+  <ul>{lis}</ul>{more}</details></li>""")
+    skills = "".join(f"<div><dt>{escape(h)}</dt><dd>{escape(', '.join(items))}</dd></div>" for h, items in SKILLS)
     photo = (f'<img class="photo" src="{PERSON["photo"]}" alt="{escape(PERSON["name"])}">' if PERSON["photo"] else "")
+    fa = f'<span class="name-fa" lang="fa" dir="rtl">{escape(PERSON["name_fa"])}</span>' if PERSON.get("name_fa") else ""
     cv_btn = (f'<a class="btn btn-line" href="{PERSON["cv_pdf"]}">Download CV</a>' if PERSON["cv_pdf"] else "")
     return head(f"{PERSON['name']}, portfolio",
-                "Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.",
+                "Data analysis, automation and secure human–AI systems. Arash Astanboos, M.Sc. Computer Science student in Bonn.",
                 "") + f"""
-<section class="hero motif m-contours" id="about"><div class="wrap">
-  <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
+<section class="hero" id="about"><div class="wrap">
+  <div class="hero-top">
+    <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
+    <div class="hero-id">{photo}{fa}<p>{escape(PERSON['location'])}<br>M.Sc. Computer Science, expected 12/2027</p></div>
+  </div>
   <div class="hero-grid">
-    <div>
-      <p class="lead">I find the insights in messy data, automate the work, and keep it secure where people and AI meet.</p>
-      <p class="intro">I'm an M.Sc. Computer Science student at the University of Bonn with two years of business
-      intelligence work at Toyota Kreditbank behind me. My path into data started somewhere unexpected: in game studios.</p>
+    <div class="hero-copy">
+      <p class="lead">I make messy data answer questions, and I make sure the answer can be checked, especially when an AI gave it.</p>
+      <p class="intro">I study computer science in Bonn and spent two years in business intelligence at Toyota Kreditbank.
+      Before that I made games, which is where I first watched a few numbers change a whole product.</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#projects">See my projects</a>
-        <a class="btn btn-line" href="#contact">Get in touch</a>
+        <a class="btn btn-solid" href="#work">See the work</a>
+        <a class="btn btn-line" href="mailto:{PERSON['email']}">Email me</a>
         {cv_btn}
       </div>
+      <p class="hero-status">Looking for a working student role in data, AI or automation, in NRW or remote.</p>
     </div>
-    <aside class="hero-facts">
-      {photo}
-      <dl>
-        <dt>Focus</dt><dd>{escape(PERSON['title'])}</dd>
-        <dt>Studying</dt><dd>M.Sc. Computer Science, University of Bonn, expected 12/2027</dd>
-        <dt>Based in</dt><dd>{escape(PERSON['location'])}</dd>
-        <dt>Languages</dt><dd>{escape(LANGUAGES.replace(' · ', ', '))}</dd>
-      </dl>
-    </aside>
+    {demo()}
   </div>
-  <ul class="stats">
-    <li><b>2 yrs</b><span>in BI and data analytics at Toyota Kreditbank</span></li>
-    <li><b>5+</b><span>Power BI and Tableau dashboards used by Finance and Operations</span></li>
-    <li><b>3</b><span>released games I worked on</span></li>
-    <li><b>140+</b><span>participants at the game jam I organised</span></li>
+</div></section>
+
+<section class="story-sec" id="story"><div class="wrap story-grid">
+  <h2>How I got<br>into data</h2>
+  <ol class="story">
+    <li><span class="story-when">2018–22</span><div>
+      <h3>Games taught me to read data</h3>
+      <p>As project lead and game designer, I tracked our games in Google Analytics: cost per install, session length and
+      the rest. We ran A/B tests, read player feedback and shipped small tweaks, and the tweaks brought in more players.</p>
+      <div class="story-shots">
+        <img src="assets/img/unbound/tokhme-morgh-farm.webp" alt="The Tokhme-Morgh, Unbound Game Studio" loading="lazy">
+        <img src="assets/img/repolarity/murder-in-shelter.webp" alt="Murder in Shelter, Repolarity Studio" loading="lazy">
+        <img src="assets/img/unbound/zero-one.webp" alt="Zero One, Unbound Game Studio" loading="lazy">
+      </div></div></li>
+    <li><span class="story-when">2023–</span><div>
+      <h3>A master's built around it</h3>
+      <p>At the University of Bonn I followed that thread three ways.</p>
+      <dl class="courses">
+        <div><dt>Data analysis</dt><dd>Foundations of Data Science, Spatio-Temporal Data Analytics, Lab Data Science in Practice, Biomedical Data Science and AI, Seminar on Data Mining and Learning Algorithms</dd></div>
+        <div><dt>Intelligent systems</dt><dd>Robot Learning, Seminar AI Ethics</dd></div>
+        <div><dt>Security and human–AI interaction</dt><dd>Human Factors of Security and Privacy, Secure Software Engineering, Security in Digital Supply Chains, Side Channel Attacks</dd></div>
+      </dl></div></li>
+    <li><span class="story-when">2024–26</span><div>
+      <h3>Business intelligence at Toyota</h3>
+      <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
+      five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></div></li>
+    <li><span class="story-when">Now</span><div>
+      <h3>Putting it together</h3>
+      <p>Two projects pull all of it into one place: a dashboard that tests global forest maps against field evidence, and a
+      lab pipeline where LLMs code research papers and I measure exactly how far to trust them.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <h2 class="work-h">Selected work</h2>
+{chr(10).join(case(p) for p in cases)}
+  <h2 class="ix-h" id="projects">Everything else</h2>
+  <ul class="ix">
+{chr(10).join(index_row(p) for p in rest)}
   </ul>
 </div></section>
 
-<section class="block motif m-chart" id="story"><div class="wrap">
-  <div class="section-head"><h2>How I got into data</h2></div>
-  <ol class="story">
-    <li><span class="story-when">2018–2022</span><h3>Games taught me to read data</h3>
-      <p>As project lead and game designer in the game studios, I tracked our games in Google Analytics: cost per install,
-      session length and the other KPIs. We ran A/B tests, read player feedback and made small tweaks, and those tweaks
-      brought in more players. That is where I saw how much data can change a product.</p></li>
-    <li><span class="story-when">Since 2023</span><h3>A master's built around it</h3>
-      <p>At the University of Bonn I followed that thread in three directions:</p>
-      <dl class="courses">
-        <dt>Data analysis</dt><dd>Foundations of Data Science, Spatio-Temporal Data Analytics, Lab Data Science in Practice, Biomedical Data Science and AI, Seminar on Data Mining and Learning Algorithms</dd>
-        <dt>Intelligent systems</dt><dd>Robot Learning, Seminar AI Ethics</dd>
-        <dt>Security and human–AI interaction</dt><dd>Human Factors of Security and Privacy, Secure Software Engineering, Security in Digital Supply Chains, Side Channel Attacks</dd>
-      </dl></li>
-    <li><span class="story-when">2024–2026</span><h3>Business intelligence at Toyota</h3>
-      <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
-      five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></li>
-    <li><span class="story-when">Now</span><h3>Putting it together</h3>
-      <p>The <a href="projects/gras-dashboard.html">forest-map dashboard</a> compares two messy global maps inside 198 polygons
-      with bootstrap confidence intervals and k-means clusters, and its LLM assistant answers only from the data and checks its own numbers.
-      In the <a href="projects/metaex-lab.html">metaex lab</a>, I benchmarked 24 model set-ups against 54 hand-coded papers
-      before scaling to about 12,700: the best local one gets 90% of closed fields right, and 80% of its answers are confident
-      enough to accept without review.</p></li>
-  </ol>
-  <p class="story-end">What I enjoy most: messy data in, insights out automatically, and no new security holes between people and AI along the way.</p>
-</div></section>
-
-<section class="block" id="projects"><div class="wrap">
-  <div class="section-head">
-    <h2>Projects</h2>
-    <p>Newest first. Open a project for screenshots, my role and the code.</p>
-    <nav class="jump" aria-label="Jump to year">{''.join(jump)}</nav>
-  </div>
-  <div class="periods" id="project-grid">
-{chr(10).join(groups)}
-  </div>
-</div></section>
-
-<section class="block motif m-path" id="experience"><div class="wrap">
-  <div class="section-head">
-    <h2>Experience and education</h2>
-    <div class="filters" data-filter-group="#timeline" role="group" aria-label="Show">
-      <button data-filter="all" aria-pressed="true">Everything</button>
-      <button data-filter="work" aria-pressed="false">Work</button>
-      <button data-filter="edu" aria-pressed="false">Education</button>
-      <button data-filter="vol" aria-pressed="false">Volunteering</button>
+<section class="outside" id="volunteering"><div class="wrap outside-grid">
+  <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
+  <div>
+    <h2>Outside work</h2>
+    <div class="outside-item">
+      <p class="outside-big">140+</p>
+      <h3>Head of the university's video game society</h3>
+      <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
+      <p>We ran the FUM Online Game Jam, 48 hours with more than 140 participants, finalists and sponsors, and held
+      Unity and game design workshops. I designed every poster and social media visual myself, including the one on the left.</p>
+      <a href="projects/poster-design.html">See the posters</a>
+    </div>
+    <div class="outside-item">
+      <p class="outside-big">Since 09/2026</p>
+      <h3>Network mentor in my student dormitory</h3>
+      <p class="outside-org">Bonn, voluntary</p>
+      <p>When a resident's Internet stops working, I'm the person they knock on. I fix their connections and set up
+      access for everyone who moves in, so new arrivals are online from their first day.</p>
     </div>
   </div>
-  <ol class="timeline" id="timeline">
-{''.join(tl)}
-  </ol>
 </div></section>
 
-<section class="block motif m-volunteer" id="volunteering"><div class="wrap">
-  <div class="section-head"><h2>Volunteering</h2>
-    <p>Work I do for the people around me, outside any job.</p></div>
-  <div class="vol">
-    <article class="vol-item">
-      <p class="vol-big">140+</p>
-      <h3>Head of the video game student society</h3>
-      <p class="vol-org">Ferdowsi University of Mashhad, 2020–2021</p>
-      <p>I led the university's video game society. We ran the FUM Online Game Jam, a 48-hour jam with more than 140
-      participants, finalists and sponsors, and held Unity and game design workshops for students. I designed every poster
-      and social media visual for these events myself.</p>
-      <a class="tl-link" href="projects/poster-design.html">See the posters</a>
-    </article>
-    <article class="vol-item">
-      <p class="vol-big">Since 09/2026</p>
-      <h3>Network Mentor</h3>
-      <p class="vol-org">Student dormitory, Bonn</p>
-      <p>I'm the residents' first contact when their Internet stops working. I troubleshoot their connections and set up
-      access for everyone who moves in, so new arrivals are online from their first day.</p>
-    </article>
+<section class="cv" id="cv"><div class="wrap cv-grid">
+  <div>
+    <h2>CV</h2>
+    <p class="muted">Open a line for the details.</p>
+  </div>
+  <div>
+    <ol class="cv-list">
+{chr(10).join(cv)}
+    </ol>
+    <h3 class="cv-sub" id="skills">Skills</h3>
+    <dl class="skill-lines">{skills}
+      <div><dt>Languages</dt><dd>{escape(LANGUAGES.replace(' · ', ', '))}</dd></div>
+      <div><dt>Certificates</dt><dd>{escape(', '.join(CERTS))}</dd></div>
+    </dl>
   </div>
 </div></section>
 
-<section class="block motif m-network" id="skills"><div class="wrap">
-  <div class="section-head"><h2>Skills</h2></div>
-  <div class="skills">
-{skills}
-    <div class="skill"><h3>Languages</h3><ul>{''.join(f'<li>{escape(x)}</li>' for x in LANGUAGES.split(' · '))}</ul></div>
-    <div class="skill"><h3>Certificates</h3><ul>{certs}</ul></div>
-  </div>
-</div></section>
-
-<section class="contact motif m-plane" id="contact"><div class="wrap">
-  <h2>Hiring a working student in data, AI or automation?</h2>
-  <p>I'm looking for roles in NRW or remote. Email is the fastest way to reach me.</p>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Need someone who can clean the data and question the answer?</h2>
+  <p>I'm looking for a working student role in NRW or remote. Email is the fastest way to reach me.</p>
   <a class="contact-mail" href="mailto:{PERSON['email']}">{escape(PERSON['email'])}</a>
   <p class="contact-more"><a href="{PERSON['linkedin']}">LinkedIn</a> <a href="{PERSON['github']}">GitHub</a></p>
 </div></section>
@@ -844,7 +874,7 @@ def project_page(i, p):
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
 <div class="wrap">
-  <p class="crumbs"><a href="{base}index.html#projects">All projects</a></p>
+  <p class="crumbs"><a href="{base}index.html#work">All projects</a></p>
   <section class="p-hero motif m-{MOTIF.get(p['slug'], 'contours')}">
     <p class="p-meta"><span class="p-year">{escape(p['year'])}</span> {kick(p['kicker'])}</p>
     <h1>{escape(p['title'])}</h1>

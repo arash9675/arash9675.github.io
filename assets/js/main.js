@@ -1,4 +1,4 @@
-// Theme toggle, mobile menu, experience tabs, project filter, lightbox, reveal-on-scroll.
+// Theme toggle, mobile menu, lightbox, hero data demo, project index preview, reveal-on-scroll.
 (function () {
   const root = document.documentElement;
   const store = {
@@ -75,14 +75,70 @@
       });
     }
 
+
+    // Hero demo: messy cells are fixed one by one, the duplicate row drops out, then the table turns into the chart.
+    const demo = document.querySelector('[data-demo]');
+    if (demo) {
+      const cells = [...demo.querySelectorAll('td[data-clean]')];
+      cells.forEach(td => { td.dataset.raw = td.textContent; });
+      const dup = demo.querySelector('[data-drop]');
+      const state = demo.querySelector('.demo-state');
+      let timers = [];
+      const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+      const finish = () => {
+        cells.forEach(td => { td.textContent = td.dataset.clean; td.classList.add('fix'); });
+        if (dup) dup.classList.add('gone');
+        demo.classList.add('charted'); state.textContent = 'chart';
+      };
+      const play = () => {
+        timers.forEach(clearTimeout); timers = [];
+        demo.classList.add('armed'); demo.classList.remove('charted');
+        cells.forEach(td => { td.textContent = td.dataset.raw; td.classList.remove('fix'); });
+        if (dup) dup.classList.remove('gone');
+        state.textContent = 'raw';
+        let t = 900;
+        later(() => { state.textContent = 'cleaning'; }, t);
+        cells.forEach((td, i) => later(() => { td.textContent = td.dataset.clean; td.classList.add('fix'); }, t + i * 120));
+        t += cells.length * 120 + 200;
+        if (dup) later(() => dup.classList.add('gone'), t);
+        later(() => { state.textContent = 'clean'; }, t + 400);
+        later(() => { demo.classList.add('charted'); state.textContent = 'chart'; }, t + 1500);
+      };
+      const btn = demo.querySelector('.demo-replay');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        demo.classList.add('armed'); finish();
+        btn.addEventListener('click', finish);
+      } else {
+        play();
+        btn.addEventListener('click', play);
+      }
+    }
+
+    // Project index: on a mouse, the hovered project's picture follows the cursor.
+    const rows = document.querySelectorAll('.ix-row[data-img]');
+    if (rows.length && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const fl = document.createElement('img');
+      fl.className = 'ix-float'; fl.alt = '';
+      document.body.appendChild(fl);
+      rows.forEach(r => {
+        r.addEventListener('mouseenter', () => { fl.src = r.dataset.img; fl.classList.add('on'); });
+        r.addEventListener('mouseleave', () => fl.classList.remove('on'));
+        r.addEventListener('mousemove', e => {
+          const x = Math.min(e.clientX + 24, innerWidth - 320);
+          fl.style.transform = `translate(${x}px, ${Math.max(70, e.clientY - 60)}px)`;
+        });
+      });
+    }
+
     // Intro animations: sections and their children rise in as they scroll into view, siblings staggered.
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!calm && 'IntersectionObserver' in window) {
       root.classList.add('anim');
       const name = document.querySelector('.hero-name');
       if (name) name.querySelectorAll('span').forEach(s => { s.innerHTML = '<i>' + s.innerHTML + '</i>'; });
-      const groups = ['.hero-grid > *', '.stats > li', '.section-head > *', '.period-year', '.entry',
-        '.timeline > .tl-item', '.story > li', '.story-end', '.vol > .vol-item', '.skills > .skill', '.contact .wrap > *', '.crumbs', '.p-hero > *', '.facts > div',
+      const groups = ['.hero-copy > *', '.demo', '.story > li', '.work-h', '.case', '.ix-h', '.ix > li',
+        '.outside-poster', '.outside h2', '.outside-item', '.cv-grid h2', '.cv-list > li', '.skill-lines > div',
+        '.contact .wrap > *', '.crumbs', '.p-hero > *', '.facts > div',
         '.video', '.p-main > h2, .p-main > p, .p-main > ul, .p-main > div, .p-main > figure', '.shot', '.p-side > *', '.next-prev'];
       const io = new IntersectionObserver(entries => entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
