@@ -99,8 +99,8 @@ those polygons, where the two disagree, and what each one can safely be used for
         "cover": "assets/img/metaex/pipeline.svg",
         "badge": "Ongoing",
         "facts": [("Context", "Lab, University of Bonn"), ("Role", "Researcher / developer"),
-                  ("Best result", "88% accuracy · κ 0.71"), ("Corpus", "10,352 papers, 5 venues")],
-        "stack": ["Python", "Ollama", "Self-hosted LLMs", "TypeSafe JEV API", "SQLite", "OpenAlex", "LaTeX"],
+                  ("Set-ups", "14 across 8 models"), ("Gold", "54 papers, 467 tests")],
+        "stack": ["Python", "Ollama", "Qwen 27B", "Decision models (System One API)", "TypeSafe Jev API", "JSON Schema", "Bootstrap CIs", "OpenAlex", "LaTeX"],
         "repo": None,
         "role": "Researcher and developer in a university lab. I built the extraction toolkit, designed the benchmark, "
                 "ran the model comparisons and wrote the lab reports.",
@@ -108,68 +108,141 @@ those polygons, where the two disagree, and what each one can safely be used for
 <h2>The problem</h2>
 <p>Meta-research in usable security depends on papers coded by hand: how many participants, which study method,
 which statistical tests. That is slow, hard to repeat for new venues and years, and coders disagree with each other.
-metaex lets language models do the first pass and measures how far their answers can be trusted.</p>
+metaex lets models do the first pass and measures how far their answers can be trusted.</p>
 
 <h2>Research questions</h2>
 <ul>
-  <li><b>Accuracy:</b> how well do the models answer a fixed set of questions about a paper, compared with the human
-      annotations of Ortloff et al.?</li>
+  <li><b>Accuracy:</b> how well do the models fill in the coding scheme, compared with the human coding of Ortloff et al.?</li>
   <li><b>Calibration:</b> are the confidence scores honest enough that low-confidence answers can be handed to a person?</li>
   <li><b>Transfer:</b> does the pipeline still work on papers from a psychology and a medicine journal, which are written differently?</li>
 </ul>
 
 <h2>Data</h2>
 <ul>
-  <li><b>Gold set:</b> 54 papers that Ortloff et al. coded by hand, used as the reference for every score.</li>
-  <li><b>Corpus:</b> 10,352 papers from 2022–2026 at CHI, USENIX Security, IEEE S&amp;P, ACM CCS and SOUPS, filtered to
-      about 1,075 empirical studies with human participants.</li>
-  <li><b>Paper text:</b> HTML where available, because it keeps sections and tables intact; PDF conversion as a
-      documented fallback. Open-access PDFs are found through OpenAlex.</li>
+  <li><b>Gold standard:</b> Ortloff et al.'s PowerDB, 54 usable-security papers with 467 hand-coded hypothesis tests.</li>
+  <li><b>Annotation form:</b> 39 fields per paper. 29 closed fields (yes/no and multiple choice, such as research type,
+      data collection methods and which test families are used), 9 open fields (title, authors, year, number of studies,
+      sample size, population, platform, study list) and the full list of hypothesis tests with their statistics.
+      34 fields mirror PowerDB; 5 are my extensions (sample size justified, power analysis, effect sizes reported,
+      recruitment platform, population).</li>
+  <li><b>Corpus for the full run:</b> 10,352 papers from 2022–2026 at CHI, USENIX Security, IEEE S&amp;P, ACM CCS and SOUPS,
+      filtered to about 1,075 empirical studies with human participants. Open-access PDFs come through OpenAlex.</li>
 </ul>
 
-<h2>The schema</h2>
-<p>Every paper is answered with the same typed questions, so answers can be compared across papers without parsing free text.
-Bibliographic fields come straight from the metadata.</p>
+<h2>Three kinds of model, four ways to combine them</h2>
+<ul>
+  <li><b>Decision models:</b> they never write text. Each gets the paper and a set of typed questions and returns a
+      probability per option, so every answer comes with a confidence. Requests are capped at 64 KiB, so long papers lose
+      their reference list and are split on paragraph boundaries, each part repeating title and abstract. Open fields
+      become choices among candidate strings found in the paper, and every p-value passage is classified by test family.
+      The numbers are parsed from the text, so a decision model cannot invent a value.</li>
+  <li><b>Generative LLMs:</b> one request with the whole paper and the form, answer forced into a JSON schema
+      (temperature 0, seed 42, 64k context), retried once if it breaks a rule.</li>
+  <li><b>Hybrids:</b> the decision model answers the closed fields, the LLM the open fields and the tests. The routed
+      hybrid sends a closed field to the LLM only where the LLM scored more than 0.02 higher on the 20-paper run.</li>
+  <li><b>Jev:</b> TypeSafe's hosted decision model on the same interface, billed at $0.042 per million input tokens.</li>
+</ul>
 <div class="table-wrap"><table>
-  <thead><tr><th>Field</th><th>Question type</th><th>Example answers</th></tr></thead>
+  <thead><tr><th>Model</th><th>Role</th><th>Size</th><th>Quantization</th><th>Context used</th></tr></thead>
   <tbody>
-    <tr><td>Study type</td><td>Choice</td><td>Survey, lab study, interview</td></tr>
-    <tr><td>Study design</td><td>Choice</td><td>Within, between, mixed</td></tr>
-    <tr><td>Statistical test used</td><td>Yes or no, one per test</td><td>Fisher's exact test: yes</td></tr>
-    <tr><td>Sample size justified</td><td>Yes or no</td><td>Yes, no</td></tr>
-    <tr><td>Sample size</td><td>Ordinal</td><td>Under 30, 30 to 100, over 100</td></tr>
+    <tr><td>qwen3.8:27b</td><td>LLM</td><td>27.3B dense</td><td>Q8_0</td><td>64k</td></tr>
+    <tr><td>nemotron-3.5-lightning:30b</td><td>LLM</td><td>32.9B MoE, 3B active</td><td>Q8_0</td><td>64k</td></tr>
+    <tr><td>pplx-decider:27b</td><td>Decision</td><td>26.1B</td><td>MXFP8</td><td>32k</td></tr>
+    <tr><td>kev:27b</td><td>Decision</td><td>25.6B</td><td>BF16</td><td>72k</td></tr>
+    <tr><td>nimble-v3</td><td>Decision</td><td>9.0B</td><td>MXFP8</td><td>32k</td></tr>
+    <tr><td>kev:4b</td><td>Decision</td><td>4.2B</td><td>Q8_0</td><td>72k</td></tr>
+    <tr><td>d3:9b</td><td>Decision</td><td>8.4B</td><td>MXFP8</td><td>256k (dropped: 4–12× slower)</td></tr>
+    <tr><td>jev-latest</td><td>Decision (hosted)</td><td>not published</td><td></td><td></td></tr>
+  </tbody>
+</table></div>
+<p>The local models run on the lab's Mac Studio (M3 Ultra, 512 GB unified memory) under Ollama, one request at a time.
+Two more decision models were excluded because their 4k and 16k windows could not hold a whole paper, and the 120B-class
+LLMs were left out to keep run times manageable. 14 set-ups in total.</p>
+
+<h2>Staged evaluation</h2>
+<p>Prompts stay frozen during a run, so set-ups remain comparable. <b>Stage 1</b> runs every set-up on one paper as a
+functional check and timing basis. <b>Stage 2</b> runs 20 papers, which sets the routing of the routed hybrid and gives
+confidence intervals. <b>Stage 3</b> runs all 54 papers.</p>
+
+<h2>Stage 1 in numbers</h2>
+<p>One paper (Acar et al., IEEE S&amp;P 2017): 25 scored closed fields, 7 coded hypothesis tests, about 23,700 tokens of text.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Set-up</th><th>Closed</th><th>Open</th><th>Tests TP/FP/FN</th><th>Test F1</th><th>Seconds</th></tr></thead>
+  <tbody>
+    <tr><td>Decision only, pplx-decider 27B</td><td>23/25</td><td>0.80</td><td>6/48/1</td><td>0.20</td><td>236</td></tr>
+    <tr><td>Decision only, nimble-v3</td><td>22/25</td><td>0.80</td><td>6/47/1</td><td>0.20</td><td>99</td></tr>
+    <tr><td>Decision only, kev 27B</td><td>22/25</td><td>0.80</td><td>6/49/1</td><td>0.19</td><td>212</td></tr>
+    <tr><td>Decision only, kev 4B</td><td>20/25</td><td>0.80</td><td>4/76/3</td><td>0.09</td><td>71</td></tr>
+    <tr><td>LLM only, Qwen 27B</td><td>20/25</td><td>1.00</td><td>7/0/0</td><td>1.00</td><td>234</td></tr>
+    <tr><td>LLM only, Nemotron 30B</td><td>21/25</td><td>1.00</td><td>0/1/7</td><td>0.00</td><td>29</td></tr>
+    <tr><td><b>Hybrid pplx-decider + Qwen</b></td><td><b>23/25</b></td><td><b>1.00</b></td><td><b>6/0/1</b></td><td><b>0.92</b></td><td><b>248</b></td></tr>
+    <tr><td>Hybrid kev 27B + Qwen</td><td>21/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>232</td></tr>
+    <tr><td>Hybrid nimble-v3 + Qwen</td><td>22/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>179</td></tr>
+    <tr><td>Hybrid kev 4B + Qwen</td><td>21/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>194</td></tr>
+    <tr><td>Hybrid Jev + Qwen</td><td>20/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>167</td></tr>
+    <tr><td>Jev, closed fields only</td><td>20/25</td><td></td><td></td><td></td><td>1</td></tr>
+    <tr><td>Jev, span mode</td><td>20/25</td><td>0.80</td><td>6/48/1</td><td>0.20</td><td>4</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><b>Best candidate:</b> the pplx-decider + Qwen hybrid, with the best closed score, precise tests, about 4 minutes
+      per paper and no API cost. Jev + Qwen gives the same tests in under 3 minutes for about $0.001 per paper.</li>
+  <li><b>Decision models alone</b> get the simple open fields right without any chance of hallucinating, but accept
+      47–76 passages that are not tests, so their test precision is about 0.1.</li>
+  <li><b>Nemotron</b> is the fastest model (29 s) but found no test at all.</li>
+  <li>One paper cannot rank models: one closed field is 4 points. That is what the 20- and 54-paper runs are for.</li>
+</ul>
+
+<h2>Error analysis</h2>
+<p>Decision models give probabilities, never reasons, so I built an occlusion probe: cut the paper into 73 windows,
+ask each window alone, refine to about 400-character passages, then remove the triggering passages and ask again.
+On the five closed fields Jev got wrong this took 145 requests for about $0.008.</p>
+<ul>
+  <li>Three were model errors: the related-work section and quotes included for colour pushed research type and
+      qualitative analysis the wrong way, and recording a remote task was read as observation.</li>
+  <li>Two were definition mismatches in the schema, not the model: 13 and 14 of 15 set-ups disagreed with the gold on
+      logging and artefact analysis because my field definitions are broader than the original codebook.</li>
+  <li>Taking the maximum over paper parts favours yes when one half says no.</li>
+</ul>
+
+<h2>Time and cost</h2>
+<p>The local cost is electricity only, assuming a 200 W draw at €0.30 per kWh.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Run</th><th>Time</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>Remaining 53 papers, all set-ups one after another</td><td>30.6 h</td><td>≈ €1.84 + $0.25 API</td></tr>
+    <tr><td>Remaining 53 papers, best hybrid</td><td>3.7 h</td><td>≈ €0.22</td></tr>
+    <tr><td>10,000 papers, Jev span mode</td><td>minutes</td><td>$25</td></tr>
+    <tr><td>10,000 papers, nimble-v3 decision only</td><td>11.5 days</td><td>≈ €16</td></tr>
+    <tr><td>10,000 papers, pplx-decider + Qwen hybrid</td><td>28.7 days</td><td>≈ €41</td></tr>
+    <tr><td>10,000 papers, Jev + Qwen hybrid</td><td>19.3 days</td><td>≈ €28 + $11</td></tr>
   </tbody>
 </table></div>
 
-<h2>Extraction setups</h2>
-<ul>
-  <li><b>Four modes:</b> LLM-only, decision-only (yes/no on candidates), hybrid, and routed hybrid that sends each field
-      to the mode that handles it best.</li>
-  <li><b>Verification:</b> every answer has to point to a span and quote in the paper; an LLM judge reviews what is left.</li>
-  <li><b>Models:</b> local open-weight models on the lab's Ollama GPU server, including custom batched configurations,
-      compared with a hosted extraction API (TypeSafe's Jev decision model).</li>
-</ul>
-
 <h2>How it is scored</h2>
 <ul>
-  <li>Accuracy, precision, recall and Cohen's κ per field against the human coders.</li>
-  <li>Span overlap for quoted evidence and F1 for the list of hypothesis tests.</li>
-  <li>Calibration with reliability diagrams, expected calibration error, and accuracy when only answers above a
-      confidence threshold are accepted automatically.</li>
-  <li>A manual read of every disagreement to find error types, such as missed tables or ambiguous wording.</li>
+  <li><b>Closed fields:</b> accuracy, Cohen's κ per field (linearly weighted for ordered scores) and 95% confidence
+      intervals from a bootstrap over papers with 2,000 resamples.</li>
+  <li><b>Open fields:</b> exact match for numbers, word-level F1 for text and item F1 for lists, with items matched at 85% string similarity.</li>
+  <li><b>Hypothesis tests:</b> one-to-one greedy matching within the same test family by sample size and p-value, then
+      precision, recall and F1, and a check of every coded detail on the matched pairs.</li>
+  <li><b>Does it change the conclusion?</b> Test power is recomputed from the gold and from the extracted values with the
+      same formulas, to see whether automatic extraction would change what the meta-study concludes.</li>
 </ul>
 
 <h2>Results so far</h2>
 <p>The best hosted run reached <b>88% accuracy</b> on closed fields with <b>Cohen's κ 0.71</b> against the human
-coders and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. A full run over the
-filtered corpus is estimated at about <b>2.2 days</b>.</p>
+coders and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. A full run over the filtered
+corpus is estimated at about <b>2.2 days</b>.</p>
 
 <h2>Next steps</h2>
 <ul>
-  <li>Finish the calibration analysis and pick a confidence threshold for automatic acceptance.</li>
-  <li>Run the full corpus of about 1,075 studies.</li>
-  <li>Test transfer on the psychology and medicine journals.</li>
-  <li>Write up the error analysis in the final lab report (lab ends 02/2027).</li>
+  <li>Narrow logging and artefact analysis to match the original codebook, and define observation as a researcher watching.</li>
+  <li>Leave the related-work section out of the text sent with method questions.</li>
+  <li>Compare other rules for merging answers across paper parts.</li>
+  <li>Ask the LLM for a verbatim evidence quote per answer, checked against the paper, so Qwen can be explained like Jev.</li>
+  <li>A fast mode that first asks "is this a test reported in this paper?" before the family question, to fix decision-model precision.</li>
+  <li>Calibration analysis, transfer to psychology and medicine, and the full corpus run.</li>
 </ul>
 """,
         "shots_title": "Pipeline",
