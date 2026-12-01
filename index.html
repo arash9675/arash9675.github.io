@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arash Astanboos · Portfolio</title>
+<meta name="description" content="Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.">
+<meta property="og:title" content="Arash Astanboos · Portfolio">
+<meta property="og:description" content="Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">AA</span>Arash Astanboos</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<section class="hero" id="about"><div class="wrap hero-grid">
+  <div class="reveal">
+    <div class="eyebrow">Portfolio · Bonn, Germany</div>
+    <h1>I build <span>dashboards</span>, data pipelines and games.</h1>
+    <p class="lead">I'm Arash, an M.Sc. Computer Science student at the University of Bonn specialising in data science.
+    I spent two years in business intelligence at Toyota Kreditbank building ETL and Power BI / Tableau dashboards,
+    and before that I made games: as a Unity programmer and project lead at Unbound Game Studio and as co-founder of
+    Repolarity Studio. Today I build geospatial dashboards, LLM pipelines and automation, and still make games on the side.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">See my projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      
+    </div>
+  </div>
+  <aside class="hero-card reveal">
+    <div class="photo-slot">Photo</div>
+    <dl>
+      <dt>Focus</dt><dd>AI &amp; Automation · Data Analytics &amp; Dashboards</dd>
+      <dt>Studying</dt><dd>M.Sc. Computer Science, University of Bonn (expected 12/2027)</dd>
+      <dt>Based in</dt><dd>Bonn, Germany</dd>
+      <dt>Languages</dt><dd>Persian (native) · English (C1, IELTS 7.0) · German (working towards B1)</dd>
+    </dl>
+  </aside>
+</div>
+<div class="wrap"><div class="stats">
+  <div class="stat reveal"><b>2 yrs</b><span>BI &amp; data analytics at Toyota Kreditbank</span></div>
+  <div class="stat reveal"><b>5+</b><span>Power BI and Tableau dashboards used by Finance and Operations</span></div>
+  <div class="stat reveal"><b>3</b><span>released games I worked on</span></div>
+  <div class="stat reveal"><b>140+</b><span>participants at the game jam I organised</span></div>
+</div></div>
+</section>
+
+<section class="block" id="projects"><div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Selected work</div><h2>Projects</h2>
+    <p class="muted">Click any project for screenshots, my role and the code.</p></div>
+    <div class="tabs" data-filter-group="#project-grid" role="group" aria-label="Filter projects">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="data" aria-pressed="false">Data</button>
+      <button data-filter="ai" aria-pressed="false">AI</button>
+      <button data-filter="automation" aria-pressed="false">Automation</button>
+      <button data-filter="games" aria-pressed="false">Games</button>
+      <button data-filter="design" aria-pressed="false">Design</button>
+    </div>
+  </div>
+  <div class="grid" id="project-grid">
+<a class="card reveal featured" href="projects/gras-dashboard.html" data-tags="data ai">
+  <div class="card-media"><img src="assets/img/gras/overview.webp" alt="Forest-map comparison dashboard" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Geospatial data · Dashboard · LLM assistant</span><span>10/2026</span></div>
+    <h3>Forest-map comparison dashboard</h3>
+    <p>Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?</p>
+    <ul class="chips"><li class="chip">Python</li><li class="chip">PostgreSQL / PostGIS</li><li class="chip">Google Earth Engine</li><li class="chip">Streamlit</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/metaex-lab.html" data-tags="ai data">
+  <div class="card-media"><img src="assets/img/metaex/pipeline.svg" alt="LLM-assisted meta-research extraction" loading="lazy"><span class="badge">Ongoing</span></div>
+  <div class="card-body">
+    <div class="card-meta"><span>LLM pipeline · Evaluation · Usable security</span><span>10/2026 – 02/2027</span></div>
+    <h3>LLM-assisted meta-research extraction</h3>
+    <p>metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale to thousands of papers.</p>
+    <ul class="chips"><li class="chip">Python</li><li class="chip">Ollama</li><li class="chip">Self-hosted LLMs</li><li class="chip">TypeSafe JEV API</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/unbound-games.html" data-tags="games">
+  <div class="card-media"><img src="assets/img/unbound/tokhme-morgh-mother-hen.webp" alt="Games at Unbound Game Studio" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Game development · Unity3D · Project lead</span><span>2018 – 2019</span></div>
+    <h3>Games at Unbound Game Studio</h3>
+    <p>Programmer, level designer, QA and later project lead on the studio&#x27;s mobile and VR games: the platformer “The Tokhme-Morgh”, the brain-training game “Zero One” and the VR game “The Tooth Fairy”.</p>
+    <ul class="chips"><li class="chip">Unity3D</li><li class="chip">C#</li><li class="chip">Level design</li><li class="chip">QA</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/traffic-forecasting.html" data-tags="data ai">
+  <div class="card-media"><img src="assets/img/traffic/gps-vs-gt.webp" alt="Traffic speed forecasting with Graph Transformers" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Machine learning · Graph neural networks</span><span>Summer 2025</span></div>
+    <h3>Traffic speed forecasting with Graph Transformers</h3>
+    <p>University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.</p>
+    <ul class="chips"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">PyTorch Geometric</li><li class="chip">Graph Transformer</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/n8n-automation.html" data-tags="ai automation">
+  <div class="card-media"><img src="assets/img/n8n/workflow.webp" alt="Self-hosted AI automation with n8n" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Automation · LLM · APIs</span><span>2026</span></div>
+    <h3>Self-hosted AI automation with n8n</h3>
+    <p>n8n workflows on my own server: a job-matching pipeline that fetches postings via API and has an LLM score each one against my CV, plus a Telegram-triggered YouTube pipeline.</p>
+    <ul class="chips"><li class="chip">n8n</li><li class="chip">JavaScript</li><li class="chip">Gemini API</li><li class="chip">Telegram Bot API</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/termincheck.html" data-tags="automation">
+  <div class="card-media"><img src="assets/img/termincheck/cover.svg" alt="TerminCheck" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Automation · Web scraping</span><span>08/2026</span></div>
+    <h3>TerminCheck</h3>
+    <p>A Telegram bot that watches the Bonn immigration office&#x27;s booking calendar and alerts the moment a free appointment appears, with a screenshot.</p>
+    <ul class="chips"><li class="chip">Python</li><li class="chip">Playwright</li><li class="chip">Headless Chromium</li><li class="chip">Telegram Bot API</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/repolarity-studio.html" data-tags="games">
+  <div class="card-media"><img src="assets/img/repolarity/murder-in-shelter.webp" alt="Murder in Shelter · Repolarity Studio" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Game studio · Co-founder · Game design</span><span>2020 – 2022</span></div>
+    <h3>Murder in Shelter · Repolarity Studio</h3>
+    <p>Co-founded a small studio and designed “Murder in Shelter”, a multiplayer 2D social-deduction game inspired by Mafia (Werewolf), released on Cafe Bazaar.</p>
+    <ul class="chips"><li class="chip">Game design</li><li class="chip">Multiplayer</li><li class="chip">Scrum</li><li class="chip">Jira</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/skydive.html" data-tags="games">
+  <div class="card-media"><img src="assets/img/skydive/land-on-target.webp" alt="Skydiving VR simulator" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>VR · Unity</span><span>2022</span></div>
+    <h3>Skydiving VR simulator</h3>
+    <p>A skydiving simulator for VR where the player has to land on a target, built in Unity with the XR Interaction Toolkit. MVP.</p>
+    <ul class="chips"><li class="chip">Unity</li><li class="chip">C#</li><li class="chip">XR Interaction Toolkit</li><li class="chip">XR Device Simulator</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+<a class="card reveal" href="projects/poster-design.html" data-tags="design">
+  <div class="card-media"><img src="assets/img/design/gamejam-poster-orange.webp" alt="Posters and event graphics" loading="lazy" style="object-position:center 30%"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Graphic design · Photoshop</span><span>2019 – 2020</span></div>
+    <h3>Posters and event graphics</h3>
+    <p>Posters, social media visuals and covers I designed for the university game society&#x27;s game jam, workshops and events.</p>
+    <ul class="chips"><li class="chip">Photoshop</li><li class="chip">Layout</li><li class="chip">Typography (Persian &amp; Latin)</li><li class="chip">Social media visuals</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+  </div>
+</div></section>
+
+<section class="block" id="experience"><div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Career</div><h2>Experience &amp; education</h2></div>
+    <div class="tabs" data-filter-group="#timeline" role="group" aria-label="Filter timeline">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="work" aria-pressed="false">Work</button>
+      <button data-filter="edu" aria-pressed="false">Education</button>
+      <button data-filter="vol" aria-pressed="false">Volunteering</button>
+    </div>
+  </div>
+  <ol class="timeline" id="timeline">
+<li class="tl-item  reveal" data-tags="work">
+  <div class="tl-card"><div class="tl-top"><h3>Solo Game Developer (side project)</h3><span class="tl-when">2026 – present</span></div>
+  <div class="tl-org">Independent · Bonn</div><ul><li>Design and develop a mobile strategy game in Godot; build fast prototypes to test ideas before full development.</li></ul></div></li><li class="tl-item  reveal" data-tags="work">
+  <div class="tl-card"><div class="tl-top"><h3>Working Student, Service (20 h/week)</h3><span class="tl-when">06/2026 – 10/2026</span></div>
+  <div class="tl-org">Subway · Bonn</div><ul><li>Recorded and calculated daily sales, cash and stock reconciliation, end-of-day reports.</li></ul></div></li><li class="tl-item  reveal" data-tags="work">
+  <div class="tl-card"><div class="tl-top"><h3>Working Student, Business Intelligence &amp; Data Analytics</h3><span class="tl-when">02/2024 – 01/2026</span></div>
+  <div class="tl-org">Toyota Kreditbank GmbH · Cologne</div><ul><li>Designed, built and maintained ETL transformations in SQL and Python; analysed operational and financial data in Snowflake and Informix.</li><li>Developed more than 5 Power BI and Tableau dashboards that Finance and Operations used to monitor performance KPIs.</li><li>Prepared and validated data for the monthly close and maintained reports.</li><li>Validated the data migration of the European branches: contracts, vehicles, customers and their relationships across all affected tables.</li><li>Documented data quality issues in Jira Service Management and resolved them with IT.</li></ul></div></li><li class="tl-item  reveal" data-tags="work">
+  <div class="tl-card"><div class="tl-top"><h3>Co-founder, Project Lead and Game Designer</h3><span class="tl-when">08/2020 – 08/2022</span></div>
+  <div class="tl-org">Repolarity Studio · Mashhad</div><ul><li>Led a small team with Scrum in Jira and released the game “Murder in Shelter” on Cafe Bazaar.</li></ul><a class="tl-link" href="projects/repolarity-studio.html">See the project →</a></div></li><li class="tl-item  reveal" data-tags="work">
+  <div class="tl-card"><div class="tl-top"><h3>Junior Programmer, Project Lead from 09/2018</h3><span class="tl-when">01/2018 – 09/2019</span></div>
+  <div class="tl-org">Unbound Game Studio · Mashhad</div><ul><li>Developed mini-games in Unity3D (C#), including the published cognitive-training game “Zero-One”.</li><li>As project lead for several hyper-casual games, introduced Kanban and Scrum, ran A/B tests and used user metrics to prioritise fixes.</li></ul><a class="tl-link" href="projects/unbound-games.html">See the project →</a></div></li><li class="tl-item edu reveal" data-tags="edu">
+  <div class="tl-card"><div class="tl-top"><h3>M.Sc. Computer Science</h3><span class="tl-when">10/2023 – expected 12/2027</span></div>
+  <div class="tl-org">University of Bonn</div><ul><li>Data science and machine learning: Foundations of Data Science, Principles of Data Mining, Spatio-Temporal Data Analytics, Biomedical Data Science and AI.</li><li>Security: Secure Software Engineering, Side Channel Attacks, Security in Digital Supply Chains, Human Factors of Security and Privacy.</li></ul></div></li><li class="tl-item edu reveal" data-tags="edu">
+  <div class="tl-card"><div class="tl-top"><h3>B.Sc. Software Engineering</h3><span class="tl-when">2017 – 2021</span></div>
+  <div class="tl-org">Ferdowsi University of Mashhad</div><ul><li>Software architecture, database systems and algorithms; projects on image classification with pretrained CNNs and a weighted TF-IDF recommender.</li></ul></div></li><li class="tl-item  reveal" data-tags="vol">
+  <div class="tl-card"><div class="tl-top"><h3>Network Mentor (voluntary)</h3><span class="tl-when">09/2026 – present</span></div>
+  <div class="tl-org">Student dormitory · Bonn</div><ul><li>Troubleshoot residents&#x27; Internet problems and set up the connection for new arrivals.</li></ul></div></li><li class="tl-item  reveal" data-tags="vol">
+  <div class="tl-card"><div class="tl-top"><h3>Head of the video game student society</h3><span class="tl-when">2020 – 2021</span></div>
+  <div class="tl-org">Ferdowsi University of Mashhad</div><ul><li>Organised a game jam with 140+ participants and designed the event posters.</li></ul><a class="tl-link" href="projects/poster-design.html">See the project →</a></div></li>
+  </ol>
+</div></section>
+
+<section class="block" id="skills"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Toolbox</div><h2>Skills</h2></div></div>
+  <div class="skills">
+<div class="skill reveal"><h3>Programming</h3><ul class="chips"><li class="chip">Python (Pandas, NumPy, scikit-learn, PyTorch)</li><li class="chip">SQL (advanced)</li><li class="chip">C#</li><li class="chip">Java</li><li class="chip">JavaScript (n8n)</li><li class="chip">MATLAB</li></ul></div>
+<div class="skill reveal"><h3>BI &amp; databases</h3><ul class="chips"><li class="chip">Power BI</li><li class="chip">Tableau</li><li class="chip">Snowflake (Snowpark)</li><li class="chip">Informix</li><li class="chip">PostgreSQL / PostGIS</li><li class="chip">Data modelling</li><li class="chip">Excel</li></ul></div>
+<div class="skill reveal"><h3>Data science &amp; ML</h3><ul class="chips"><li class="chip">Regression &amp; classification</li><li class="chip">Graph neural networks</li><li class="chip">Time-series forecasting</li><li class="chip">Cohen&#x27;s kappa, calibration</li><li class="chip">A/B testing</li></ul></div>
+<div class="skill reveal"><h3>GenAI &amp; automation</h3><ul class="chips"><li class="chip">LLM agents with controlled tool use</li><li class="chip">LLM evaluation (κ, LLM-as-judge)</li><li class="chip">Self-hosted LLMs (Ollama)</li><li class="chip">Gemini API</li><li class="chip">Prompt engineering</li><li class="chip">n8n</li><li class="chip">Playwright</li></ul></div>
+<div class="skill reveal"><h3>Geospatial</h3><ul class="chips"><li class="chip">Google Earth Engine</li><li class="chip">PostGIS</li><li class="chip">GeoJSON</li><li class="chip">Remote sensing (10 m forest maps)</li></ul></div>
+<div class="skill reveal"><h3>Engineering &amp; tools</h3><ul class="chips"><li class="chip">Docker</li><li class="chip">GitHub Actions (CI/CD)</li><li class="chip">Git</li><li class="chip">Jira, Confluence</li><li class="chip">Scrum, Kanban</li><li class="chip">Unity3D, Godot</li></ul></div>
+  </div>
+  <div class="skills" style="margin-top:14px">
+    <div class="skill reveal"><h3>Languages</h3><p class="muted small" style="margin:0">Persian (native) · English (C1, IELTS 7.0) · German (working towards B1)</p></div>
+    <div class="skill reveal" style="grid-column: span 2"><h3>Certificates</h3><ul class="muted small" style="margin:0;padding-left:18px"><li>Data Visualisation in Tableau (Great Learning, 2026)</li><li>Data Visualization with Power BI (Udemy, 2026)</li><li>Data-Driven Decision Making &amp; Cost-Benefit Analysis (Udemy, 2026)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="contact"><div class="wrap">
+  <div class="contact reveal">
+    <div><h2>Let's work together</h2>
+    <p>I'm looking for working-student roles in data, AI and automation in NRW or remote. Write to me any time.</p></div>
+    <div class="contact-links">
+      <a href="mailto:arash.astan@uni-bonn.de"><span>Email</span><span>arash.astan@uni-bonn.de</span></a>
+      <a href="https://linkedin.com/in/arash-astanboos"><span>LinkedIn</span><span>arash-astanboos</span></a>
+      <a href="https://github.com/arash9675"><span>GitHub</span><span>arash9675</span></a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

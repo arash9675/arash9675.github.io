@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest-map comparison dashboard · Arash Astanboos</title>
+<meta name="description" content="Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?">
+<meta property="og:title" content="Forest-map comparison dashboard · Arash Astanboos">
+<meta property="og:description" content="Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">AA</span>Arash Astanboos</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+  <section class="p-hero">
+    <div class="eyebrow">Geospatial data · Dashboard · LLM assistant · 10/2026</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Forest-map comparison dashboard</h1>
+    <p class="lead">Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?</p>
+    <div class="facts"><div class="fact"><small>Type</small><span>Individual project</span></div><div class="fact"><small>Context</small><span>Job-application assignment</span></div><div class="fact"><small>Stack</small><span>PostGIS · Earth Engine · Streamlit</span></div><div class="fact"><small>Quality</small><span>27 tests · CI</span></div></div>
+  </section>
+  
+  <div class="p-layout">
+    <article class="p-main">
+      
+<h2>The question</h2>
+<p>Every one of the 198 hand-drawn polygons was tree-covered before 2020 and cleared afterwards. A good 2020 baseline
+for deforestation monitoring should therefore show trees there. The dashboard measures what each dataset says inside
+those polygons, where the two disagree, and what each one can safely be used for.</p>
+<h2>What it found</h2>
+<ul>
+  <li>ForTy marks <b>89.8%</b> of the polygon area as tree cover, GFC2020 only <b>37.5%</b>.</li>
+  <li>The gap is widest in Uganda, where GFC2020 maps about 19% as forest.</li>
+  <li>Most of the gap is a conflict over natural forest, not a difference in definitions: GFC2020 deliberately leaves
+      tree crops and agroforestry out, which explains only a small part.</li>
+  <li>The polygons are positive-only evidence, so the analysis reports omission (a lower bound) and agreement,
+      never accuracy.</li>
+</ul>
+<h2>How it is built</h2>
+<ul>
+  <li><b>Pipeline:</b> GeoJSON upload → PostGIS → one Earth Engine extraction per polygon set, stored as an
+      area-weighted pixel histogram per polygon on the 10 m grid.</li>
+  <li><b>Analysis:</b> 95% bootstrap intervals per region, pixel cross-tabs, k-means location clusters (k chosen by
+      silhouette), eleven named SQL insight queries.</li>
+  <li><b>Assistant:</b> an optional Gemini page answers questions only from those queries and metrics, shows the SQL
+      and rows behind every answer, and checks its numbers against them. Groq is the fallback when Gemini is busy.</li>
+  <li><b>Delivery:</b> Docker Compose starts everything from a clean checkout. GitHub Actions runs lint, the tests
+      against a throwaway PostGIS, and an image build on every push.</li>
+</ul>
+
+      <h2>Pages of the app</h2><div class="gallery two"><figure class="shot reveal"><button aria-label="Enlarge: Choose data"><img src="../assets/img/gras/start.webp" alt="Choose data: Pick the reference polygons or upload your own GeoJSON; cached results open instantly." loading="lazy"></button><figcaption><b>Choose data.</b> Pick the reference polygons or upload your own GeoJSON; cached results open instantly.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Overview"><img src="../assets/img/gras/overview.webp" alt="Overview: Headline numbers per region with 95% bootstrap intervals, and ForTy&#x27;s class mix." loading="lazy"></button><figcaption><b>Overview.</b> Headline numbers per region with 95% bootstrap intervals, and ForTy&#x27;s class mix.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Insights"><img src="../assets/img/gras/insights.webp" alt="Insights: Eleven named SQL queries, each with its answer, chart, SQL and rows." loading="lazy"></button><figcaption><b>Insights.</b> Eleven named SQL queries, each with its answer, chart, SQL and rows.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Compare datasets"><img src="../assets/img/gras/compare.webp" alt="Compare datasets: Pixel cross-tab of the two maps, per-polygon scatter, size and year effects." loading="lazy"></button><figcaption><b>Compare datasets.</b> Pixel cross-tab of the two maps, per-polygon scatter, size and year effects.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Polygon table"><img src="../assets/img/gras/polygons.webp" alt="Polygon table: Every number per polygon; sort, download CSV or open it on the map." loading="lazy"></button><figcaption><b>Polygon table.</b> Every number per polygon; sort, download CSV or open it on the map.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Findings"><img src="../assets/img/gras/findings.webp" alt="Findings: Findings and recommendations, recomputed for whichever polygon set is selected." loading="lazy"></button><figcaption><b>Findings.</b> Findings and recommendations, recomputed for whichever polygon set is selected.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Datasets &amp; method"><img src="../assets/img/gras/about.webp" alt="Datasets &amp; method: Definitions, class handling and how each number is computed." loading="lazy"></button><figcaption><b>Datasets &amp; method.</b> Definitions, class handling and how each number is computed.</figcaption></figure></div>
+    </article>
+    <aside class="p-side">
+      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">Individual project. I scoped the question, designed the analysis, the data model and every page, and built the Earth Engine to PostGIS pipeline and the dashboard with AI coding assistants, then reviewed, tested and shipped it with Docker, 27 tests and CI.</p></div>
+      <div class="side-box"><h3>Tools</h3><ul class="chips"><li class="chip">Python</li><li class="chip">PostgreSQL / PostGIS</li><li class="chip">Google Earth Engine</li><li class="chip">Streamlit</li><li class="chip">MapLibre GL</li><li class="chip">Plotly</li><li class="chip">Gemini API</li><li class="chip">AI coding assistants</li><li class="chip">Docker Compose</li><li class="chip">GitHub Actions</li><li class="chip">pytest</li></ul></div>
+      <div class="side-box"><h3>Links</h3><a class="btn btn-primary" href="https://github.com/arash9675/gras-dashboard">View code on GitHub</a><p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">github.com/arash9675/gras-dashboard</p></div>
+    </aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects">
+    <a href="poster-design.html">← Posters and event graphics</a>
+    <a href="metaex-lab.html">LLM-assisted meta-research extraction →</a>
+  </nav>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic speed forecasting with Graph Transformers · Arash Astanboos</title>
+<meta name="description" content="University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.">
+<meta property="og:title" content="Traffic speed forecasting with Graph Transformers · Arash Astanboos">
+<meta property="og:description" content="University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mark">AA</span>Arash Astanboos</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+  <section class="p-hero">
+    <div class="eyebrow">Machine learning · Graph neural networks · Summer 2025</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Traffic speed forecasting with Graph Transformers</h1>
+    <p class="lead">University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.</p>
+    <div class="facts"><div class="fact"><small>Context</small><span>Lab, University of Bonn</span></div><div class="fact"><small>Team</small><span>3 people</span></div><div class="fact"><small>Data</small><span>METR-LA · PEMS-Bay</span></div><div class="fact"><small>Best RMSE</small><span>3.77 mph (1 day)</span></div></div>
+  </section>
+  
+  <div class="p-layout">
+    <article class="p-main">
+      
+<h2>The task</h2>
+<p>Forecast traffic speed at every road sensor 12 steps ahead from the last 12 steps, on METR-LA (207 sensors) and
+PEMS-Bay (325 sensors), at three resolutions: 5 minutes, 1 hour and 1 day. Lab “Data Science in Practice:
+Spatio-Temporal Data Analytics”, University of Bonn.</p>
+<h2>My results</h2>
+<ul>
+  <li>PEMS-Bay: best RMSE <b>4.65 mph</b> at 1 hour (KNN graph) and <b>3.77 mph</b> at 1 day, where lane information
+      helped most (KNN+Lane).</li>
+  <li>METR-LA at 5 minutes: best <b>9.34 mph</b> (GPS, KNN+Lane). GPS was slightly better than the Graph Transformer
+      on METR-LA; on PEMS-Bay the two were nearly identical.</li>
+</ul>
+<p>Across the team's comparison, all learned models beat the historical-average baseline, by the widest margin at
+short horizons.</p>
+
+      <h2>Figures from the report</h2><div class="gallery "><figure class="shot reveal"><button aria-label="Enlarge: GPS vs Graph Transformer"><img src="../assets/img/traffic/gps-vs-gt.webp" alt="GPS vs Graph Transformer: Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day." loading="lazy"></button><figcaption><b>GPS vs Graph Transformer.</b> Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day.</figcaption></figure><figure class="shot reveal"><button aria-label="Enlarge: Graph structures on PEMS-Bay"><img src="../assets/img/traffic/adjacency-comparison.webp" alt="Graph structures on PEMS-Bay: All models compared across the four adjacency matrices (team figure)." loading="lazy"></button><figcaption><b>Graph structures on PEMS-Bay.</b> All models compared across the four adjacency matrices (team figure).</figcaption></figure></div>
+    </article>
+    <aside class="p-side">
+      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">My part: the Graph Transformer and GPS models in PyTorch Geometric, with random-walk positional encodings, their experiments over 4 graph structures and 3 time resolutions, and the ablation on positional encodings. Teammates built the classic GNNs, Graphormer and the adjacency matrices.</p></div>
+      <div class="side-box"><h3>Tools</h3><ul class="chips"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">PyTorch Geometric</li><li class="chip">Graph Transformer</li><li class="chip">GPS</li><li class="chip">Jupyter</li></ul></div>
+      <div class="side-box"><h3>Links</h3><a class="btn btn-primary" href="https://github.com/arash9675/traffic-speed-forecasting">View code on GitHub</a><p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">github.com/arash9675/traffic-speed-forecasting</p></div>
+    </aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects">
+    <a href="unbound-games.html">← Games at Unbound Game Studio</a>
+    <a href="n8n-automation.html">Self-hosted AI automation with n8n →</a>
+  </nav>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> Arash Astanboos · Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> · <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

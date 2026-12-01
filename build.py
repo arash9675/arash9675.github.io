@@ -1,0 +1,661 @@
+"""Builds the portfolio's HTML pages from the data below.
+
+Run:  python3 build.py
+Writes index.html and projects/<slug>.html next to this file. No dependencies.
+
+To add media later:
+  * screenshots: put the file in assets/img/<slug>/ and add it to that project's "shots" list
+  * trailer: set "youtube" to the video id (the part after watch?v=) or "video" to a file path
+Anything marked TODO in the text is a fact still to confirm before publishing.
+"""
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+
+PERSON = {
+    "name": "Arash Astanboos",
+    "title": "AI & Automation · Data Analytics & Dashboards",
+    "location": "Bonn, Germany",
+    "email": "arash.astan@uni-bonn.de",
+    "linkedin": "https://linkedin.com/in/arash-astanboos",
+    "github": "https://github.com/arash9675",
+    "photo": "",  # e.g. "assets/img/arash.jpg"
+    "cv_pdf": "",  # e.g. "assets/Arash_Astanboos_CV.pdf" (the CV page only, without phone number)
+}
+
+# ---------------------------------------------------------------- projects
+# Order here is the order on the home page. "tags" drive the filter buttons.
+PROJECTS = [
+    {
+        "slug": "gras-dashboard",
+        "title": "Forest-map comparison dashboard",
+        "kicker": "Geospatial data · Dashboard · LLM assistant",
+        "tags": "data ai",
+        "featured": True,
+        "year": "10/2026",
+        "summary": "Compares two global 2020 forest maps (JRC GFC2020 and ForTy) inside 198 verified deforestation "
+                   "polygons in Uganda and south-east Brazil: did each map show the trees that were later cleared?",
+        "cover": "assets/img/gras/overview.webp",
+        "facts": [("Type", "Individual project"), ("Context", "Job-application assignment"),
+                  ("Stack", "PostGIS · Earth Engine · Streamlit"), ("Quality", "27 tests · CI")],
+        "stack": ["Python", "PostgreSQL / PostGIS", "Google Earth Engine", "Streamlit", "MapLibre GL", "Plotly",
+                  "Gemini API", "AI coding assistants", "Docker Compose", "GitHub Actions", "pytest"],
+        "repo": "https://github.com/arash9675/gras-dashboard",
+        "role": "Individual project. I scoped the question, designed the analysis, the data model and every page, and "
+                "built the Earth Engine to PostGIS pipeline and the dashboard with AI coding assistants, then reviewed, "
+                "tested and shipped it with Docker, 27 tests and CI.",
+        "body": """
+<h2>The question</h2>
+<p>Every one of the 198 hand-drawn polygons was tree-covered before 2020 and cleared afterwards. A good 2020 baseline
+for deforestation monitoring should therefore show trees there. The dashboard measures what each dataset says inside
+those polygons, where the two disagree, and what each one can safely be used for.</p>
+<h2>What it found</h2>
+<ul>
+  <li>ForTy marks <b>89.8%</b> of the polygon area as tree cover, GFC2020 only <b>37.5%</b>.</li>
+  <li>The gap is widest in Uganda, where GFC2020 maps about 19% as forest.</li>
+  <li>Most of the gap is a conflict over natural forest, not a difference in definitions: GFC2020 deliberately leaves
+      tree crops and agroforestry out, which explains only a small part.</li>
+  <li>The polygons are positive-only evidence, so the analysis reports omission (a lower bound) and agreement,
+      never accuracy.</li>
+</ul>
+<h2>How it is built</h2>
+<ul>
+  <li><b>Pipeline:</b> GeoJSON upload → PostGIS → one Earth Engine extraction per polygon set, stored as an
+      area-weighted pixel histogram per polygon on the 10 m grid.</li>
+  <li><b>Analysis:</b> 95% bootstrap intervals per region, pixel cross-tabs, k-means location clusters (k chosen by
+      silhouette), eleven named SQL insight queries.</li>
+  <li><b>Assistant:</b> an optional Gemini page answers questions only from those queries and metrics, shows the SQL
+      and rows behind every answer, and checks its numbers against them. Groq is the fallback when Gemini is busy.</li>
+  <li><b>Delivery:</b> Docker Compose starts everything from a clean checkout. GitHub Actions runs lint, the tests
+      against a throwaway PostGIS, and an image build on every push.</li>
+</ul>
+""",
+        "shots_title": "Pages of the app",
+        "shots": [
+            ("assets/img/gras/start.webp", "Choose data", "Pick the reference polygons or upload your own GeoJSON; cached results open instantly."),
+            ("assets/img/gras/overview.webp", "Overview", "Headline numbers per region with 95% bootstrap intervals, and ForTy's class mix."),
+            ("assets/img/gras/insights.webp", "Insights", "Eleven named SQL queries, each with its answer, chart, SQL and rows."),
+            ("assets/img/gras/compare.webp", "Compare datasets", "Pixel cross-tab of the two maps, per-polygon scatter, size and year effects."),
+            ("assets/img/gras/polygons.webp", "Polygon table", "Every number per polygon; sort, download CSV or open it on the map."),
+            ("assets/img/gras/findings.webp", "Findings", "Findings and recommendations, recomputed for whichever polygon set is selected."),
+            ("assets/img/gras/about.webp", "Datasets & method", "Definitions, class handling and how each number is computed."),
+            (None, "Map", "Screenshot to add: the MapLibre map with the polygons coloured by forest share."),
+            (None, "Ask Gemini", "Screenshot to add: an answer with its tools, SQL and number check."),
+        ],
+    },
+    {
+        "slug": "metaex-lab",
+        "title": "LLM-assisted meta-research extraction",
+        "kicker": "LLM pipeline · Evaluation · Usable security",
+        "tags": "ai data",
+        "featured_second": True,
+        "year": "10/2026 – 02/2027",
+        "summary": "metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, "
+                   "hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale "
+                   "to thousands of papers.",
+        "cover": "assets/img/metaex/pipeline.svg",
+        "badge": "Ongoing",
+        "facts": [("Context", "Lab, University of Bonn"), ("Role", "Researcher / developer"),
+                  ("Best result", "88% accuracy · κ 0.71"), ("Corpus", "10,352 papers, 5 venues")],
+        "stack": ["Python", "Ollama", "Self-hosted LLMs", "TypeSafe JEV API", "SQLite", "OpenAlex", "LaTeX"],
+        "repo": None,
+        "role": "Researcher and developer in a university lab. I built the extraction toolkit, designed the benchmark, "
+                "ran the model comparisons and wrote the lab reports.",
+        "body": """
+<h2>The problem</h2>
+<p>Meta-research in usable security depends on papers coded by hand: how many participants, which study method,
+which statistical tests. That is slow and hard to scale. metaex lets large language models do the
+first pass and checks how far their answers can be trusted.</p>
+<h2>What I built</h2>
+<ul>
+  <li><b>Extraction toolkit:</b> paper preparation, a field schema and four extraction modes: LLM-only, decision-only
+      (candidate yes/no), hybrid and routed hybrid. Every answer goes through span and quote verification, and an
+      LLM judge reviews the rest.</li>
+  <li><b>Benchmark:</b> a human-coded gold set of 54 papers (Ortloff et al.), scored per field with accuracy,
+      Cohen's kappa, span overlap and hypothesis-test F1.</li>
+  <li><b>Model comparison:</b> local open-weight models on the lab's Ollama GPU server, including custom batched
+      model configurations, against a hosted extraction API.</li>
+  <li><b>Scale-up:</b> counted 10,352 papers from 2022–2026 at CHI, USENIX Security, IEEE S&amp;P, ACM CCS and SOUPS,
+      filtered them to about 1,075 suitable empirical studies and estimated a full run at about 2.2 days.</li>
+  <li><b>PDF acquisition:</b> open-access lookup through OpenAlex, a VPN-only fallback and a central archive.</li>
+</ul>
+<h2>Results so far</h2>
+<p>The best hosted run reached <b>88% accuracy</b> on closed fields with <b>Cohen's κ 0.71</b> against the human
+coders, and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. Results are written up in LaTeX
+lab reports and an exposé for the lab.</p>
+""",
+        "shots_title": "Pipeline",
+        "shots_two": False,
+        "shots": [("assets/img/metaex/pipeline.svg", "metaex pipeline", "From the paper corpus to verified, benchmarked extractions.")],
+    },
+    {
+        "slug": "unbound-games",
+        "title": "Games at Unbound Game Studio",
+        "kicker": "Game development · Unity3D · Project lead",
+        "tags": "games",
+        "year": "2018 – 2019",
+        "summary": "Programmer, level designer, QA and later project lead on the studio's mobile and VR games: "
+                   "the platformer “The Tokhme-Morgh”, the brain-training game “Zero One” and the VR game “The Tooth Fairy”.",
+        "cover": "assets/img/unbound/tokhme-morgh-mother-hen.webp",
+        "facts": [("Studio", "Unbound Game Studio, Mashhad"), ("Role", "Junior Programmer → Project Lead"),
+                  ("When", "01/2018 – 09/2019"), ("Engine", "Unity3D (C#)")],
+        "stack": ["Unity3D", "C#", "Level design", "QA", "A/B testing", "Kanban", "Scrum"],
+        "repo": None,
+        "role": "Junior Programmer from 01/2018, Project Lead from 09/2018. On The Tokhme-Morgh I designed the tutorial "
+                "levels and did QA; on Zero One I was a programmer; on The Tooth Fairy a junior QA tester. As project lead "
+                "for several hyper-casual games I introduced Kanban and Scrum, ran A/B tests and used user metrics to "
+                "prioritise fixes.",
+        "video": "assets/video/tokhme-morgh-trailer.mp4",
+        "video_poster": "assets/video/tokhme-morgh-poster.jpg",
+        "body": """
+<h2>The Tokhme-Morgh <span class="muted small">2018 · tutorial level designer &amp; QA</span></h2>
+<p>An action platformer for Android, released on Google Play. An egg refuses to share its mother's fate and breaks out
+on its own adventure. Levels are synchronised to the music and are deliberately hard, in the spirit of Super Meat
+Boy. I designed the tutorial levels that teach the controls and tested the game. The trailer above is the studio's.</p>
+<h2>Zero One <span class="muted small">2019 · junior programmer</span></h2>
+<p>A serious hyper-casual game for Android that trains both halves of the brain at once: the player reacts to
+colours and solves quick calculations at the same time. Developed by the team in Unity3D and published.</p>
+<h2>The Tooth Fairy <span class="muted small">2018 · junior QA tester</span></h2>
+<p>An interactive 3D VR game that shows a dental treatment with animations and fantasy characters.</p>
+<div class="video"><video src="../assets/video/tooth-fairy.mp4" poster="../assets/video/tooth-fairy-poster.jpg" controls preload="none"></video></div>
+<h2>Leading the hyper-casual team</h2>
+<p>From 09/2018 I led several hyper-casual projects: I introduced Kanban and Scrum, ran A/B tests on game variants and
+used user metrics to decide which fixes came first.</p>
+""",
+        "shots_title": "Screenshots",
+        "shots": [
+            ("assets/img/unbound/tokhme-morgh-farm.webp", "The Tokhme-Morgh", "Opening of the story on the farm."),
+            ("assets/img/unbound/tokhme-morgh-egg-breaks-out.webp", "The Tokhme-Morgh", "The egg breaks out."),
+            ("assets/img/unbound/tokhme-morgh-saw-level.webp", "The Tokhme-Morgh", "A level with saw blades and coins."),
+            ("assets/img/unbound/tokhme-morgh-checkpoint.webp", "The Tokhme-Morgh", "Reaching a checkpoint."),
+            ("assets/img/unbound/zero-one.webp", "Zero One", "Colours and calculations at the same time."),
+            ("assets/img/unbound/tooth-fairy-cavity.webp", "The Tooth Fairy", "VR dental treatment with fantasy characters."),
+        ],
+    },
+    {
+        "slug": "traffic-forecasting",
+        "title": "Traffic speed forecasting with Graph Transformers",
+        "kicker": "Machine learning · Graph neural networks",
+        "tags": "data ai",
+        "year": "Summer 2025",
+        "summary": "University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS "
+                   "models that forecast road speeds 12 steps ahead.",
+        "cover": "assets/img/traffic/gps-vs-gt.webp",
+        "facts": [("Context", "Lab, University of Bonn"), ("Team", "3 people"), ("Data", "METR-LA · PEMS-Bay"),
+                  ("Best RMSE", "3.77 mph (1 day)")],
+        "stack": ["Python", "PyTorch", "PyTorch Geometric", "Graph Transformer", "GPS", "Jupyter"],
+        "repo": "https://github.com/arash9675/traffic-speed-forecasting",
+        "role": "My part: the Graph Transformer and GPS models in PyTorch Geometric, with random-walk positional "
+                "encodings, their experiments over 4 graph structures and 3 time resolutions, and the ablation on "
+                "positional encodings. Teammates built the classic GNNs, Graphormer and the adjacency matrices.",
+        "body": """
+<h2>The task</h2>
+<p>Forecast traffic speed at every road sensor 12 steps ahead from the last 12 steps, on METR-LA (207 sensors) and
+PEMS-Bay (325 sensors), at three resolutions: 5 minutes, 1 hour and 1 day. Lab “Data Science in Practice:
+Spatio-Temporal Data Analytics”, University of Bonn.</p>
+<h2>My results</h2>
+<ul>
+  <li>PEMS-Bay: best RMSE <b>4.65 mph</b> at 1 hour (KNN graph) and <b>3.77 mph</b> at 1 day, where lane information
+      helped most (KNN+Lane).</li>
+  <li>METR-LA at 5 minutes: best <b>9.34 mph</b> (GPS, KNN+Lane). GPS was slightly better than the Graph Transformer
+      on METR-LA; on PEMS-Bay the two were nearly identical.</li>
+</ul>
+<p>Across the team's comparison, all learned models beat the historical-average baseline, by the widest margin at
+short horizons.</p>
+""",
+        "shots_title": "Figures from the report",
+        "shots": [
+            ("assets/img/traffic/gps-vs-gt.webp", "GPS vs Graph Transformer", "Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day."),
+            ("assets/img/traffic/adjacency-comparison.webp", "Graph structures on PEMS-Bay", "All models compared across the four adjacency matrices (team figure)."),
+        ],
+        "shots_two": False,
+    },
+    {
+        "slug": "n8n-automation",
+        "title": "Self-hosted AI automation with n8n",
+        "kicker": "Automation · LLM · APIs",
+        "tags": "ai automation",
+        "year": "2026",
+        "summary": "n8n workflows on my own server: a job-matching pipeline that fetches postings via API and has an LLM "
+                   "score each one against my CV, plus a Telegram-triggered YouTube pipeline.",
+        "cover": "assets/img/n8n/workflow.webp",
+        "facts": [("Type", "Personal project"), ("Hosting", "VPS with Docker"), ("LLM", "Gemini API"),
+                  ("Triggers", "Schedule · Telegram")],
+        "stack": ["n8n", "JavaScript", "Gemini API", "Telegram Bot API", "YouTube Data API", "Docker"],
+        "repo": "https://github.com/arash9675/n8n-nodes-automation",
+        "role": "Personal project, designed, built and hosted by me.",
+        "body": """
+<h2>Job-matching pipeline</h2>
+<ul>
+  <li>Fetches job postings from a job-search REST API on a schedule.</li>
+  <li>Filters and normalises them in custom JavaScript nodes.</li>
+  <li>Has Gemini score each posting against my CV, with Wait and If nodes to handle LLM latency and bad responses.</li>
+</ul>
+<h2>YouTube content pipeline</h2>
+<p>A Telegram bot starts the upload flow through the YouTube Data API and reports channel metrics back.</p>
+""",
+        "shots_title": "Workflow",
+        "shots": [("assets/img/n8n/workflow.webp", "n8n editor", "Telegram-triggered and scheduled workflows.")],
+    },
+    {
+        "slug": "termincheck",
+        "title": "TerminCheck",
+        "kicker": "Automation · Web scraping",
+        "tags": "automation",
+        "year": "08/2026",
+        "summary": "A Telegram bot that watches the Bonn immigration office's booking calendar and alerts the moment a "
+                   "free appointment appears, with a screenshot.",
+        "cover": "assets/img/termincheck/cover.svg",
+        "facts": [("Type", "Personal project"), ("Stack", "Python · Playwright"), ("Alerts", "Telegram"),
+                  ("Check interval", "20 s")],
+        "stack": ["Python", "Playwright", "Headless Chromium", "Telegram Bot API"],
+        "repo": "https://github.com/arash9675/TerminCheck",
+        "role": "Personal project, written by me to solve my own appointment search.",
+        "body": """
+<h2>What it does</h2>
+<ul>
+  <li>Opens the booking flow in headless Chromium and navigates to the residence-permit service.</li>
+  <li>Reads the rendered page and decides whether free slots exist.</li>
+  <li>Sends a Telegram alert with a screenshot instantly, a heartbeat every 5 hours and a daily summary.</li>
+  <li>De-duplicates alerts by page content, so the same slot is never reported twice.</li>
+</ul>
+""",
+        "shots_title": "Screenshots",
+        "shots": [(None, "Telegram alert", "An alert with the calendar screenshot.")],
+    },
+    {
+        "slug": "repolarity-studio",
+        "title": "Murder in Shelter · Repolarity Studio",
+        "kicker": "Game studio · Co-founder · Game design",
+        "tags": "games",
+        "year": "2020 – 2022",
+        "summary": "Co-founded a small studio and designed “Murder in Shelter”, a multiplayer 2D social-deduction game "
+                   "inspired by Mafia (Werewolf), released on Cafe Bazaar.",
+        "cover": "assets/img/repolarity/murder-in-shelter.webp",
+        "facts": [("Studio", "Repolarity Studio"), ("Role", "Co-founder, Game Designer, Project Lead"),
+                  ("When", "08/2020 – 08/2022"), ("Released on", "Cafe Bazaar")],
+        "stack": ["Game design", "Multiplayer", "Scrum", "Jira", "Team lead"],
+        "repo": None,
+        "store": None,  # TODO Cafe Bazaar link
+        "role": "Co-founder, Game Designer and Project Manager. I designed the game and kept development on track with "
+                "Scrum in Jira through to release.",
+        "body": """
+<h2>The game</h2>
+<p>Working title “Carnage in the Farm”. A multiplayer 2D game mixing mystery, thriller, role-playing and social deduction, inspired by the party game
+Mafia (Werewolf). Players have to find the murderer among them before it is too late.</p>
+<h2>How we built it</h2>
+<p>I wrote the game design and led a small team with Scrum in Jira until the game was released on Cafe Bazaar,
+Iran's main Android store.</p>
+""",
+        "shots_title": "Screenshots",
+        "shots": [("assets/img/repolarity/murder-in-shelter.webp", "Key art", "Murder in Shelter title art."),
+                  (None, "Gameplay", "A gameplay screenshot")],
+    },
+    {
+        "slug": "skydive",
+        "title": "Skydiving VR simulator",
+        "kicker": "VR · Unity",
+        "tags": "games",
+        "year": "2022",
+        "summary": "A skydiving simulator for VR where the player has to land on a target, built in Unity with the "
+                   "XR Interaction Toolkit. MVP.",
+        "cover": "assets/img/skydive/land-on-target.webp",
+        "facts": [("Role", "Game designer, programmer"), ("Engine", "Unity (C#)"), ("Platform", "VR"), ("Status", "MVP")],
+        "stack": ["Unity", "C#", "XR Interaction Toolkit", "XR Device Simulator"],
+        "repo": "https://github.com/arash9675/skydive",
+        "role": "Game designer and programmer. Built and tested with Unity's XR Device Simulator.",
+        "body": """
+<h2>About</h2>
+<p>The player jumps, steers in free fall with hand controllers and tries to land on the target. I designed and
+programmed the MVP and tested it in Unity's XR Device Simulator.</p>
+""",
+        "shots_title": "Screenshots",
+        "shots": [("assets/img/skydive/land-on-target.webp", "Land on the Target", "Steering with both hands in free fall.")],
+    },
+    {
+        "slug": "poster-design",
+        "title": "Posters and event graphics",
+        "kicker": "Graphic design · Photoshop",
+        "tags": "design",
+        "year": "2019 – 2020",
+        "summary": "Posters, social media visuals and covers I designed for the university game society's game jam, "
+                   "workshops and events.",
+        "cover": "assets/img/design/gamejam-poster-orange.webp",
+        "cover_pos": "center 30%",
+        "facts": [("Tool", "Adobe Photoshop"), ("For", "FUM video game society"), ("Formats", "A3 poster · Instagram"),
+                  ("Event", "Game jam, 140+ participants")],
+        "stack": ["Photoshop", "Layout", "Typography (Persian & Latin)", "Social media visuals"],
+        "repo": None,
+        "role": "Designer. As head of the video game student society at Ferdowsi University of Mashhad, I designed the "
+                "visuals for our own events.",
+        "body": """
+<h2>FUM Online Game Jam campaign</h2>
+<p>The key visual shows one character in three stages, from rough sketch to flat drawing to finished 3D render: what
+a team does to an idea in 48 hours. The tagline reads “48 hours + your creativity + a few cups of coffee = one great
+video game”. I explored several colour versions, then adapted the final one for sponsors, Instagram and the finalist
+announcement.</p>
+<div class="note">The character is a well-known game enemy used as fan art for a non-commercial student event.</div>
+""",
+        "shots_title": "Gallery",
+        "shots_cols": "three",
+        "shots": [
+            ("assets/img/design/gamejam-poster-final.webp", "Game jam poster", "Final version, 48-hour online game jam."),
+            ("assets/img/design/gamejam-poster-orange.webp", "Game jam poster", "Colour exploration."),
+            ("assets/img/design/gamejam-poster-dark.webp", "Game jam poster", "Early concept: sketch, flat, 3D side by side."),
+            ("assets/img/design/gamejam-instagram.webp", "Instagram post", "Square version with all sponsor logos."),
+            ("assets/img/design/gamejam-poster-sponsors.webp", "Sponsor version", "Poster with media partners."),
+            ("assets/img/design/gamejam-finalists.webp", "Finalists board", "The games that reached the final round."),
+            ("assets/img/design/game-design-workshop.webp", "Game design workshop", "Retro platformer style poster for a 4-hour workshop."),
+            ("assets/img/design/unity-workshop.webp", "Unity3D workshop", "Poster for a beginner Unity course."),
+            ("assets/img/design/microprocessor-exhibition.webp", "Microprocessor lab exhibition", "Poster for a course-project exhibition."),
+            ("assets/img/design/gameavar-report-cover.webp", "Gameavar report cover", "Cover of the society's publication report."),
+        ],
+    },
+]
+
+# ---------------------------------------------------------------- experience
+EXPERIENCE = [
+    ("work", "Solo Game Developer (side project)", "Independent · Bonn", "2026 – present", [
+        "Design and develop a mobile strategy game in Godot; build fast prototypes to test ideas before full development.",
+    ], None),
+    ("work", "Working Student, Service (20 h/week)", "Subway · Bonn", "06/2026 – 10/2026", [
+        "Recorded and calculated daily sales, cash and stock reconciliation, end-of-day reports.",
+    ], None),
+    ("work", "Working Student, Business Intelligence & Data Analytics", "Toyota Kreditbank GmbH · Cologne",
+     "02/2024 – 01/2026", [
+         "Designed, built and maintained ETL transformations in SQL and Python; analysed operational and financial data in Snowflake and Informix.",
+         "Developed more than 5 Power BI and Tableau dashboards that Finance and Operations used to monitor performance KPIs.",
+         "Prepared and validated data for the monthly close and maintained reports.",
+         "Validated the data migration of the European branches: contracts, vehicles, customers and their relationships across all affected tables.",
+         "Documented data quality issues in Jira Service Management and resolved them with IT.",
+     ], None),
+    ("work", "Co-founder, Project Lead and Game Designer", "Repolarity Studio · Mashhad", "08/2020 – 08/2022", [
+        "Led a small team with Scrum in Jira and released the game “Murder in Shelter” on Cafe Bazaar.",
+    ], "projects/repolarity-studio.html"),
+    ("work", "Junior Programmer, Project Lead from 09/2018", "Unbound Game Studio · Mashhad", "01/2018 – 09/2019", [
+        "Developed mini-games in Unity3D (C#), including the published cognitive-training game “Zero-One”.",
+        "As project lead for several hyper-casual games, introduced Kanban and Scrum, ran A/B tests and used user metrics to prioritise fixes.",
+    ], "projects/unbound-games.html"),
+    ("edu", "M.Sc. Computer Science", "University of Bonn", "10/2023 – expected 12/2027", [
+        "Data science and machine learning: Foundations of Data Science, Principles of Data Mining, Spatio-Temporal Data Analytics, Biomedical Data Science and AI.",
+        "Security: Secure Software Engineering, Side Channel Attacks, Security in Digital Supply Chains, Human Factors of Security and Privacy.",
+    ], None),
+    ("edu", "B.Sc. Software Engineering", "Ferdowsi University of Mashhad", "2017 – 2021", [
+        "Software architecture, database systems and algorithms; projects on image classification with pretrained CNNs and a weighted TF-IDF recommender.",
+    ], None),
+    ("vol", "Network Mentor (voluntary)", "Student dormitory · Bonn", "09/2026 – present", [
+        "Troubleshoot residents' Internet problems and set up the connection for new arrivals.",
+    ], None),
+    ("vol", "Head of the video game student society", "Ferdowsi University of Mashhad", "2020 – 2021", [
+        "Organised a game jam with 140+ participants and designed the event posters.",
+    ], "projects/poster-design.html"),
+]
+
+SKILLS = [
+    ("Programming", ["Python (Pandas, NumPy, scikit-learn, PyTorch)", "SQL (advanced)", "C#", "Java", "JavaScript (n8n)", "MATLAB"]),
+    ("BI & databases", ["Power BI", "Tableau", "Snowflake (Snowpark)", "Informix", "PostgreSQL / PostGIS", "Data modelling", "Excel"]),
+    ("Data science & ML", ["Regression & classification", "Graph neural networks", "Time-series forecasting", "Cohen's kappa, calibration", "A/B testing"]),
+    ("GenAI & automation", ["LLM agents with controlled tool use", "LLM evaluation (κ, LLM-as-judge)", "Self-hosted LLMs (Ollama)", "Gemini API", "Prompt engineering", "n8n", "Playwright"]),
+    ("Geospatial", ["Google Earth Engine", "PostGIS", "GeoJSON", "Remote sensing (10 m forest maps)"]),
+    ("Engineering & tools", ["Docker", "GitHub Actions (CI/CD)", "Git", "Jira, Confluence", "Scrum, Kanban", "Unity3D, Godot"]),
+]
+
+LANGUAGES = "Persian (native) · English (C1, IELTS 7.0) · German (working towards B1)"
+CERTS = ["Data Visualisation in Tableau (Great Learning, 2026)", "Data Visualization with Power BI (Udemy, 2026)",
+         "Data-Driven Decision Making & Cost-Benefit Analysis (Udemy, 2026)"]
+
+# ---------------------------------------------------------------- templates
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">')
+
+SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+MENU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+
+
+def head(title, desc, base):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e5f'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+{FONTS}
+<link rel="stylesheet" href="{base}assets/css/style.css">
+<script src="{base}assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="{base}index.html"><span class="mark">AA</span>{escape(PERSON['name'])}</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <nav class="nav" aria-label="Main">
+      <a href="{base}index.html#about">About</a>
+      <a href="{base}index.html#projects">Projects</a>
+      <a href="{base}index.html#experience">Experience</a>
+      <a href="{base}index.html#skills">Skills</a>
+      <a href="{base}index.html#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme">{SUN}</button>
+    <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false">{MENU}</button>
+  </div>
+</div></header>
+<main id="main">
+"""
+
+
+def foot():
+    return f"""</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> {escape(PERSON['name'])} · {escape(PERSON['location'])}</span>
+  <span><a href="{PERSON['github']}">GitHub</a> · <a href="{PERSON['linkedin']}">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def placeholder(label, hint):
+    return f'<div class="placeholder"><div><strong>{escape(label)}</strong>{escape(hint)}</div></div>'
+
+
+def card(p, base=""):
+    pos = f' style="object-position:{p["cover_pos"]}"' if p.get("cover_pos") else ""
+    media = (f'<img src="{base}{p["cover"]}" alt="{escape(p["title"])}" loading="lazy"{pos}>' if p.get("cover")
+             else placeholder(p.get("cover_note", "Image"), "to be added"))
+    badge = f'<span class="badge">{escape(p["badge"])}</span>' if p.get("badge") else ""
+    chips = "".join(f'<li class="chip">{escape(s)}</li>' for s in p["stack"][:4])
+    cls = "card reveal featured" if p.get("featured") else "card reveal"
+    return f"""<a class="{cls}" href="{base}projects/{p['slug']}.html" data-tags="{p['tags']}">
+  <div class="card-media">{media}{badge}</div>
+  <div class="card-body">
+    <div class="card-meta"><span>{escape(p['kicker'])}</span><span>{escape(p['year'])}</span></div>
+    <h3>{escape(p['title'])}</h3>
+    <p>{escape(p['summary'])}</p>
+    <ul class="chips">{chips}</ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>"""
+
+
+def index_page():
+    cards = "\n".join(card(p) for p in PROJECTS)
+    tl = []
+    for kind, title, org, when, bullets, link in EXPERIENCE:
+        lis = "".join(f"<li>{escape(b)}</li>" for b in bullets)
+        more = f'<a class="tl-link" href="{link}">See the project →</a>' if link else ""
+        tl.append(f"""<li class="tl-item {'edu' if kind == 'edu' else ''} reveal" data-tags="{kind}">
+  <div class="tl-card"><div class="tl-top"><h3>{escape(title)}</h3><span class="tl-when">{escape(when)}</span></div>
+  <div class="tl-org">{escape(org)}</div><ul>{lis}</ul>{more}</div></li>""")
+    skills = "\n".join(
+        f'<div class="skill reveal"><h3>{escape(h)}</h3><ul class="chips">'
+        + "".join(f'<li class="chip">{escape(s)}</li>' for s in items) + "</ul></div>" for h, items in SKILLS)
+    certs = "".join(f"<li>{escape(c)}</li>" for c in CERTS)
+    photo = (f'<img src="{PERSON["photo"]}" alt="{escape(PERSON["name"])}">' if PERSON["photo"] else "Photo")
+    cv_btn = (f'<a class="btn btn-ghost" href="{PERSON["cv_pdf"]}">Download CV</a>' if PERSON["cv_pdf"] else "")
+    return head(f"{PERSON['name']} · Portfolio",
+                "Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.",
+                "") + f"""
+<section class="hero" id="about"><div class="wrap hero-grid">
+  <div class="reveal">
+    <div class="eyebrow">Portfolio · {escape(PERSON['location'])}</div>
+    <h1>I build <span>dashboards</span>, data pipelines and games.</h1>
+    <p class="lead">I'm Arash, an M.Sc. Computer Science student at the University of Bonn specialising in data science.
+    I spent two years in business intelligence at Toyota Kreditbank building ETL and Power BI / Tableau dashboards,
+    and before that I made games: as a Unity programmer and project lead at Unbound Game Studio and as co-founder of
+    Repolarity Studio. Today I build geospatial dashboards, LLM pipelines and automation, and still make games on the side.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">See my projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      {cv_btn}
+    </div>
+  </div>
+  <aside class="hero-card reveal">
+    <div class="photo-slot">{photo}</div>
+    <dl>
+      <dt>Focus</dt><dd>{escape(PERSON['title'])}</dd>
+      <dt>Studying</dt><dd>M.Sc. Computer Science, University of Bonn (expected 12/2027)</dd>
+      <dt>Based in</dt><dd>{escape(PERSON['location'])}</dd>
+      <dt>Languages</dt><dd>{escape(LANGUAGES)}</dd>
+    </dl>
+  </aside>
+</div>
+<div class="wrap"><div class="stats">
+  <div class="stat reveal"><b>2 yrs</b><span>BI &amp; data analytics at Toyota Kreditbank</span></div>
+  <div class="stat reveal"><b>5+</b><span>Power BI and Tableau dashboards used by Finance and Operations</span></div>
+  <div class="stat reveal"><b>3</b><span>released games I worked on</span></div>
+  <div class="stat reveal"><b>140+</b><span>participants at the game jam I organised</span></div>
+</div></div>
+</section>
+
+<section class="block" id="projects"><div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Selected work</div><h2>Projects</h2>
+    <p class="muted">Click any project for screenshots, my role and the code.</p></div>
+    <div class="tabs" data-filter-group="#project-grid" role="group" aria-label="Filter projects">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="data" aria-pressed="false">Data</button>
+      <button data-filter="ai" aria-pressed="false">AI</button>
+      <button data-filter="automation" aria-pressed="false">Automation</button>
+      <button data-filter="games" aria-pressed="false">Games</button>
+      <button data-filter="design" aria-pressed="false">Design</button>
+    </div>
+  </div>
+  <div class="grid" id="project-grid">
+{cards}
+  </div>
+</div></section>
+
+<section class="block" id="experience"><div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Career</div><h2>Experience &amp; education</h2></div>
+    <div class="tabs" data-filter-group="#timeline" role="group" aria-label="Filter timeline">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="work" aria-pressed="false">Work</button>
+      <button data-filter="edu" aria-pressed="false">Education</button>
+      <button data-filter="vol" aria-pressed="false">Volunteering</button>
+    </div>
+  </div>
+  <ol class="timeline" id="timeline">
+{''.join(tl)}
+  </ol>
+</div></section>
+
+<section class="block" id="skills"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Toolbox</div><h2>Skills</h2></div></div>
+  <div class="skills">
+{skills}
+  </div>
+  <div class="skills" style="margin-top:14px">
+    <div class="skill reveal"><h3>Languages</h3><p class="muted small" style="margin:0">{escape(LANGUAGES)}</p></div>
+    <div class="skill reveal" style="grid-column: span 2"><h3>Certificates</h3><ul class="muted small" style="margin:0;padding-left:18px">{certs}</ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="contact"><div class="wrap">
+  <div class="contact reveal">
+    <div><h2>Let's work together</h2>
+    <p>I'm looking for working-student roles in data, AI and automation in NRW or remote. Write to me any time.</p></div>
+    <div class="contact-links">
+      <a href="mailto:{PERSON['email']}"><span>Email</span><span>{escape(PERSON['email'])}</span></a>
+      <a href="{PERSON['linkedin']}"><span>LinkedIn</span><span>arash-astanboos</span></a>
+      <a href="{PERSON['github']}"><span>GitHub</span><span>arash9675</span></a>
+    </div>
+  </div>
+</div></section>
+""" + foot()
+
+
+def project_page(i, p):
+    base = "../"
+    facts = "".join(f'<div class="fact"><small>{escape(k)}</small><span>{escape(v)}</span></div>' for k, v in p["facts"])
+    chips = "".join(f'<li class="chip">{escape(s)}</li>' for s in p["stack"])
+    video = ""
+    if p.get("youtube"):
+        video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{p["youtube"]}" '
+                 f'title="{escape(p["title"])} trailer" allowfullscreen loading="lazy"></iframe></div>')
+    elif p.get("video"):
+        vp = f' poster="{base}{p["video_poster"]}"' if p.get("video_poster") else ""
+        video = f'<div class="video"><video src="{base}{p["video"]}"{vp} controls preload="metadata"></video></div>'
+    elif "video_note" in p:
+        video = ('<div class="video empty">' + placeholder(p["video_note"], "Add a YouTube id or a video file in build.py") + "</div>")
+    shots = ""
+    real_shots = [x for x in p["shots"] if x[0]]  # media still to come is left out of the public build
+    if real_shots:
+        figs = []
+        for src, title, cap in real_shots:
+            if src:
+                inner = f'<button aria-label="Enlarge: {escape(title)}"><img src="{base}{src}" alt="{escape(title)}: {escape(cap)}" loading="lazy"></button>'
+            else:
+                inner = placeholder(title, "Screenshot to add")
+            figs.append(f'<figure class="shot reveal">{inner}<figcaption><b>{escape(title)}.</b> {escape(cap)}</figcaption></figure>')
+        two = p.get("shots_cols", "two" if p.get("shots_two", True) else "")
+        shots = f'<h2>{escape(p["shots_title"])}</h2><div class="gallery {two}">{"".join(figs)}</div>'
+    links = ""
+    if p.get("repo"):
+        links += f'<a class="btn btn-primary" href="{p["repo"]}">View code on GitHub</a>'
+        links += f'<p class="small muted" style="margin:10px 0 0;overflow-wrap:anywhere">{escape(p["repo"].replace("https://", ""))}</p>'
+    if p.get("store"):
+        links += f'<a class="btn btn-ghost" href="{p["store"]}">Store page</a>'
+    if not links:
+        links = '<p class="small muted" style="margin:0">No public repository.</p>'
+    prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
+    return head(f"{p['title']} · {PERSON['name']}", p["summary"], base) + f"""
+<div class="wrap">
+  <p class="crumbs"><a href="{base}index.html#projects">← All projects</a></p>
+  <section class="p-hero">
+    <div class="eyebrow">{escape(p['kicker'])} · {escape(p['year'])}</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">{escape(p['title'])}</h1>
+    <p class="lead">{escape(p['summary'])}</p>
+    <div class="facts">{facts}</div>
+  </section>
+  {video}
+  <div class="p-layout">
+    <article class="p-main">
+      {p['body']}
+      {shots}
+    </article>
+    <aside class="p-side">
+      <div class="side-box role-box"><h3>My role</h3><p class="small" style="margin:0">{escape(p['role'])}</p></div>
+      <div class="side-box"><h3>Tools</h3><ul class="chips">{chips}</ul></div>
+      <div class="side-box"><h3>Links</h3>{links}</div>
+    </aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects">
+    <a href="{prev_p['slug']}.html">← {escape(prev_p['title'])}</a>
+    <a href="{next_p['slug']}.html">{escape(next_p['title'])} →</a>
+  </nav>
+</div>
+""" + foot()
+
+
+if __name__ == "__main__":
+    (ROOT / "projects").mkdir(exist_ok=True)
+    (ROOT / "index.html").write_text(index_page(), encoding="utf-8")
+    for i, p in enumerate(PROJECTS):
+        (ROOT / "projects" / f"{p['slug']}.html").write_text(project_page(i, p), encoding="utf-8")
+    print(f"built index.html and {len(PROJECTS)} project pages")
