@@ -301,3 +301,20 @@ footer a { color: var(--ink-2); margin-left: 16px; }
 .courses dt { font-weight: 600; font-size: .95rem; margin-top: 10px; }
 .courses dd { margin: 2px 0 0; color: var(--ink-2); font-size: .95rem; }
 .story-end { font: 600 clamp(1.4rem, 3vw, 2.2rem)/1.25 var(--display); font-stretch: 88%; color: var(--blue); max-width: 30ch; margin: 40px 0 0; }
+
+/* Tables on project pages */
+.table-wrap { overflow-x: auto; margin: 12px 0 8px; }
+.p-main table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.p-main th { text-align: left; font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--ink); padding: 8px 12px 8px 0; }
+.p-main td { color: var(--ink-2); border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-align: top; }
+
+/* Volunteering: two items given room of their own */
+.m-volunteer { --m: url(../img/bg/volunteer.svg); --minset: 0 0 auto 45%; --msize: 100% auto; --mpos: right top; }
+.m-volunteer::before { height: 380px; }
+.vol { display: grid; gap: 0 40px; border-top: 2px solid var(--ink); }
+@media (min-width: 820px) { .vol { grid-template-columns: 1fr 1fr; } }
+.vol-item { padding: 26px 0 30px; border-bottom: 1px solid var(--rule); }
+.vol-big { font: 700 clamp(2.2rem, 5vw, 3.4rem)/1 var(--display); font-stretch: 82%; letter-spacing: -.03em; color: var(--blue); margin: 0 0 14px; }
+.vol-item h3 { font: 650 1.35rem/1.2 var(--display); font-stretch: 88%; margin: 0 0 4px; }
+.vol-org { color: var(--blue); font-weight: 500; margin: 0 0 12px; }
+.vol-item p:not(.vol-big):not(.vol-org) { color: var(--ink-2); max-width: 60ch; }

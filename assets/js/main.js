@@ -82,7 +82,7 @@
       const name = document.querySelector('.hero-name');
       if (name) name.querySelectorAll('span').forEach(s => { s.innerHTML = '<i>' + s.innerHTML + '</i>'; });
       const groups = ['.hero-grid > *', '.stats > li', '.section-head > *', '.period-year', '.entry',
-        '.timeline > .tl-item', '.story > li', '.story-end', '.skills > .skill', '.contact .wrap > *', '.crumbs', '.p-hero > *', '.facts > div',
+        '.timeline > .tl-item', '.story > li', '.story-end', '.vol > .vol-item', '.skills > .skill', '.contact .wrap > *', '.crumbs', '.p-hero > *', '.facts > div',
         '.video', '.p-main > h2, .p-main > p, .p-main > ul, .p-main > div, .p-main > figure', '.shot', '.p-side > *', '.next-prev'];
       const io = new IntersectionObserver(entries => entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

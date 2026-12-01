@@ -236,3 +236,18 @@ save("parachute", svg(800, 400, "".join(body), 2, css=
     ".tg ellipse{animation:aim 3s ease-in-out infinite}.tg ellipse:nth-child(2){animation-delay:.3s}.tg ellipse:nth-child(3){animation-delay:.6s}"
     "@keyframes aim{0%,100%{opacity:.35}50%{opacity:1}}"))
 print("projects ok")
+
+# Volunteering: Wi-Fi waves for the dorm network mentoring, and a 48-hour game jam clock
+body = []
+for i, r in enumerate([40, 80, 120, 160]):
+    body.append(f'<path class="w" style="animation-delay:{i * .35:.2f}s" d="M{200 - r * .8:.0f},{300 - r * .6:.0f} A{r},{r} 0 0 1 {200 + r * .8:.0f},{300 - r * .6:.0f}"/>')
+body.append('<circle cx="200" cy="300" r="10" fill="#000"/>')
+body.append('<circle cx="600" cy="200" r="120"/>')
+for k in range(12):
+    a = k / 12 * 2 * math.pi
+    body.append(f'<path d="M{600 + 105 * math.cos(a):.0f},{200 + 105 * math.sin(a):.0f} L{600 + 115 * math.cos(a):.0f},{200 + 115 * math.sin(a):.0f}"/>')
+body.append('<g class="hand"><path d="M600 200 V110"/></g><path d="M600 200 L660 230"/>')
+save("volunteer", svg(800, 400, "".join(body), 2.5, css=
+    ".w{animation:wave 2.8s ease-in-out infinite}@keyframes wave{0%,100%{opacity:.2}40%{opacity:1}}"
+    ".hand{transform-origin:600px 200px;animation:tick 8s steps(12) infinite}@keyframes tick{to{transform:rotate(360deg)}}"))
+print("volunteer ok")

@@ -107,25 +107,70 @@ those polygons, where the two disagree, and what each one can safely be used for
         "body": """
 <h2>The problem</h2>
 <p>Meta-research in usable security depends on papers coded by hand: how many participants, which study method,
-which statistical tests. That is slow and hard to scale. metaex lets large language models do the
-first pass and checks how far their answers can be trusted.</p>
-<h2>What I built</h2>
+which statistical tests. That is slow, hard to repeat for new venues and years, and coders disagree with each other.
+metaex lets language models do the first pass and measures how far their answers can be trusted.</p>
+
+<h2>Research questions</h2>
 <ul>
-  <li><b>Extraction toolkit:</b> paper preparation, a field schema and four extraction modes: LLM-only, decision-only
-      (candidate yes/no), hybrid and routed hybrid. Every answer goes through span and quote verification, and an
-      LLM judge reviews the rest.</li>
-  <li><b>Benchmark:</b> a human-coded gold set of 54 papers (Ortloff et al.), scored per field with accuracy,
-      Cohen's kappa, span overlap and hypothesis-test F1.</li>
-  <li><b>Model comparison:</b> local open-weight models on the lab's Ollama GPU server, including custom batched
-      model configurations, against a hosted extraction API.</li>
-  <li><b>Scale-up:</b> counted 10,352 papers from 2022–2026 at CHI, USENIX Security, IEEE S&amp;P, ACM CCS and SOUPS,
-      filtered them to about 1,075 suitable empirical studies and estimated a full run at about 2.2 days.</li>
-  <li><b>PDF acquisition:</b> open-access lookup through OpenAlex, a VPN-only fallback and a central archive.</li>
+  <li><b>Accuracy:</b> how well do the models answer a fixed set of questions about a paper, compared with the human
+      annotations of Ortloff et al.?</li>
+  <li><b>Calibration:</b> are the confidence scores honest enough that low-confidence answers can be handed to a person?</li>
+  <li><b>Transfer:</b> does the pipeline still work on papers from a psychology and a medicine journal, which are written differently?</li>
 </ul>
+
+<h2>Data</h2>
+<ul>
+  <li><b>Gold set:</b> 54 papers that Ortloff et al. coded by hand, used as the reference for every score.</li>
+  <li><b>Corpus:</b> 10,352 papers from 2022–2026 at CHI, USENIX Security, IEEE S&amp;P, ACM CCS and SOUPS, filtered to
+      about 1,075 empirical studies with human participants.</li>
+  <li><b>Paper text:</b> HTML where available, because it keeps sections and tables intact; PDF conversion as a
+      documented fallback. Open-access PDFs are found through OpenAlex.</li>
+</ul>
+
+<h2>The schema</h2>
+<p>Every paper is answered with the same typed questions, so answers can be compared across papers without parsing free text.
+Bibliographic fields come straight from the metadata.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Field</th><th>Question type</th><th>Example answers</th></tr></thead>
+  <tbody>
+    <tr><td>Study type</td><td>Choice</td><td>Survey, lab study, interview</td></tr>
+    <tr><td>Study design</td><td>Choice</td><td>Within, between, mixed</td></tr>
+    <tr><td>Statistical test used</td><td>Yes or no, one per test</td><td>Fisher's exact test: yes</td></tr>
+    <tr><td>Sample size justified</td><td>Yes or no</td><td>Yes, no</td></tr>
+    <tr><td>Sample size</td><td>Ordinal</td><td>Under 30, 30 to 100, over 100</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Extraction setups</h2>
+<ul>
+  <li><b>Four modes:</b> LLM-only, decision-only (yes/no on candidates), hybrid, and routed hybrid that sends each field
+      to the mode that handles it best.</li>
+  <li><b>Verification:</b> every answer has to point to a span and quote in the paper; an LLM judge reviews what is left.</li>
+  <li><b>Models:</b> local open-weight models on the lab's Ollama GPU server, including custom batched configurations,
+      compared with a hosted extraction API (TypeSafe's Jev decision model).</li>
+</ul>
+
+<h2>How it is scored</h2>
+<ul>
+  <li>Accuracy, precision, recall and Cohen's κ per field against the human coders.</li>
+  <li>Span overlap for quoted evidence and F1 for the list of hypothesis tests.</li>
+  <li>Calibration with reliability diagrams, expected calibration error, and accuracy when only answers above a
+      confidence threshold are accepted automatically.</li>
+  <li>A manual read of every disagreement to find error types, such as missed tables or ambiguous wording.</li>
+</ul>
+
 <h2>Results so far</h2>
 <p>The best hosted run reached <b>88% accuracy</b> on closed fields with <b>Cohen's κ 0.71</b> against the human
-coders, and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. Results are written up in LaTeX
-lab reports and an exposé for the lab.</p>
+coders and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. A full run over the
+filtered corpus is estimated at about <b>2.2 days</b>.</p>
+
+<h2>Next steps</h2>
+<ul>
+  <li>Finish the calibration analysis and pick a confidence threshold for automatic acceptance.</li>
+  <li>Run the full corpus of about 1,075 studies.</li>
+  <li>Test transfer on the psychology and medicine journals.</li>
+  <li>Write up the error analysis in the final lab report (lab ends 02/2027).</li>
+</ul>
 """,
         "shots_title": "Pipeline",
         "shots_two": False,
@@ -614,6 +659,29 @@ def index_page():
   <ol class="timeline" id="timeline">
 {''.join(tl)}
   </ol>
+</div></section>
+
+<section class="block motif m-volunteer" id="volunteering"><div class="wrap">
+  <div class="section-head"><h2>Volunteering</h2>
+    <p>Work I do for the people around me, outside any job.</p></div>
+  <div class="vol">
+    <article class="vol-item">
+      <p class="vol-big">140+</p>
+      <h3>Head of the video game student society</h3>
+      <p class="vol-org">Ferdowsi University of Mashhad, 2020–2021</p>
+      <p>I led the university's video game society. We ran the FUM Online Game Jam, a 48-hour jam with more than 140
+      participants, finalists and sponsors, and held Unity and game design workshops for students. I designed every poster
+      and social media visual for these events myself.</p>
+      <a class="tl-link" href="projects/poster-design.html">See the posters</a>
+    </article>
+    <article class="vol-item">
+      <p class="vol-big">Since 09/2026</p>
+      <h3>Network Mentor</h3>
+      <p class="vol-org">Student dormitory, Bonn</p>
+      <p>I'm the residents' first contact when their Internet stops working. I troubleshoot their connections and set up
+      access for everyone who moves in, so new arrivals are online from their first day.</p>
+    </article>
+  </div>
 </div></section>
 
 <section class="block motif m-network" id="skills"><div class="wrap">
