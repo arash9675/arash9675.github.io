@@ -75,14 +75,26 @@
       });
     }
 
-    // Reveal on scroll
-    const els = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
+    // Intro animations: sections and their children rise in as they scroll into view, siblings staggered.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && 'IntersectionObserver' in window) {
+      root.classList.add('anim');
+      const name = document.querySelector('.hero-name');
+      if (name) name.querySelectorAll('span').forEach(s => { s.innerHTML = '<i>' + s.innerHTML + '</i>'; });
+      const groups = ['.hero-grid > *', '.stats > li', '.section-head > *', '.period-year', '.entry',
+        '.timeline > .tl-item', '.skills > .skill', '.contact .wrap > *', '.crumbs', '.p-hero > *', '.facts > div',
+        '.video', '.p-main > h2, .p-main > p, .p-main > ul, .p-main > div, .p-main > figure', '.shot', '.p-side > *', '.next-prev'];
       const io = new IntersectionObserver(entries => entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -40px 0px' });
-      els.forEach(el => io.observe(el));
-    } else els.forEach(el => el.classList.add('in'));
+      }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+        if (el.classList.contains('rv')) return;
+        const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+        el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 0.08 + 's');
+        el.classList.add('rv');
+        io.observe(el);
+      }));
+    }
 
     const y = document.querySelector('[data-year]');
     if (y) y.textContent = new Date().getFullYear();
