@@ -84,7 +84,7 @@ p { margin: 0 0 1em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .hero-facts { border-left: 1px solid var(--rule); padding-left: 24px; align-self: start; }
 @media (max-width: 899px) { .hero-facts { border-left: 0; border-top: 1px solid var(--rule); padding: 20px 0 0; } }
-.hero-facts .photo { width: 112px; height: 112px; object-fit: cover; border-radius: 6px; margin-bottom: 18px; }
+.hero-facts .photo { width: 168px; height: 168px; object-fit: cover; border-radius: 6px; margin-bottom: 20px; box-shadow: 10px 10px 0 var(--saffron); }
 .hero-facts dl { margin: 0; }
 .hero-facts dt { font-size: .85rem; color: var(--ink-3); }
 .hero-facts dd { margin: 0 0 14px; font-weight: 500; }
@@ -251,11 +251,11 @@ footer a { color: var(--ink-2); margin-left: 16px; }
 /* Section backgrounds: one quiet line drawing per section, taken from its content (assets/img/bg, built by motifs.py).
    Drawn as a mask so the lines take the theme colour in light and dark mode. */
 .motif { position: relative; overflow: clip; isolation: isolate; }
-.motif::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--blue); opacity: .1;
+.motif::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--blue); opacity: .2;
   -webkit-mask: var(--m) no-repeat var(--mpos, right top) / var(--msize, contain); mask: var(--m) no-repeat var(--mpos, right top) / var(--msize, contain);
   inset: var(--minset, 0); }
-:root[data-theme="dark"] .motif::before { opacity: .14; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .motif::before { opacity: .14; } }
+:root[data-theme="dark"] .motif::before { opacity: .17; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .motif::before { opacity: .17; } }
 .m-contours { --m: url(../img/bg/contours.svg); --minset: -40px -60px auto 38%; --msize: 100% auto; }
 .hero.m-contours::before { height: 115%; }
 .m-chart { --m: url(../img/bg/chart.svg); --minset: 0 0 auto 45%; --msize: 100% auto; }
@@ -263,23 +263,23 @@ footer a { color: var(--ink-2); margin-left: 16px; }
 .m-path { --m: url(../img/bg/path.svg); --minset: 18px 0 auto 34%; --mpos: right top; --msize: 100% auto; }
 .m-path::before { height: 200px; }
 .m-network { --m: url(../img/bg/network.svg); --minset: 0 0 0 0; --mpos: right bottom; --msize: min(70%, 760px) auto; }
-#skills.motif::before { opacity: .07; }
+#skills.motif::before { opacity: .13; }
 .m-plane { --m: url(../img/bg/plane.svg); --minset: 0; --mpos: right 6% center; --msize: min(60%, 720px) auto; }
-.contact.motif::before { background: #fff; opacity: .16; }
+.contact.motif::before { background: #fff; opacity: .2; }
 .m-pixels { --m: url(../img/bg/pixels.svg); }
 .m-print { --m: url(../img/bg/print.svg); }
 .m-flow { --m: url(../img/bg/flow.svg); }
 .m-network.p-hero, .m-pixels, .m-print, .m-flow, .p-hero.m-contours, .p-hero.m-chart { --minset: 0 -40px auto 40%; --msize: 100% auto; --mpos: right top; }
 .p-hero.motif::before { height: 100%; }
 @media (max-width: 700px) {
-  .motif::before { opacity: .07; }
+  .motif::before { opacity: .14; }
   .m-contours, .m-chart, .p-hero.motif { --minset: -20px -40px auto 20%; }
   .m-path { --minset: 10px -20px auto 10%; }
 }
 
 /* Home page: each project row carries its own project's pattern, low and to the right */
 .entry.motif { --minset: 0 0 0 auto; --mpos: right bottom; --msize: 100% auto; }
-.entry.motif::before { width: min(52%, 520px); opacity: .08; }
+.entry.motif::before { width: min(52%, 520px); opacity: .16; }
 .entry.featured.motif::before { width: min(40%, 460px); }
 .entry.m-chart { --mpos: right center; }
-@media (max-width: 700px) { .entry.motif::before { width: 70%; opacity: .06; } }
+@media (max-width: 700px) { .entry.motif::before { width: 70%; opacity: .11; } }

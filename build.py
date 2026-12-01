@@ -20,7 +20,7 @@ PERSON = {
     "email": "arash.astan@uni-bonn.de",
     "linkedin": "https://linkedin.com/in/arash-astanboos",
     "github": "https://github.com/arash9675",
-    "photo": "",  # e.g. "assets/img/arash.jpg"
+    "photo": "assets/img/arash.webp",
     "cv_pdf": "",  # e.g. "assets/Arash_Astanboos_CV.pdf" (the CV page only, without phone number)
 }
 
