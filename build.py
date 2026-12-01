@@ -532,7 +532,7 @@ def index_page():
     return head(f"{PERSON['name']}, portfolio",
                 "Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.",
                 "") + f"""
-<section class="hero" id="about"><div class="wrap">
+<section class="hero motif m-contours" id="about"><div class="wrap">
   <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
   <div class="hero-grid">
     <div>
@@ -565,7 +565,7 @@ def index_page():
   </ul>
 </div></section>
 
-<section class="block" id="projects"><div class="wrap">
+<section class="block motif m-chart" id="projects"><div class="wrap">
   <div class="section-head">
     <h2>Projects</h2>
     <p>Newest first. Open a project for screenshots, my role and the code.</p>
@@ -576,7 +576,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="block" id="experience"><div class="wrap">
+<section class="block motif m-path" id="experience"><div class="wrap">
   <div class="section-head">
     <h2>Experience and education</h2>
     <div class="filters" data-filter-group="#timeline" role="group" aria-label="Show">
@@ -591,7 +591,7 @@ def index_page():
   </ol>
 </div></section>
 
-<section class="block" id="skills"><div class="wrap">
+<section class="block motif m-network" id="skills"><div class="wrap">
   <div class="section-head"><h2>Skills</h2></div>
   <div class="skills">
 {skills}
@@ -600,13 +600,19 @@ def index_page():
   </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
+<section class="contact motif m-plane" id="contact"><div class="wrap">
   <h2>Hiring a working student in data, AI or automation?</h2>
   <p>I'm looking for roles in NRW or remote. Email is the fastest way to reach me.</p>
   <a class="contact-mail" href="mailto:{PERSON['email']}">{escape(PERSON['email'])}</a>
   <p class="contact-more"><a href="{PERSON['linkedin']}">LinkedIn</a> <a href="{PERSON['github']}">GitHub</a></p>
 </div></section>
 """ + foot()
+
+
+# Line-art background behind each project page header, drawn from what the project is about.
+MOTIF = {"gras-dashboard": "contours", "metaex-lab": "network", "traffic-forecasting": "chart",
+         "n8n-automation": "flow", "termincheck": "flow", "unbound-games": "pixels",
+         "repolarity-studio": "pixels", "skydive": "pixels", "poster-design": "print"}
 
 
 def project_page(i, p):
@@ -641,7 +647,7 @@ def project_page(i, p):
     return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
 <div class="wrap">
   <p class="crumbs"><a href="{base}index.html#projects">All projects</a></p>
-  <section class="p-hero">
+  <section class="p-hero motif m-{MOTIF.get(p['slug'], 'contours')}">
     <p class="p-meta"><span class="p-year">{escape(p['year'])}</span> {kick(p['kicker'])}</p>
     <h1>{escape(p['title'])}</h1>
     <p class="lead">{escape(p['summary'])}</p>

@@ -247,3 +247,32 @@ footer a { color: var(--ink-2); margin-left: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .anim .rv, .anim .rv img, .anim .hero-name span > i { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
 }
+
+/* Section backgrounds: one quiet line drawing per section, taken from its content (assets/img/bg, built by motifs.py).
+   Drawn as a mask so the lines take the theme colour in light and dark mode. */
+.motif { position: relative; overflow: clip; isolation: isolate; }
+.motif::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--blue); opacity: .1;
+  -webkit-mask: var(--m) no-repeat var(--mpos, right top) / var(--msize, contain); mask: var(--m) no-repeat var(--mpos, right top) / var(--msize, contain);
+  inset: var(--minset, 0); }
+:root[data-theme="dark"] .motif::before { opacity: .14; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .motif::before { opacity: .14; } }
+.m-contours { --m: url(../img/bg/contours.svg); --minset: -40px -60px auto 38%; --msize: 100% auto; }
+.hero.m-contours::before { height: 115%; }
+.m-chart { --m: url(../img/bg/chart.svg); --minset: 0 0 auto 45%; --msize: 100% auto; }
+.m-chart::before { height: 420px; }
+.m-path { --m: url(../img/bg/path.svg); --minset: 18px 0 auto 34%; --mpos: right top; --msize: 100% auto; }
+.m-path::before { height: 200px; }
+.m-network { --m: url(../img/bg/network.svg); --minset: 0 0 0 0; --mpos: right bottom; --msize: min(70%, 760px) auto; }
+#skills.motif::before { opacity: .07; }
+.m-plane { --m: url(../img/bg/plane.svg); --minset: 0; --mpos: right 6% center; --msize: min(60%, 720px) auto; }
+.contact.motif::before { background: #fff; opacity: .16; }
+.m-pixels { --m: url(../img/bg/pixels.svg); }
+.m-print { --m: url(../img/bg/print.svg); }
+.m-flow { --m: url(../img/bg/flow.svg); }
+.m-network.p-hero, .m-pixels, .m-print, .m-flow, .p-hero.m-contours, .p-hero.m-chart { --minset: 0 -40px auto 40%; --msize: 100% auto; --mpos: right top; }
+.p-hero.motif::before { height: 100%; }
+@media (max-width: 700px) {
+  .motif::before { opacity: .07; }
+  .m-contours, .m-chart, .p-hero.motif { --minset: -20px -40px auto 20%; }
+  .m-path { --minset: 10px -20px auto 10%; }
+}
