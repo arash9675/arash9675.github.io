@@ -15,7 +15,7 @@ ROOT = Path(__file__).parent
 
 PERSON = {
     "name": "Arash Astanboos",
-    "title": "AI and automation, data analytics and dashboards",
+    "title": "Data analysis, automation and secure human–AI systems",
     "location": "Bonn, Germany",
     "email": "arash.astan@uni-bonn.de",
     "linkedin": "https://linkedin.com/in/arash-astanboos",
@@ -420,7 +420,7 @@ CERTS = ["Data Visualisation in Tableau (Great Learning, 2026)", "Data Visualiza
 
 # ---------------------------------------------------------------- templates
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Young+Serif&display=swap" rel="stylesheet">')
 
 SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 MENU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
@@ -452,6 +452,7 @@ def head(title, desc, base):
   <a class="brand" href="{base}index.html">{escape(PERSON['name'])}</a>
   <div class="header-right">
     <nav class="nav" aria-label="Main">
+      <a href="{base}index.html#story">Story</a>
       <a href="{base}index.html#projects">Projects</a>
       <a href="{base}index.html#experience">Experience</a>
       <a href="{base}index.html#skills">Skills</a>
@@ -536,11 +537,9 @@ def index_page():
   <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
   <div class="hero-grid">
     <div>
-      <p class="lead">I build dashboards, data pipelines and games.</p>
-      <p class="intro">I'm an M.Sc. Computer Science student at the University of Bonn, specialising in data science.
-      I spent two years in business intelligence at Toyota Kreditbank building ETL and Power BI / Tableau dashboards.
-      Before that I made games, as a Unity programmer and project lead at Unbound Game Studio and as co-founder of
-      Repolarity Studio. Today I build geospatial dashboards, LLM pipelines and automation, and still make games on the side.</p>
+      <p class="lead">I find the insights in messy data, automate the work, and keep it secure where people and AI meet.</p>
+      <p class="intro">I'm an M.Sc. Computer Science student at the University of Bonn with two years of business
+      intelligence work at Toyota Kreditbank behind me. My path into data started somewhere unexpected: in game studios.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#projects">See my projects</a>
         <a class="btn btn-line" href="#contact">Get in touch</a>
@@ -565,7 +564,33 @@ def index_page():
   </ul>
 </div></section>
 
-<section class="block motif m-chart" id="projects"><div class="wrap">
+<section class="block motif m-chart" id="story"><div class="wrap">
+  <div class="section-head"><h2>How I got into data</h2></div>
+  <ol class="story">
+    <li><span class="story-when">2018–2022</span><h3>Games taught me to read data</h3>
+      <p>As project lead and game designer in the game studios, I tracked our games in Google Analytics: cost per install,
+      session length and the other KPIs. We ran A/B tests, read player feedback and made small tweaks, and those tweaks
+      brought in more players. That is where I saw how much data can change a product.</p></li>
+    <li><span class="story-when">Since 2023</span><h3>A master's built around it</h3>
+      <p>At the University of Bonn I followed that thread in three directions:</p>
+      <dl class="courses">
+        <dt>Data analysis</dt><dd>Foundations of Data Science, Spatio-Temporal Data Analytics, Lab Data Science in Practice, Biomedical Data Science and AI, Seminar on Data Mining and Learning Algorithms</dd>
+        <dt>Intelligent systems</dt><dd>Robot Learning, Seminar AI Ethics</dd>
+        <dt>Security and human–AI interaction</dt><dd>Human Factors of Security and Privacy, Secure Software Engineering, Security in Digital Supply Chains, Side Channel Attacks</dd>
+      </dl></li>
+    <li><span class="story-when">2024–2026</span><h3>Business intelligence at Toyota</h3>
+      <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
+      five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></li>
+    <li><span class="story-when">Now</span><h3>Putting it together</h3>
+      <p>The <a href="projects/gras-dashboard.html">forest-map dashboard</a> compares two messy global maps inside 198 polygons
+      with bootstrap confidence intervals and k-means clusters, and its LLM assistant answers only from the data and checks its own numbers.
+      In the <a href="projects/metaex-lab.html">metaex lab</a>, LLMs extract study details from 10,352 papers, and I measured them
+      against a hand-coded gold set first: 88% accuracy, Cohen's κ 0.71.</p></li>
+  </ol>
+  <p class="story-end">What I enjoy most: messy data in, insights out automatically, and no new security holes between people and AI along the way.</p>
+</div></section>
+
+<section class="block" id="projects"><div class="wrap">
   <div class="section-head">
     <h2>Projects</h2>
     <p>Newest first. Open a project for screenshots, my role and the code.</p>
@@ -610,9 +635,9 @@ def index_page():
 
 
 # Line-art background behind each project page header, drawn from what the project is about.
-MOTIF = {"gras-dashboard": "contours", "metaex-lab": "network", "traffic-forecasting": "chart",
-         "n8n-automation": "flow", "termincheck": "flow", "unbound-games": "pixels",
-         "repolarity-studio": "pixels", "skydive": "pixels", "poster-design": "print"}
+MOTIF = {"gras-dashboard": "forest", "metaex-lab": "papers", "traffic-forecasting": "roads",
+         "n8n-automation": "flow", "termincheck": "calendar", "unbound-games": "eggs",
+         "repolarity-studio": "players", "skydive": "parachute", "poster-design": "print"}
 
 
 def project_page(i, p):

@@ -8,7 +8,7 @@
 <meta property="og:title" content="Arash Astanboos, portfolio">
 <meta property="og:description" content="Data analytics, dashboards, AI automation and games by Arash Astanboos, M.Sc. Computer Science student in Bonn.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/main.js"></script>
 </head>
@@ -18,6 +18,7 @@
   <a class="brand" href="index.html">Arash Astanboos</a>
   <div class="header-right">
     <nav class="nav" aria-label="Main">
+      <a href="index.html#story">Story</a>
       <a href="index.html#projects">Projects</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#skills">Skills</a>
@@ -33,11 +34,9 @@
   <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
   <div class="hero-grid">
     <div>
-      <p class="lead">I build dashboards, data pipelines and games.</p>
-      <p class="intro">I'm an M.Sc. Computer Science student at the University of Bonn, specialising in data science.
-      I spent two years in business intelligence at Toyota Kreditbank building ETL and Power BI / Tableau dashboards.
-      Before that I made games, as a Unity programmer and project lead at Unbound Game Studio and as co-founder of
-      Repolarity Studio. Today I build geospatial dashboards, LLM pipelines and automation, and still make games on the side.</p>
+      <p class="lead">I find the insights in messy data, automate the work, and keep it secure where people and AI meet.</p>
+      <p class="intro">I'm an M.Sc. Computer Science student at the University of Bonn with two years of business
+      intelligence work at Toyota Kreditbank behind me. My path into data started somewhere unexpected: in game studios.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#projects">See my projects</a>
         <a class="btn btn-line" href="#contact">Get in touch</a>
@@ -47,7 +46,7 @@
     <aside class="hero-facts">
       <img class="photo" src="assets/img/arash.webp" alt="Arash Astanboos">
       <dl>
-        <dt>Focus</dt><dd>AI and automation, data analytics and dashboards</dd>
+        <dt>Focus</dt><dd>Data analysis, automation and secure human–AI systems</dd>
         <dt>Studying</dt><dd>M.Sc. Computer Science, University of Bonn, expected 12/2027</dd>
         <dt>Based in</dt><dd>Bonn, Germany</dd>
         <dt>Languages</dt><dd>Persian (native), English (C1, IELTS 7.0), German (working towards B1)</dd>
@@ -62,7 +61,33 @@
   </ul>
 </div></section>
 
-<section class="block motif m-chart" id="projects"><div class="wrap">
+<section class="block motif m-chart" id="story"><div class="wrap">
+  <div class="section-head"><h2>How I got into data</h2></div>
+  <ol class="story">
+    <li><span class="story-when">2018–2022</span><h3>Games taught me to read data</h3>
+      <p>As project lead and game designer in the game studios, I tracked our games in Google Analytics: cost per install,
+      session length and the other KPIs. We ran A/B tests, read player feedback and made small tweaks, and those tweaks
+      brought in more players. That is where I saw how much data can change a product.</p></li>
+    <li><span class="story-when">Since 2023</span><h3>A master's built around it</h3>
+      <p>At the University of Bonn I followed that thread in three directions:</p>
+      <dl class="courses">
+        <dt>Data analysis</dt><dd>Foundations of Data Science, Spatio-Temporal Data Analytics, Lab Data Science in Practice, Biomedical Data Science and AI, Seminar on Data Mining and Learning Algorithms</dd>
+        <dt>Intelligent systems</dt><dd>Robot Learning, Seminar AI Ethics</dd>
+        <dt>Security and human–AI interaction</dt><dd>Human Factors of Security and Privacy, Secure Software Engineering, Security in Digital Supply Chains, Side Channel Attacks</dd>
+      </dl></li>
+    <li><span class="story-when">2024–2026</span><h3>Business intelligence at Toyota</h3>
+      <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
+      five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></li>
+    <li><span class="story-when">Now</span><h3>Putting it together</h3>
+      <p>The <a href="projects/gras-dashboard.html">forest-map dashboard</a> compares two messy global maps inside 198 polygons
+      with bootstrap confidence intervals and k-means clusters, and its LLM assistant answers only from the data and checks its own numbers.
+      In the <a href="projects/metaex-lab.html">metaex lab</a>, LLMs extract study details from 10,352 papers, and I measured them
+      against a hand-coded gold set first: 88% accuracy, Cohen's κ 0.71.</p></li>
+  </ol>
+  <p class="story-end">What I enjoy most: messy data in, insights out automatically, and no new security holes between people and AI along the way.</p>
+</div></section>
+
+<section class="block" id="projects"><div class="wrap">
   <div class="section-head">
     <h2>Projects</h2>
     <p>Newest first. Open a project for screenshots, my role and the code.</p>
@@ -71,7 +96,7 @@
   <div class="periods" id="project-grid">
 <section class="period" id="y2026" aria-labelledby="y2026-h"><h3 class="period-year" id="y2026-h">2026</h3>
 <div class="entries">
-<article class="entry featured motif m-contours">
+<article class="entry featured motif m-forest">
   <a class="entry-media" href="projects/gras-dashboard.html" tabindex="-1" aria-hidden="true"><img src="assets/img/gras/overview.webp" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>10/2026</span></p>
@@ -81,7 +106,7 @@
     <p class="entry-tools">Python, PostgreSQL / PostGIS, Google Earth Engine, Streamlit</p>
   </div>
 </article>
-<article class="entry motif m-network">
+<article class="entry motif m-papers">
   <a class="entry-media" href="projects/metaex-lab.html" tabindex="-1" aria-hidden="true"><img src="assets/img/metaex/pipeline.svg" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>10/2026 – 02/2027</span><span class="badge">Ongoing</span></p>
@@ -91,7 +116,7 @@
     <p class="entry-tools">Python, Ollama, Self-hosted LLMs, TypeSafe JEV API</p>
   </div>
 </article>
-<article class="entry motif m-flow">
+<article class="entry motif m-calendar">
   <a class="entry-media" href="projects/termincheck.html" tabindex="-1" aria-hidden="true"><img src="assets/img/termincheck/cover.svg" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>08/2026</span></p>
@@ -114,7 +139,7 @@
 </div></section>
 <section class="period" id="y2025" aria-labelledby="y2025-h"><h3 class="period-year" id="y2025-h">2025</h3>
 <div class="entries">
-<article class="entry motif m-chart">
+<article class="entry motif m-roads">
   <a class="entry-media" href="projects/traffic-forecasting.html" tabindex="-1" aria-hidden="true"><img src="assets/img/traffic/gps-vs-gt.webp" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>Summer 2025</span></p>
@@ -127,7 +152,7 @@
 </div></section>
 <section class="period" id="y2020" aria-labelledby="y2020-h"><h3 class="period-year" id="y2020-h">2020–22</h3>
 <div class="entries">
-<article class="entry motif m-pixels">
+<article class="entry motif m-parachute">
   <a class="entry-media" href="projects/skydive.html" tabindex="-1" aria-hidden="true"><img src="assets/img/skydive/land-on-target.webp" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>2022</span></p>
@@ -137,7 +162,7 @@
     <p class="entry-tools">Unity, C#, XR Interaction Toolkit, XR Device Simulator</p>
   </div>
 </article>
-<article class="entry motif m-pixels">
+<article class="entry motif m-players">
   <a class="entry-media" href="projects/repolarity-studio.html" tabindex="-1" aria-hidden="true"><img src="assets/img/repolarity/murder-in-shelter.webp" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>2020 – 2022</span></p>
@@ -160,7 +185,7 @@
     <p class="entry-tools">Photoshop, Layout, Typography (Persian &amp; Latin), Social media visuals</p>
   </div>
 </article>
-<article class="entry motif m-pixels">
+<article class="entry motif m-eggs">
   <a class="entry-media" href="projects/unbound-games.html" tabindex="-1" aria-hidden="true"><img src="assets/img/unbound/tokhme-morgh-mother-hen.webp" alt="" loading="lazy"></a>
   <div class="entry-body">
     <p class="entry-meta"><span>2018 – 2019</span></p>
