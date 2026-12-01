@@ -36,7 +36,7 @@
     <p class="p-meta"><span class="p-year">10/2026 – 02/2027</span> LLM pipeline, Evaluation, Usable security</p>
     <h1>LLM-assisted meta-research extraction</h1>
     <p class="lead">metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale to thousands of papers.</p>
-    <dl class="facts"><div><dt>Context</dt><dd>Lab, University of Bonn</dd></div><div><dt>Role</dt><dd>Researcher / developer</dd></div><div><dt>Set-ups</dt><dd>14 across 8 models</dd></div><div><dt>Gold</dt><dd>54 papers, 467 tests</dd></div></dl>
+    <dl class="facts"><div><dt>Context</dt><dd>Lab, University of Bonn</dd></div><div><dt>Role</dt><dd>Researcher / developer</dd></div><div><dt>Best local</dt><dd>90% closed, F1 0.66</dd></div><div><dt>Gold</dt><dd>54 papers, 467 tests</dd></div></dl>
   </section>
   
   <div class="p-layout">
@@ -56,14 +56,13 @@ metaex lets models do the first pass and measures how far their answers can be t
 
 <h2>Data</h2>
 <ul>
-  <li><b>Gold standard:</b> Ortloff et al.'s PowerDB, 54 usable-security papers with 467 hand-coded hypothesis tests.</li>
-  <li><b>Annotation form:</b> 39 fields per paper. 29 closed fields (yes/no and multiple choice, such as research type,
-      data collection methods and which test families are used), 9 open fields (title, authors, year, number of studies,
-      sample size, population, platform, study list) and the full list of hypothesis tests with their statistics.
-      34 fields mirror PowerDB; 5 are my extensions (sample size justified, power analysis, effect sizes reported,
-      recruitment platform, population).</li>
-  <li><b>Corpus for the full run:</b> 10,352 papers from 2022–2026 at CHI, USENIX Security, IEEE S&amp;P, ACM CCS and SOUPS,
-      filtered to about 1,075 empirical studies with human participants. Open-access PDFs come through OpenAlex.</li>
+  <li><b>Gold standard:</b> Ortloff et al.'s manual coding of 54 security and privacy papers (SOUPS 2023):
+      64 studies and 467 hypothesis tests.</li>
+  <li><b>Annotation form:</b> Ortloff et al.'s PowerDB structure with 38 fields: 29 closed fields (yes/no and multiple
+      choice, such as research type, data collection methods and which test families are used), 7 open fields (such as
+      title, year and sample size), the list of studies, and every hypothesis test with its statistic, N and p.</li>
+  <li><b>Corpus for the full run:</b> about 12,700 papers from 2022–2026: CHI, USENIX Security, ACM CCS, IEEE S&amp;P and
+      SOUPS, plus a psychology and a medicine journal. Open-access PDFs come through OpenAlex.</li>
 </ul>
 
 <h2>Three kinds of model, four ways to combine them</h2>
@@ -94,14 +93,42 @@ metaex lets models do the first pass and measures how far their answers can be t
 </table></div>
 <p>The local models run on the lab's Mac Studio (M3 Ultra, 512 GB unified memory) under Ollama, one request at a time.
 Two more decision models were excluded because their 4k and 16k windows could not hold a whole paper, and the 120B-class
-LLMs were left out to keep run times manageable. 14 set-ups in total.</p>
+LLMs were left out to keep run times manageable. 24 set-ups in total.</p>
 
 <h2>Staged evaluation</h2>
 <p>Prompts stay frozen during a run, so set-ups remain comparable. <b>Stage 1</b> runs every set-up on one paper as a
 functional check and timing basis. <b>Stage 2</b> runs 20 papers, which sets the routing of the routed hybrid and gives
-confidence intervals. <b>Stage 3</b> runs all 54 papers.</p>
+confidence intervals. <b>Stage 3</b> runs all 54 papers. Routing was also re-chosen on held-out papers with
+cross-validation, so its gain is not measured on the papers it was tuned on.</p>
 
-<h2>Stage 1 in numbers</h2>
+<h2>Results on all 54 papers</h2>
+<p>Closed: agreement with the human coding on the 26 scored closed fields, with 95% confidence intervals. Open: mean span
+score. Auto-accept: share of closed answers with confidence of at least 0.95, which need no review.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Set-up</th><th>Closed</th><th>κ</th><th>Open</th><th>Test F1</th><th>Auto-accept</th><th>s/paper</th></tr></thead>
+  <tbody>
+    <tr><td>Decision only, nimble-v3</td><td>90% [88, 92]</td><td>.71</td><td>.80</td><td>.45</td><td>83%</td><td>57</td></tr>
+    <tr><td>Jev API, closed fields only</td><td>88% [85, 90]</td><td>.71</td><td></td><td></td><td>1%</td><td>0.6</td></tr>
+    <tr><td>LLM only, Qwen 27B</td><td>90% [88, 92]</td><td>.76</td><td>.91</td><td>.69</td><td>60%</td><td>219</td></tr>
+    <tr><td>LLM only, Nemotron 30B</td><td>84% [82, 86]</td><td>.59</td><td>.90</td><td>.27</td><td>0%</td><td>26</td></tr>
+    <tr><td><b>Hybrid nimble-v3 + Qwen (recommended)</b></td><td><b>90% [88, 92]</b></td><td><b>.70</b></td><td><b>.91</b></td><td><b>.66</b></td><td><b>80%</b></td><td><b>180</b></td></tr>
+    <tr><td>Hybrid Jev + Qwen</td><td>87% [85, 90]</td><td>.71</td><td>.91</td><td>.66</td><td>1%</td><td>161</td></tr>
+    <tr><td>Hybrid nimble-v3 + Nemotron (fast)</td><td>90% [88, 92]</td><td>.70</td><td>.88</td><td>.27</td><td>80%</td><td>44</td></tr>
+    <tr><td>Routed hybrid pplx-decider + Qwen</td><td>91% [90, 93]</td><td>.76</td><td>.91</td><td>.68</td><td>67%</td><td>242</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><b>Closed fields are close across set-ups (84–91%).</b> The small local nimble-v3 matches Qwen and beats Jev, and it
+      is the only well-calibrated model: 80–83% of its answers can be accepted without review, against 1% for Jev.</li>
+  <li><b>Open fields and tests need an LLM.</b> Every set-up with Qwen scores 0.91 on open fields, against about 0.80 when a
+      decision model picks from candidates. Qwen finds tests best (F1 0.66–0.69); Nemotron is 8× faster but finds only about
+      one test in five.</li>
+  <li><b>Routing adds little.</b> In-sample it gains 1–2 points; chosen on held-out papers the gain is 0–0.7 points, and auto-accept drops.</li>
+  <li><b>Recommendation:</b> nimble-v3 + Qwen. 90% on closed fields, 0.91 on open fields, test F1 0.66, 80% of closed answers
+      auto-accepted, 3 minutes per paper, fully local and free.</li>
+</ul>
+
+<h2>Stage 1: every set-up on one paper</h2>
 <p>One paper (Acar et al., IEEE S&amp;P 2017): 25 scored closed fields, 7 coded hypothesis tests, about 23,700 tokens of text.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Set-up</th><th>Closed</th><th>Open</th><th>Tests TP/FP/FN</th><th>Test F1</th><th>Seconds</th></tr></thead>
@@ -142,19 +169,28 @@ On the five closed fields Jev got wrong this took 145 requests for about $0.008.
   <li>Taking the maximum over paper parts favours yes when one half says no.</li>
 </ul>
 
-<h2>Time and cost</h2>
-<p>The local cost is electricity only, assuming a 200 W draw at €0.30 per kWh.</p>
+<h2>Scaling to the full corpus</h2>
+<p>Run time on one lab server. CHI 2025/26 is counted from DBLP; the other counts are estimates, with each journal assumed at about 250 papers a year.</p>
 <div class="table-wrap"><table>
-  <thead><tr><th>Run</th><th>Time</th><th>Cost</th></tr></thead>
+  <thead><tr><th>Venue</th><th>Papers</th><th>nimble-v3 + Qwen</th><th>nimble-v3 + Nemotron</th></tr></thead>
   <tbody>
-    <tr><td>Remaining 53 papers, all set-ups one after another</td><td>30.6 h</td><td>≈ €1.84 + $0.25 API</td></tr>
-    <tr><td>Remaining 53 papers, best hybrid</td><td>3.7 h</td><td>≈ €0.22</td></tr>
-    <tr><td>10,000 papers, Jev span mode</td><td>minutes</td><td>$25</td></tr>
-    <tr><td>10,000 papers, nimble-v3 decision only</td><td>11.5 days</td><td>≈ €16</td></tr>
-    <tr><td>10,000 papers, pplx-decider + Qwen hybrid</td><td>28.7 days</td><td>≈ €41</td></tr>
-    <tr><td>10,000 papers, Jev + Qwen hybrid</td><td>19.3 days</td><td>≈ €28 + $11</td></tr>
+    <tr><td>CHI</td><td>5,530</td><td>11.5 d</td><td>2.8 d</td></tr>
+    <tr><td>USENIX Security</td><td>1,990</td><td>4.1 d</td><td>1.0 d</td></tr>
+    <tr><td>ACM CCS</td><td>1,430</td><td>3.0 d</td><td>0.7 d</td></tr>
+    <tr><td>IEEE S&amp;P</td><td>1,110</td><td>2.3 d</td><td>0.6 d</td></tr>
+    <tr><td>SOUPS</td><td>150</td><td>0.3 d</td><td>0.1 d</td></tr>
+    <tr><td>Psychology journal</td><td>≈1,250</td><td>2.6 d</td><td>0.6 d</td></tr>
+    <tr><td>Medicine journal</td><td>≈1,250</td><td>2.6 d</td><td>0.6 d</td></tr>
+    <tr><td><b>Total</b></td><td><b>≈12,700</b></td><td><b>26.5 d (6.6 d on 4 servers)</b></td><td><b>6.4 d (1.6 d on 4)</b></td></tr>
   </tbody>
 </table></div>
+<ul>
+  <li><b>Cost:</b> the local set-ups cost only server time. Jev through its API would cost about $45 for the whole corpus,
+      for the closed fields only, and its confidences can't be used for auto-accept.</li>
+  <li><b>Review effort:</b> with 80% of closed answers auto-accepted, about 20% of closed answers and all tests need a
+      human check. A human audit of about 150 items gives the corpus-level accuracy within 6–8 points.</li>
+  <li><b>Screening:</b> a quick question on the abstract drops papers without an empirical study before the full extraction.</li>
+</ul>
 
 <h2>How it is scored</h2>
 <ul>
@@ -167,19 +203,14 @@ On the five closed fields Jev got wrong this took 145 requests for about $0.008.
       same formulas, to see whether automatic extraction would change what the meta-study concludes.</li>
 </ul>
 
-<h2>Results so far</h2>
-<p>The best hosted run reached <b>88% accuracy</b> on closed fields with <b>Cohen's κ 0.71</b> against the human
-coders and a span score of <b>0.79</b>, for about <b>$0.19</b> across all 54 papers. A full run over the filtered
-corpus is estimated at about <b>2.2 days</b>.</p>
-
 <h2>Next steps</h2>
+<p>About 5–7 weeks before the corpus run:</p>
 <ul>
-  <li>Narrow logging and artefact analysis to match the original codebook, and define observation as a researcher watching.</li>
-  <li>Leave the related-work section out of the text sent with method questions.</li>
-  <li>Compare other rules for merging answers across paper parts.</li>
-  <li>Ask the LLM for a verbatim evidence quote per answer, checked against the paper, so Qwen can be explained like Jev.</li>
-  <li>A fast mode that first asks "is this a test reported in this paper?" before the family question, to fix decision-model precision.</li>
-  <li>Calibration analysis, transfer to psychology and medicine, and the full corpus run.</li>
+  <li>Revise the schema wording and candidate rules (artefact analysis, logging, observation, and keeping related work
+      out of method questions), then re-check on the 54 papers.</li>
+  <li>Choose the two journals and annotate 30 recent papers as a second gold set.</li>
+  <li>Download and screen the corpus.</li>
+  <li>Confirm the set-up on the new gold set, then run the full corpus (1–4 weeks of server time).</li>
 </ul>
 
       <h2>Pipeline</h2><div class="gallery "><figure class="shot"><button aria-label="Enlarge: metaex pipeline"><img src="../assets/img/metaex/pipeline.svg" alt="metaex pipeline: From the paper corpus to verified, benchmarked extractions." loading="lazy"></button><figcaption><b>metaex pipeline.</b> From the paper corpus to verified, benchmarked extractions.</figcaption></figure></div>
