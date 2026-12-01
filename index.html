@@ -65,17 +65,12 @@
 <section class="block" id="projects"><div class="wrap">
   <div class="section-head">
     <div><div class="eyebrow">Selected work</div><h2>Projects</h2>
-    <p class="muted">Click any project for screenshots, my role and the code.</p></div>
-    <div class="tabs" data-filter-group="#project-grid" role="group" aria-label="Filter projects">
-      <button data-filter="all" aria-pressed="true">All</button>
-      <button data-filter="data" aria-pressed="false">Data</button>
-      <button data-filter="ai" aria-pressed="false">AI</button>
-      <button data-filter="automation" aria-pressed="false">Automation</button>
-      <button data-filter="games" aria-pressed="false">Games</button>
-      <button data-filter="design" aria-pressed="false">Design</button>
-    </div>
+    <p class="muted">Newest first. Click any project for screenshots, my role and the code.</p></div>
+    <nav class="tabs jump" aria-label="Jump to period"><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2020">2020 – 2022</a><a href="#y2018">2018 – 2019</a></nav>
   </div>
-  <div class="grid" id="project-grid">
+  <div class="periods" id="project-grid">
+<div class="period" id="y2026"><h3 class="period-head"><b>2026</b><span>Now</span></h3>
+<div class="grid">
 <a class="card reveal featured" href="projects/gras-dashboard.html" data-tags="data ai">
   <div class="card-media"><img src="assets/img/gras/overview.webp" alt="Forest-map comparison dashboard" loading="lazy"></div>
   <div class="card-body">
@@ -96,23 +91,13 @@
     <span class="card-cta">View project →</span>
   </div>
 </a>
-<a class="card reveal" href="projects/unbound-games.html" data-tags="games">
-  <div class="card-media"><img src="assets/img/unbound/tokhme-morgh-mother-hen.webp" alt="Games at Unbound Game Studio" loading="lazy"></div>
+<a class="card reveal" href="projects/termincheck.html" data-tags="automation">
+  <div class="card-media"><img src="assets/img/termincheck/cover.svg" alt="TerminCheck" loading="lazy"></div>
   <div class="card-body">
-    <div class="card-meta"><span>Game development · Unity3D · Project lead</span><span>2018 – 2019</span></div>
-    <h3>Games at Unbound Game Studio</h3>
-    <p>Programmer, level designer, QA and later project lead on the studio&#x27;s mobile and VR games: the platformer “The Tokhme-Morgh”, the brain-training game “Zero One” and the VR game “The Tooth Fairy”.</p>
-    <ul class="chips"><li class="chip">Unity3D</li><li class="chip">C#</li><li class="chip">Level design</li><li class="chip">QA</li></ul>
-    <span class="card-cta">View project →</span>
-  </div>
-</a>
-<a class="card reveal" href="projects/traffic-forecasting.html" data-tags="data ai">
-  <div class="card-media"><img src="assets/img/traffic/gps-vs-gt.webp" alt="Traffic speed forecasting with Graph Transformers" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-meta"><span>Machine learning · Graph neural networks</span><span>Summer 2025</span></div>
-    <h3>Traffic speed forecasting with Graph Transformers</h3>
-    <p>University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.</p>
-    <ul class="chips"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">PyTorch Geometric</li><li class="chip">Graph Transformer</li></ul>
+    <div class="card-meta"><span>Automation · Web scraping</span><span>08/2026</span></div>
+    <h3>TerminCheck</h3>
+    <p>A Telegram bot that watches the Bonn immigration office&#x27;s booking calendar and alerts the moment a free appointment appears, with a screenshot.</p>
+    <ul class="chips"><li class="chip">Python</li><li class="chip">Playwright</li><li class="chip">Headless Chromium</li><li class="chip">Telegram Bot API</li></ul>
     <span class="card-cta">View project →</span>
   </div>
 </a>
@@ -126,13 +111,29 @@
     <span class="card-cta">View project →</span>
   </div>
 </a>
-<a class="card reveal" href="projects/termincheck.html" data-tags="automation">
-  <div class="card-media"><img src="assets/img/termincheck/cover.svg" alt="TerminCheck" loading="lazy"></div>
+</div></div>
+<div class="period" id="y2025"><h3 class="period-head"><b>2025</b></h3>
+<div class="grid">
+<a class="card reveal" href="projects/traffic-forecasting.html" data-tags="data ai">
+  <div class="card-media"><img src="assets/img/traffic/gps-vs-gt.webp" alt="Traffic speed forecasting with Graph Transformers" loading="lazy"></div>
   <div class="card-body">
-    <div class="card-meta"><span>Automation · Web scraping</span><span>08/2026</span></div>
-    <h3>TerminCheck</h3>
-    <p>A Telegram bot that watches the Bonn immigration office&#x27;s booking calendar and alerts the moment a free appointment appears, with a screenshot.</p>
-    <ul class="chips"><li class="chip">Python</li><li class="chip">Playwright</li><li class="chip">Headless Chromium</li><li class="chip">Telegram Bot API</li></ul>
+    <div class="card-meta"><span>Machine learning · Graph neural networks</span><span>Summer 2025</span></div>
+    <h3>Traffic speed forecasting with Graph Transformers</h3>
+    <p>University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS models that forecast road speeds 12 steps ahead.</p>
+    <ul class="chips"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">PyTorch Geometric</li><li class="chip">Graph Transformer</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+</div></div>
+<div class="period" id="y2020"><h3 class="period-head"><b>2020 – 2022</b></h3>
+<div class="grid">
+<a class="card reveal" href="projects/skydive.html" data-tags="games">
+  <div class="card-media"><img src="assets/img/skydive/land-on-target.webp" alt="Skydiving VR simulator" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>VR · Unity</span><span>2022</span></div>
+    <h3>Skydiving VR simulator</h3>
+    <p>A skydiving simulator for VR where the player has to land on a target, built in Unity with the XR Interaction Toolkit. MVP.</p>
+    <ul class="chips"><li class="chip">Unity</li><li class="chip">C#</li><li class="chip">XR Interaction Toolkit</li><li class="chip">XR Device Simulator</li></ul>
     <span class="card-cta">View project →</span>
   </div>
 </a>
@@ -146,16 +147,9 @@
     <span class="card-cta">View project →</span>
   </div>
 </a>
-<a class="card reveal" href="projects/skydive.html" data-tags="games">
-  <div class="card-media"><img src="assets/img/skydive/land-on-target.webp" alt="Skydiving VR simulator" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-meta"><span>VR · Unity</span><span>2022</span></div>
-    <h3>Skydiving VR simulator</h3>
-    <p>A skydiving simulator for VR where the player has to land on a target, built in Unity with the XR Interaction Toolkit. MVP.</p>
-    <ul class="chips"><li class="chip">Unity</li><li class="chip">C#</li><li class="chip">XR Interaction Toolkit</li><li class="chip">XR Device Simulator</li></ul>
-    <span class="card-cta">View project →</span>
-  </div>
-</a>
+</div></div>
+<div class="period" id="y2018"><h3 class="period-head"><b>2018 – 2019</b></h3>
+<div class="grid">
 <a class="card reveal" href="projects/poster-design.html" data-tags="design">
   <div class="card-media"><img src="assets/img/design/gamejam-poster-orange.webp" alt="Posters and event graphics" loading="lazy" style="object-position:center 30%"></div>
   <div class="card-body">
@@ -166,6 +160,17 @@
     <span class="card-cta">View project →</span>
   </div>
 </a>
+<a class="card reveal" href="projects/unbound-games.html" data-tags="games">
+  <div class="card-media"><img src="assets/img/unbound/tokhme-morgh-mother-hen.webp" alt="Games at Unbound Game Studio" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-meta"><span>Game development · Unity3D · Project lead</span><span>2018 – 2019</span></div>
+    <h3>Games at Unbound Game Studio</h3>
+    <p>Programmer, level designer, QA and later project lead on the studio&#x27;s mobile and VR games: the platformer “The Tokhme-Morgh”, the brain-training game “Zero One” and the VR game “The Tooth Fairy”.</p>
+    <ul class="chips"><li class="chip">Unity3D</li><li class="chip">C#</li><li class="chip">Level design</li><li class="chip">QA</li></ul>
+    <span class="card-cta">View project →</span>
+  </div>
+</a>
+</div></div>
   </div>
 </div></section>
 

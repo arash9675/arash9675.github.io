@@ -29,6 +29,7 @@ PERSON = {
 PROJECTS = [
     {
         "slug": "gras-dashboard",
+        "start": "2026-10",
         "title": "Forest-map comparison dashboard",
         "kicker": "Geospatial data · Dashboard · LLM assistant",
         "tags": "data ai",
@@ -86,6 +87,7 @@ those polygons, where the two disagree, and what each one can safely be used for
     },
     {
         "slug": "metaex-lab",
+        "start": "2026-10",
         "title": "LLM-assisted meta-research extraction",
         "kicker": "LLM pipeline · Evaluation · Usable security",
         "tags": "ai data",
@@ -131,6 +133,7 @@ lab reports and an exposé for the lab.</p>
     },
     {
         "slug": "unbound-games",
+        "start": "2018-01",
         "title": "Games at Unbound Game Studio",
         "kicker": "Game development · Unity3D · Project lead",
         "tags": "games",
@@ -179,6 +182,7 @@ used user metrics to decide which fixes came first.</p>
     },
     {
         "slug": "traffic-forecasting",
+        "start": "2025-06",
         "title": "Traffic speed forecasting with Graph Transformers",
         "kicker": "Machine learning · Graph neural networks",
         "tags": "data ai",
@@ -217,6 +221,7 @@ short horizons.</p>
     },
     {
         "slug": "n8n-automation",
+        "start": "2026-01",
         "title": "Self-hosted AI automation with n8n",
         "kicker": "Automation · LLM · APIs",
         "tags": "ai automation",
@@ -244,6 +249,7 @@ short horizons.</p>
     },
     {
         "slug": "termincheck",
+        "start": "2026-08",
         "title": "TerminCheck",
         "kicker": "Automation · Web scraping",
         "tags": "automation",
@@ -270,6 +276,7 @@ short horizons.</p>
     },
     {
         "slug": "repolarity-studio",
+        "start": "2020-01",
         "title": "Murder in Shelter · Repolarity Studio",
         "kicker": "Game studio · Co-founder · Game design",
         "tags": "games",
@@ -298,6 +305,7 @@ Iran's main Android store.</p>
     },
     {
         "slug": "skydive",
+        "start": "2022-01",
         "title": "Skydiving VR simulator",
         "kicker": "VR · Unity",
         "tags": "games",
@@ -319,6 +327,7 @@ programmed the MVP and tested it in Unity's XR Device Simulator.</p>
     },
     {
         "slug": "poster-design",
+        "start": "2019-01",
         "title": "Posters and event graphics",
         "kicker": "Graphic design · Photoshop",
         "tags": "design",
@@ -463,6 +472,13 @@ def foot():
 """
 
 
+# Newest first; the featured project leads its year.
+PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
+PERIODS = [("2026", "Now", lambda y: y >= 2026), ("2025", "", lambda y: y == 2025),
+           ("2020 – 2022", "", lambda y: 2020 <= y <= 2024),
+           ("2018 – 2019", "", lambda y: y <= 2019)]
+
+
 def placeholder(label, hint):
     return f'<div class="placeholder"><div><strong>{escape(label)}</strong>{escape(hint)}</div></div>'
 
@@ -487,7 +503,18 @@ def card(p, base=""):
 
 
 def index_page():
-    cards = "\n".join(card(p) for p in PROJECTS)
+    groups, jump = [], []
+    for label, note, match in PERIODS:
+        ps = [p for p in PROJECTS if match(int(p["start"][:4]))]
+        if not ps:
+            continue
+        gid = "y" + label[:4]
+        sub = f'<span>{escape(note)}</span>' if note else ""
+        groups.append(f'<div class="period" id="{gid}"><h3 class="period-head"><b>{escape(label)}</b>{sub}</h3>\n'
+                      f'<div class="grid">\n' + "\n".join(card(p) for p in ps) + "\n</div></div>")
+        jump.append(f'<a href="#{gid}">{escape(label)}</a>')
+    cards = "\n".join(groups)
+    jumps = "".join(jump)
     tl = []
     for kind, title, org, when, bullets, link in EXPERIENCE:
         lis = "".join(f"<li>{escape(b)}</li>" for b in bullets)
@@ -539,17 +566,10 @@ def index_page():
 <section class="block" id="projects"><div class="wrap">
   <div class="section-head">
     <div><div class="eyebrow">Selected work</div><h2>Projects</h2>
-    <p class="muted">Click any project for screenshots, my role and the code.</p></div>
-    <div class="tabs" data-filter-group="#project-grid" role="group" aria-label="Filter projects">
-      <button data-filter="all" aria-pressed="true">All</button>
-      <button data-filter="data" aria-pressed="false">Data</button>
-      <button data-filter="ai" aria-pressed="false">AI</button>
-      <button data-filter="automation" aria-pressed="false">Automation</button>
-      <button data-filter="games" aria-pressed="false">Games</button>
-      <button data-filter="design" aria-pressed="false">Design</button>
-    </div>
+    <p class="muted">Newest first. Click any project for screenshots, my role and the code.</p></div>
+    <nav class="tabs jump" aria-label="Jump to period">{jumps}</nav>
   </div>
-  <div class="grid" id="project-grid">
+  <div class="periods" id="project-grid">
 {cards}
   </div>
 </div></section>

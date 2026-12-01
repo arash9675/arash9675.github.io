@@ -224,3 +224,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (min-width: 720px) { .gallery.three { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .gallery.three { grid-template-columns: repeat(3, 1fr); } }
 .gallery.two .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+/* Projects grouped by period, newest first */
+.tabs.jump a { color: var(--ink-2); padding: 8px 14px; border-radius: 9px; font: 500 .9rem var(--font-body); text-decoration: none; }
+.tabs.jump a:hover { background: var(--surface); color: var(--ink); }
+.periods { display: grid; gap: 40px; }
+.period { scroll-margin-top: 90px; }
+.period-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line, rgba(127,127,127,.25)); font-family: var(--font-head, inherit); }
+.period-head b { font-size: 1.5rem; }
+.period-head span { color: var(--ink-2); font: 500 .95rem var(--font-body); }
