@@ -351,3 +351,23 @@ footer a { color: var(--ink-2); margin-left: 16px; }
 .p-hero.motif::before { height: 100%; }
 .p-hero.motif { --minset: 0 -40px auto 40%; }
 @media (max-width: 700px) { .motif::before { opacity: .14; } .p-hero.motif { --minset: -20px -40px auto 20%; } }
+
+/* Home: the animated line drawings are back, one per section and per project, each drawn from its content */
+.m-contours { --m: url(../img/bg/contours.svg); --minset: -40px -60px auto 42%; --msize: 100% auto; }
+.hero.m-contours::before { height: 70%; }
+.m-chart { --m: url(../img/bg/chart.svg); --minset: 0 0 auto 40%; --msize: 100% auto; }
+.m-chart::before { height: 420px; }
+.m-path { --m: url(../img/bg/path.svg); --minset: 24px 0 auto 30%; --msize: 100% auto; }
+.m-path::before { height: 200px; }
+.m-plane { --m: url(../img/bg/plane.svg); --minset: 0; --mpos: right 6% center; --msize: min(60%, 720px) auto; }
+.contact.motif::before { background: #fff; opacity: .2; }
+.m-volunteer { --m: url(../img/bg/volunteer.svg); --minset: 0 0 auto 50%; --msize: 100% auto; }
+.m-volunteer::before { height: 420px; }
+.outside.motif::before { background: #14213d; opacity: .16; }
+.case.motif { --minset: auto 0 0 auto; --mpos: left bottom; --msize: 100% auto; }
+.case.motif::before { width: min(42%, 480px); height: 60%; opacity: .18; }
+.case.motif:nth-of-type(even) { --minset: auto auto 0 0; }
+.ix-row.motif { --minset: 0 0 0 auto; --mpos: right center; --msize: 100% auto; }
+.ix .ix-row.motif::before { width: min(46%, 460px); opacity: 0; transition: opacity .35s; }
+.ix .ix-row.motif:hover::before { opacity: .22; }
+@media (max-width: 700px) { .m-contours, .m-chart { --minset: -20px -40px auto 20%; } .case.motif::before { width: 70%; } }

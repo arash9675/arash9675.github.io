@@ -686,7 +686,7 @@ def case(p):
     media = f'<img src="{p["cover"]}" alt="{escape(p["title"])}" loading="lazy">'
     did = "".join(f"<li>{escape(d)}</li>" for d in c["did"])
     status = f' <span class="case-status">{escape(p["badge"])}</span>' if p.get("badge") else ""
-    return f"""<article class="case">
+    return f"""<article class="case motif m-{MOTIF[p['slug']]}">
   <div class="case-text">
     <p class="case-meta">{escape(p['year'])}{status}</p>
     <h3><a href="projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
@@ -702,7 +702,7 @@ def case(p):
 def index_row(p):
     img = f' data-img="{p["cover"]}"' if p.get("cover") else ""
     thumb = f'<img class="ix-thumb" src="{p["cover"]}" alt="" loading="lazy">' if p.get("cover") else ""
-    return f"""<li><a class="ix-row" href="projects/{p['slug']}.html"{img}>
+    return f"""<li><a class="ix-row motif m-{MOTIF.get(p['slug'], 'contours')}" href="projects/{p['slug']}.html"{img}>
   <span class="ix-year">{escape(p['year'])}</span>
   <span class="ix-title">{escape(p['title'])}</span>
   <span class="ix-kind">{kick(p['kicker'])}</span>{thumb}</a></li>"""
@@ -728,7 +728,7 @@ def index_page():
     return head(f"{PERSON['name']}, portfolio",
                 "Data analysis, automation and secure human–AI systems. Arash Astanboos, M.Sc. Computer Science student in Bonn.",
                 "") + f"""
-<section class="hero" id="about"><div class="wrap">
+<section class="hero motif m-contours" id="about"><div class="wrap">
   <div class="hero-top">
     <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
     <div class="hero-id">{photo}{fa}<p>{escape(PERSON['location'])}<br>M.Sc. Computer Science, expected 12/2027</p></div>
@@ -749,7 +749,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="story-sec" id="story"><div class="wrap story-grid">
+<section class="story-sec motif m-chart" id="story"><div class="wrap story-grid">
   <h2>How I got<br>into data</h2>
   <ol class="story">
     <li><span class="story-when">2018–22</span><div>
@@ -789,7 +789,7 @@ def index_page():
   </ul>
 </div></section>
 
-<section class="outside" id="volunteering"><div class="wrap outside-grid">
+<section class="outside motif m-volunteer" id="volunteering"><div class="wrap outside-grid">
   <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
     <h2>Outside work</h2>
@@ -811,7 +811,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="cv" id="cv"><div class="wrap cv-grid">
+<section class="cv motif m-path" id="cv"><div class="wrap cv-grid">
   <div>
     <h2>CV</h2>
     <p class="muted">Open a line for the details.</p>
@@ -828,7 +828,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
+<section class="contact motif m-plane" id="contact"><div class="wrap">
   <h2>Need someone who can clean the data and question the answer?</h2>
   <p>I'm looking for a working student role in NRW or remote. Email is the fastest way to reach me.</p>
   <a class="contact-mail" href="mailto:{PERSON['email']}">{escape(PERSON['email'])}</a>
