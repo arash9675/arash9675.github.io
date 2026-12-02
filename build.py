@@ -621,6 +621,7 @@ def foot():
 <footer><div class="wrap">
   <span>© <span data-year>2026</span> {escape(PERSON['name'])}, {escape(PERSON['location'])}</span>
   <span><a href="{PERSON['github']}">GitHub</a> <a href="{PERSON['linkedin']}">LinkedIn</a></span>
+  <p class="ai-note">Designed and built with help from Claude, an AI assistant. All projects, numbers and experience are my own, and you can check them through the linked code and documents.</p>
 </div></footer>
 </body>
 </html>

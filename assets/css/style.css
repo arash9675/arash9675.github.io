@@ -371,3 +371,5 @@ footer a { color: var(--ink-2); margin-left: 16px; }
 .ix .ix-row.motif::before { width: min(46%, 460px); opacity: 0; transition: opacity .35s; }
 .ix .ix-row.motif:hover::before { opacity: .22; }
 @media (max-width: 700px) { .m-contours, .m-chart { --minset: -20px -40px auto 20%; } .case.motif::before { width: 70%; } }
+
+.ai-note { flex-basis: 100%; margin: 4px 0 0; font-size: .82rem; color: var(--ink-3); max-width: 70ch; }
