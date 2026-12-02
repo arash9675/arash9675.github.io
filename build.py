@@ -785,9 +785,12 @@ def index_page():
   <h2 class="work-h">Selected work</h2>
 {chr(10).join(case(p) for p in cases)}
   <h2 class="ix-h" id="projects">Everything else</h2>
+  <div class="ix-wrap">
   <ul class="ix">
 {chr(10).join(index_row(p) for p in rest)}
   </ul>
+  <aside class="ix-preview" aria-hidden="true"><figure><img src="{rest[0]['cover']}" alt=""><figcaption>{escape(rest[0]['title'])}</figcaption></figure></aside>
+  </div>
 </div></section>
 
 <section class="outside motif m-volunteer" id="volunteering"><div class="wrap outside-grid">

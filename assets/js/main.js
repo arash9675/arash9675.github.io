@@ -1,4 +1,4 @@
-// Theme toggle, mobile menu, lightbox, hero data demo, project index preview, reveal-on-scroll.
+// Theme toggle, mobile menu, lightbox, hero data demo, project preview panel, reveal-on-scroll.
 (function () {
   const root = document.documentElement;
   const store = {
@@ -114,19 +114,25 @@
       }
     }
 
-    // Project index: on a mouse, the hovered project's picture follows the cursor.
-    const rows = document.querySelectorAll('.ix-row[data-img]');
-    if (rows.length && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const fl = document.createElement('img');
-      fl.className = 'ix-float'; fl.alt = '';
-      document.body.appendChild(fl);
-      rows.forEach(r => {
-        r.addEventListener('mouseenter', () => { fl.src = r.dataset.img; fl.classList.add('on'); });
-        r.addEventListener('mouseleave', () => fl.classList.remove('on'));
-        r.addEventListener('mousemove', e => {
-          const x = Math.min(e.clientX + 24, innerWidth - 320);
-          fl.style.transform = `translate(${x}px, ${Math.max(70, e.clientY - 60)}px)`;
-        });
+    // Project index: hovering or focusing a row shows its picture in the fixed preview frame beside the list.
+    const pv = document.querySelector('.ix-preview');
+    if (pv) {
+      const img = pv.querySelector('img'), cap = pv.querySelector('figcaption');
+      let want = img.getAttribute('src');
+      const show = r => {
+        if (!r.dataset.img || r.dataset.img === want) return;
+        want = r.dataset.img;
+        document.querySelectorAll('.ix-row.on').forEach(x => x.classList.remove('on'));
+        r.classList.add('on');
+        img.classList.add('swap');
+        const next = new Image();
+        next.onload = () => { if (want !== r.dataset.img) return; img.src = want; cap.textContent = r.querySelector('.ix-title').textContent; img.classList.remove('swap'); };
+        next.src = r.dataset.img;
+      };
+      document.querySelectorAll('.ix-row[data-img]').forEach((r, n) => {
+        if (n === 0) r.classList.add('on');
+        r.addEventListener('mouseenter', () => show(r));
+        r.addEventListener('focus', () => show(r));
       });
     }
 

@@ -177,20 +177,27 @@ p { margin: 0 0 1em; }
 .case-media:hover img { transform: scale(1.025); }
 .ix-h { margin-top: 24px; }
 .ix { list-style: none; margin: 0 0 32px; padding: 0; border-top: 2px solid var(--ink); }
+.ix-wrap { display: grid; gap: 40px; margin-bottom: 32px; }
+.ix { margin-bottom: 0; }
 .ix-row { display: grid; grid-template-columns: 1fr 72px; grid-template-areas: "year thumb" "title thumb" "kind thumb"; column-gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
 .ix-year { grid-area: year; font-size: .85rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .ix-title { grid-area: title; font: 650 clamp(1.2rem, 2.2vw, 1.55rem)/1.2 var(--display); font-stretch: 88%; letter-spacing: -.015em; transition: color .2s, transform .3s cubic-bezier(.2,.7,.2,1); }
 .ix-kind { grid-area: kind; font-size: .9rem; color: var(--ink-2); }
 .ix-thumb { grid-area: thumb; width: 72px; height: 54px; object-fit: cover; border-radius: 3px; align-self: center; }
-@media (min-width: 820px) {
-  .ix-row { grid-template-columns: 150px 1fr minmax(0, 300px); grid-template-areas: "year title kind"; align-items: baseline; padding: 22px 0; }
+.ix-row:hover .ix-title, .ix-row:focus-visible .ix-title { color: var(--blue); }
+.ix-preview { display: none; }
+@media (min-width: 1060px) {
+  .ix-wrap { grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; }
+  .ix-row { grid-template-columns: 130px 1fr; grid-template-areas: "year title" "year kind"; align-items: baseline; padding: 20px 0; }
   .ix-thumb { display: none; }
-  .ix-kind { text-align: right; }
+  .ix-row.on .ix-title { color: var(--blue); transform: translateX(8px); }
+  .ix-preview { display: block; position: sticky; top: 92px; align-self: start; }
+  .ix-preview figure { margin: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--paper); box-shadow: 0 18px 40px -28px rgba(20,33,61,.45); }
+  .ix-preview img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; transition: opacity .25s, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .ix-preview img[src$=".svg"] { object-fit: contain; background: #fff; }
+  .ix-preview img.swap { opacity: 0; transform: scale(.985); }
+  .ix-preview figcaption { padding: 10px 14px; font-size: .88rem; color: var(--ink-2); border-top: 1px solid var(--rule); }
 }
-.ix-row:hover .ix-title { color: var(--blue); transform: translateX(8px); }
-.ix-float { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 6px; pointer-events: none; z-index: 60;
-  box-shadow: 0 20px 40px -18px rgba(20,33,61,.5); opacity: 0; transition: opacity .2s; background: var(--sheet); }
-.ix-float.on { opacity: 1; }
 
 /* ---------- Home: outside work (saffron band) ---------- */
 .outside { background: var(--saffron); color: #14213d; padding: 72px 0; }
@@ -327,7 +334,7 @@ footer a { color: var(--ink-2); margin-left: 16px; }
   html { scroll-behavior: auto; }
   .hero-name span:last-child::after { animation: none; }
   .anim .rv, .anim .rv img, .anim .hero-name span > i { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
-  .ix-row:hover .ix-title { transform: none; }
+  .ix-row.on .ix-title { transform: none !important; }
 }
 
 /* Project pages: one quiet line drawing per project header, taken from its content (assets/img/bg, built by motifs.py).
