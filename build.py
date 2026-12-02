@@ -623,6 +623,7 @@ def foot():
   <span><a href="{PERSON['github']}">GitHub</a> <a href="{PERSON['linkedin']}">LinkedIn</a></span>
   <p class="ai-note">Designed and built with help from Claude, an AI assistant. All projects, numbers and experience are my own, and you can check them through the linked code and documents.</p>
 </div></footer>
+<script data-goatcounter="https://arash9675.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
