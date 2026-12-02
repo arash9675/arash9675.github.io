@@ -65,9 +65,10 @@ metaex lets models do the first pass and measures how far their answers can be t
       SOUPS, plus a psychology and a medicine journal. Open-access PDFs come through OpenAlex.</li>
 </ul>
 
-<h2>Three kinds of model, four ways to combine them</h2>
+<h2>Two kinds of model, four ways to combine them</h2>
 <ul>
-  <li><b>Decision models:</b> they never write text. Each gets the paper and a set of typed questions and returns a
+  <li><b>Decision models:</b> four run locally, and Jev, TypeSafe's hosted decision model, runs on the same interface for
+      $0.042 per million input tokens. They never write text. Each gets the paper and a set of typed questions and returns a
       probability per option, so every answer comes with a confidence. Requests are capped at 64 KiB, so long papers lose
       their reference list and are split on paragraph boundaries, each part repeating title and abstract. Open fields
       become choices among candidate strings found in the paper, and every p-value passage is classified by test family.
@@ -76,7 +77,6 @@ metaex lets models do the first pass and measures how far their answers can be t
       (temperature 0, seed 42, 64k context), retried once if it breaks a rule.</li>
   <li><b>Hybrids:</b> the decision model answers the closed fields, the LLM the open fields and the tests. The routed
       hybrid sends a closed field to the LLM only where the LLM scored more than 0.02 higher on the 20-paper run.</li>
-  <li><b>Jev:</b> TypeSafe's hosted decision model on the same interface, billed at $0.042 per million input tokens.</li>
 </ul>
 <div class="table-wrap"><table>
   <thead><tr><th>Model</th><th>Role</th><th>Size</th><th>Quantization</th><th>Context used</th></tr></thead>
@@ -87,8 +87,8 @@ metaex lets models do the first pass and measures how far their answers can be t
     <tr><td>kev:27b</td><td>Decision</td><td>25.6B</td><td>BF16</td><td>72k</td></tr>
     <tr><td>nimble-v3</td><td>Decision</td><td>9.0B</td><td>MXFP8</td><td>32k</td></tr>
     <tr><td>kev:4b</td><td>Decision</td><td>4.2B</td><td>Q8_0</td><td>72k</td></tr>
-    <tr><td>d3:9b</td><td>Decision</td><td>8.4B</td><td>MXFP8</td><td>256k (dropped: 4–12× slower)</td></tr>
     <tr><td>jev-latest</td><td>Decision (hosted)</td><td>not published</td><td></td><td></td></tr>
+    <tr><td>d3:9b</td><td>Decision</td><td>8.4B</td><td>MXFP8</td><td>256k (dropped: 4–12× slower)</td></tr>
   </tbody>
 </table></div>
 <p>The local models run on the lab's Mac Studio (M3 Ultra, 512 GB unified memory) under Ollama, one request at a time.
@@ -108,7 +108,7 @@ score. Auto-accept: share of closed answers with confidence of at least 0.95, wh
   <thead><tr><th>Set-up</th><th>Closed</th><th>κ</th><th>Open</th><th>Test F1</th><th>Auto-accept</th><th>s/paper</th></tr></thead>
   <tbody>
     <tr><td>Decision only, nimble-v3</td><td>90% [88, 92]</td><td>.71</td><td>.80</td><td>.45</td><td>83%</td><td>57</td></tr>
-    <tr><td>Jev API, closed fields only</td><td>88% [85, 90]</td><td>.71</td><td></td><td></td><td>1%</td><td>0.6</td></tr>
+    <tr><td>Decision only, Jev (hosted, closed fields)</td><td>88% [85, 90]</td><td>.71</td><td></td><td></td><td>1%</td><td>0.6</td></tr>
     <tr><td>LLM only, Qwen 27B</td><td>90% [88, 92]</td><td>.76</td><td>.91</td><td>.69</td><td>60%</td><td>219</td></tr>
     <tr><td>LLM only, Nemotron 30B</td><td>84% [82, 86]</td><td>.59</td><td>.90</td><td>.27</td><td>0%</td><td>26</td></tr>
     <tr><td><b>Hybrid nimble-v3 + Qwen (recommended)</b></td><td><b>90% [88, 92]</b></td><td><b>.70</b></td><td><b>.91</b></td><td><b>.66</b></td><td><b>80%</b></td><td><b>180</b></td></tr>
@@ -137,6 +137,8 @@ score. Auto-accept: share of closed answers with confidence of at least 0.95, wh
     <tr><td>Decision only, nimble-v3</td><td>22/25</td><td>0.80</td><td>6/47/1</td><td>0.20</td><td>99</td></tr>
     <tr><td>Decision only, kev 27B</td><td>22/25</td><td>0.80</td><td>6/49/1</td><td>0.19</td><td>212</td></tr>
     <tr><td>Decision only, kev 4B</td><td>20/25</td><td>0.80</td><td>4/76/3</td><td>0.09</td><td>71</td></tr>
+    <tr><td>Decision only, Jev (hosted, closed fields)</td><td>20/25</td><td></td><td></td><td></td><td>1</td></tr>
+    <tr><td>Decision only, Jev (hosted, span mode)</td><td>20/25</td><td>0.80</td><td>6/48/1</td><td>0.20</td><td>4</td></tr>
     <tr><td>LLM only, Qwen 27B</td><td>20/25</td><td>1.00</td><td>7/0/0</td><td>1.00</td><td>234</td></tr>
     <tr><td>LLM only, Nemotron 30B</td><td>21/25</td><td>1.00</td><td>0/1/7</td><td>0.00</td><td>29</td></tr>
     <tr><td><b>Hybrid pplx-decider + Qwen</b></td><td><b>23/25</b></td><td><b>1.00</b></td><td><b>6/0/1</b></td><td><b>0.92</b></td><td><b>248</b></td></tr>
@@ -144,8 +146,6 @@ score. Auto-accept: share of closed answers with confidence of at least 0.95, wh
     <tr><td>Hybrid nimble-v3 + Qwen</td><td>22/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>179</td></tr>
     <tr><td>Hybrid kev 4B + Qwen</td><td>21/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>194</td></tr>
     <tr><td>Hybrid Jev + Qwen</td><td>20/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>167</td></tr>
-    <tr><td>Jev, closed fields only</td><td>20/25</td><td></td><td></td><td></td><td>1</td></tr>
-    <tr><td>Jev, span mode</td><td>20/25</td><td>0.80</td><td>6/48/1</td><td>0.20</td><td>4</td></tr>
   </tbody>
 </table></div>
 <ul>
@@ -217,7 +217,7 @@ On the five closed fields Jev got wrong this took 145 requests for about $0.008.
     </article>
     <aside class="p-side">
       <div class="role"><h3>My role</h3><p>Researcher and developer in a university lab. I built the extraction toolkit, designed the benchmark, ran the model comparisons and wrote the lab reports.</p></div>
-      <div><h3>Tools</h3><ul class="tool-list"><li>Python</li><li>Ollama</li><li>Qwen 27B</li><li>Decision models (System One API)</li><li>TypeSafe Jev API</li><li>JSON Schema</li><li>Bootstrap CIs</li><li>OpenAlex</li><li>LaTeX</li></ul></div>
+      <div><h3>Tools</h3><ul class="tool-list"><li>Python</li><li>Ollama</li><li>Qwen 27B</li><li>Decision models: Jev (TypeSafe API), nimble-v3, kev, pplx-decider</li><li>JSON Schema</li><li>Bootstrap CIs</li><li>OpenAlex</li><li>LaTeX</li></ul></div>
       <div><h3>Links</h3><p class="muted">No public repository.</p></div>
     </aside>
   </div>
