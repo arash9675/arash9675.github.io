@@ -591,7 +591,7 @@ def head(title, desc, base):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b3fd6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a53f2b'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ccc9a1'/%3E%3C/svg%3E">
 {FONTS}
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <script src="{base}assets/js/main.js"></script>
@@ -646,6 +646,7 @@ CASES = {
     },
 }
 
+# Not shown at the moment (he found it too fast without context). Kept for a possible place on the GRAS page.
 # Illustrative rows for the hero: messy cell text -> cleaned text. A row with clean=None is a duplicate that gets dropped.
 DEMO_ROWS = [
     [("P-001", None), ("uganda ", "Uganda"), ("12,4 ha", "12.4 ha"), ("yes", "tree"), ("0", "no tree")],
@@ -731,12 +732,9 @@ def index_page():
                 "Data analysis, automation and secure human–AI systems. Arash Astanboos, M.Sc. Computer Science student in Bonn.",
                 "") + f"""
 <section class="hero motif m-contours" id="about"><div class="wrap">
-  <div class="hero-top">
-    <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
-    <div class="hero-id">{photo}{fa}<p>{escape(PERSON['location'])}<br>M.Sc. Computer Science, expected 12/2027</p></div>
-  </div>
   <div class="hero-grid">
     <div class="hero-copy">
+      <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
       <p class="lead">I make messy data answer questions, and I make sure the answer can be checked, especially when an AI gave it.</p>
       <p class="intro">I study computer science in Bonn and spent two years in business intelligence at Toyota Kreditbank.
       Before that I made games, which is where I first watched a few numbers change a whole product.</p>
@@ -747,7 +745,7 @@ def index_page():
       </div>
       <p class="hero-status">Looking for a working student role in data, AI or automation, in NRW or remote.</p>
     </div>
-    {demo()}
+    <figure class="hero-id">{photo}{fa}<figcaption>{escape(PERSON['location'])}<br>M.Sc. Computer Science, expected 12/2027</figcaption></figure>
   </div>
 </div></section>
 
