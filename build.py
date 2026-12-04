@@ -97,7 +97,7 @@ those polygons, where the two disagree, and what each one can safely be used for
         "summary": "metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, "
                    "hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale "
                    "to thousands of papers.",
-        "cover": "assets/img/metaex/pipeline.svg",
+        "cover": "assets/img/metaex/results.svg",
         "badge": "Ongoing",
         "facts": [("Context", "Lab, University of Bonn"), ("Role", "Researcher / developer"),
                   ("Best local", "90% closed · F1 0.66"), ("Gold", "54 papers, 467 tests")],
@@ -279,7 +279,7 @@ On the five closed fields Jev got wrong this took 145 requests for about $0.008.
 """,
         "shots_title": "Pipeline",
         "shots_two": False,
-        "shots": [("assets/img/metaex/pipeline.svg", "metaex pipeline", "From the paper corpus to verified, benchmarked extractions.")],
+        "shots": [("assets/img/metaex/results.svg", "Results on 54 papers", "Closed-field accuracy with 95% intervals, and how many answers can skip human review.")],
     },
     {
         "slug": "unbound-games",
@@ -635,12 +635,14 @@ def foot():
 PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
 CASES = {
     "gras-dashboard": {
+        "shape": "clusters",
         "num": '<span data-count="89.8" data-dec="1">89.8</span>% <small>vs</small> <span data-count="37.5" data-dec="1">37.5</span>%',
         "num_note": "tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020",
         "did": ["Earth Engine to PostGIS pipeline on a 10 m grid", "Bootstrap intervals and k-means clusters per region",
                 "An LLM assistant that answers only from the data and checks its own numbers"],
     },
     "metaex-lab": {
+        "shape": "review",
         "num": '<span data-count="90">90</span>%',
         "num_note": "of closed fields coded right by a fully local set-up, tested against 54 hand-coded papers; 80% of its answers need no human review",
         "did": ["24 model set-ups benchmarked in three stages", "Calibration and bootstrap confidence intervals, not just accuracy",
@@ -691,7 +693,7 @@ def case(p):
     media = f'<img src="{p["cover"]}" alt="{escape(p["title"])}" loading="lazy">'
     did = "".join(f"<li>{escape(d)}</li>" for d in c["did"])
     status = f' <span class="case-status">{escape(p["badge"])}</span>' if p.get("badge") else ""
-    return f"""<article class="case" data-shape="{MOTIF[p['slug']]}">
+    return f"""<article class="case" data-shape="{CASES[p['slug']]['shape']}">
   <div class="case-text">
     <p class="case-meta">{escape(p['year'])}{status}</p>
     <h3><a href="projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
@@ -751,7 +753,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="story-sec" id="story" data-shape="chart"><div class="wrap story-grid">
+<section class="story-sec" id="story" data-shape="growth"><div class="wrap story-grid">
   <h2>How I got into data</h2>
   <ol class="story">
     <li><span class="story-when">2018–22</span><div>
@@ -786,7 +788,7 @@ def index_page():
   <h2 class="work-h">Selected work</h2>
 {chr(10).join(case(p) for p in cases)}
   <h2 class="ix-h" id="projects">Everything else</h2>
-  <div class="ix-wrap" data-shape="flow">
+  <div class="ix-wrap" data-shape="forecast">
   <ul class="ix">
 {chr(10).join(index_row(p) for p in rest)}
   </ul>
@@ -794,7 +796,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="outside" id="volunteering" data-shape="volunteer"><div class="wrap outside-grid">
+<section class="outside" id="volunteering" data-shape="crowd"><div class="wrap outside-grid">
   <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
     <h2>Outside work</h2>
@@ -816,7 +818,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="cv" id="cv" data-shape="network"><div class="wrap cv-grid">
+<section class="cv" id="cv" data-shape="histogram"><div class="wrap cv-grid">
   <div>
     <h2>CV</h2>
     <p class="muted">Open a line for the details.</p>

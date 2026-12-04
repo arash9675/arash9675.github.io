@@ -1,12 +1,11 @@
 // "Signal from noise": scroll-reactive effects.
 // 1. A field of dots behind the page. While a section with data-shape sits in the middle of the screen,
-//    the dots pull into that section's shape (sampled from assets/img/bg/<shape>.svg); between sections they scatter.
+//    the dots pull into a small piece of data behaviour for that section (see GEN); between sections they scatter.
 // 2. Numbers with data-count follow scroll position (they count down again if you scroll back).
 // 3. Section headings unscramble the first time they come into view.
 // 4. A thin progress line along the top.
 // Everything is skipped for people who ask for reduced motion; the page reads the same without it.
 (function () {
-  const BG = new URL('../img/bg/', document.currentScript.src).href;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t * t * (3 - 2 * t);
@@ -68,30 +67,58 @@
       hx: Math.random(), hy: Math.random(), x: 0, y: 0, ph: Math.random() * 6.283,
       sp: 0.4 + Math.random() * 0.8, sig: i % 9 === 0
     }));
+    // Each section's formation is a small piece of data behaviour, not a picture:
+    // growth = players rising after small tweaks, clusters = k-means groups in the forest polygons,
+    // review = 80% of answers auto-accepted and 20% sent to a human, forecast = a series with its prediction band,
+    // crowd = 140 people at the game jam, histogram = a distribution settling into shape.
+    // Each returns, per dot, [x, y, kind] in a 0..1 box; kind 0 = grey, 1 = signal, -1 = not used (fades out).
+    const R = Math.random, gauss = () => { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283 * v); };
+    const GEN = {
+      growth: () => {  // area under a rising curve; the dots on the edge are the signal
+        const curve = x => 0.92 - 0.8 / (1 + Math.exp(-9 * (x - 0.55))) - 0.06 * x;
+        return { ar: 0.5, pts: Array.from({ length: N }, (_, i) => {
+          const x = R(), top = curve(x);
+          if (i % 4 === 0) return [x, top + gauss() * 0.006, 1];
+          return [x, top + R() * (0.96 - top), 0];
+        }) };
+      },
+      clusters: () => {  // four groups, the smallest one (the cleared forest) in signal
+        const C = [[.2, .35, .09, 0], [.55, .25, .07, 0], [.42, .7, .1, 0], [.82, .62, .05, 1]];
+        return { ar: 0.6, pts: Array.from({ length: N }, (_, i) => {
+          const c = C[i % 7 === 0 ? 3 : i % 3]; return [c[0] + gauss() * c[2], c[1] + gauss() * c[2] * 0.9, c[3]];
+        }) };
+      },
+      review: () => {  // a grid of answers: 80% accepted (grey), 20% to review (signal), with a gap between
+        const cols = Math.round(Math.sqrt(N / 0.35)), rows = Math.ceil(N / cols), cut = Math.round(cols * 0.8);
+        return { ar: 0.35, pts: Array.from({ length: N }, (_, i) => {
+          const cx = i % cols, cy = (i / cols) | 0; const gap = cx >= cut ? 0.03 : 0;
+          return [cx / cols * 0.97 + gap, cy / rows, cx >= cut ? 1 : 0];
+        }) };
+      },
+      forecast: () => {  // a noisy series, then the forecast and its widening band in signal
+        const y = x => 0.55 - 0.18 * Math.sin(x * 9) - 0.12 * x + 0.05 * Math.sin(x * 31);
+        return { ar: 0.4, pts: Array.from({ length: N }, () => {
+          const x = R();
+          if (x < 0.78) return [x, y(x) + gauss() * 0.02, 0];
+          const w = (x - 0.78) * 0.9; return [x, y(x) + gauss() * w * 0.5, 1];
+        }) };
+      },
+      crowd: () => {  // exactly 140 people, one dot each
+        return { sz: 7, ar: 10 / 14 * 0.9, pts: Array.from({ length: N }, (_, i) => {
+          if (i >= 140) return [R(), R(), -1];
+          return [(i % 14) / 13, ((i / 14) | 0) / 9, 1];
+        }) };
+      },
+      histogram: () => {  // stacked dots settling into a distribution, the middle bins in signal
+        const bins = 28, mid = (bins - 1) / 2;
+        const bin = Array.from({ length: N }, () => Math.max(0, Math.min(bins - 1, Math.round((gauss() * 0.16 + 0.5) * (bins - 1)))));
+        const cnt = new Array(bins).fill(0); bin.forEach(b => cnt[b]++);
+        const top = Math.max(...cnt), h = new Array(bins).fill(0);
+        return { ar: 0.45, pts: bin.map(b => [b / (bins - 1), 1 - (h[b]++) / top, Math.abs(b - mid) < 2 ? 1 : 0]) };
+      },
+    };
     const shapes = {};
-    const sample = name => new Promise(res => {
-      if (name === 'noise' || shapes[name]) return res();
-      const img = new Image();
-      img.onload = () => {
-        const w = 360, h = Math.max(1, Math.round(w * (img.naturalHeight || 1) / (img.naturalWidth || 1)));
-        const off = document.createElement('canvas'); off.width = w; off.height = h;
-        const o = off.getContext('2d'); o.drawImage(img, 0, 0, w, h);
-        const data = o.getImageData(0, 0, w, h).data, pts = [];
-        for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (data[(y * w + x) * 4 + 3] > 60) pts.push([x / w, y / h]);
-        if (pts.length) {
-          const out = [];
-          for (let i = 0; i < N; i++) {
-            const p = pts[(Math.random() * pts.length) | 0];
-            out.push([p[0] + (Math.random() - .5) * .006, p[1] + (Math.random() - .5) * .006]);
-          }
-          shapes[name] = { pts: out, ar: h / w };
-        }
-        res();
-      };
-      img.onerror = () => res();
-      img.src = BG + name + '.svg';
-    });
-    [...new Set(sections.map(s => s.dataset.shape))].forEach(sample);
+    [...new Set(sections.map(s => s.dataset.shape))].forEach(n => { if (GEN[n]) shapes[n] = GEN[n](); });
 
     let W = 0, H = 0, dpr = 1, dotRGB = '17,17,17', sigRGB = '255,90,31';
     const resize = () => {
@@ -128,7 +155,7 @@
     const box = (s, sh) => {
       // The shape fills most of the screen behind the content, faint enough that text stays readable.
       const bw = W * (small ? 0.94 : 0.86);
-      const bh = Math.min(H * 0.8, bw * sh.ar);
+      const bh = Math.min(H * (sh.sz ? 0.5 : 0.8), bw * sh.ar);
       const w = bh / sh.ar;
       return [(W - w) / 2, (H - bh) / 2 + 24, w, bh];
     };
@@ -149,15 +176,17 @@
         const d = dots[i];
         const jx = Math.sin(t * d.sp + d.ph) * 14 * (1 - f), jy = Math.cos(t * d.sp * 0.8 + d.ph) * 14 * (1 - f);
         let tx = d.hx * W + jx, ty = d.hy * H + jy;
-        if (sh) {
-          const q = sh.pts[i];
+        const q = sh ? sh.pts[i] : null, used = q && q[2] !== -1;
+        if (used) {
           tx += (b[0] + q[0] * b[2] - tx) * f;
           ty += (b[1] + q[1] * b[3] - ty) * f;
         }
         d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
-        if (d.sig) ctx.fillStyle = `rgba(${sigRGB},${0.3 + 0.4 * f})`;
-        else ctx.fillStyle = `rgba(${dotRGB},${baseA * (0.6 + 0.9 * f)})`;
-        const s = d.sig ? 2.4 : 1.8;
+        const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
+        const fade = q && !used ? 1 - 0.8 * f : 1;
+        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(used && sh.sz ? 0.3 + 0.12 * f : 0.35 + 0.55 * f) * fade})`;
+        else ctx.fillStyle = `rgba(${dotRGB},${baseA * (0.6 + 0.9 * (used ? f : 0)) * fade})`;
+        const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : sig ? 2.4 : 1.8;
         ctx.fillRect(d.x, d.y, s, s);
       }
       requestAnimationFrame(frame);
