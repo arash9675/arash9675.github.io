@@ -223,8 +223,10 @@
         d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
         const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
         const fade = q && !used ? 1 - 0.8 * f : 1;
-        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(used && sh.sz && !('top' in sec.dataset) ? 0.3 + 0.12 * f : 0.35 + 0.55 * f) * fade})`;
-        else ctx.fillStyle = `rgba(${dotRGB},${baseA * (0.6 + 0.9 * (used ? f : 0)) * fade})`;
+        // A formed pattern shows at 75% opacity; loose noise stays faint.
+        const on = used ? f : 0, A = 0.75;
+        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(0.35 + (A - 0.35) * on) * fade})`;
+        else ctx.fillStyle = `rgba(${dotRGB},${(baseA * 0.6 + (A - baseA * 0.6) * on) * fade})`;
         const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : sig ? 2.4 : 1.8;
         ctx.fillRect(d.x, d.y, s, s);
       }
