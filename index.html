@@ -7,10 +7,11 @@
 <meta name="description" content="Data analysis, automation and secure human–AI systems. Arash Astanboos, M.Sc. Computer Science student in Bonn.">
 <meta property="og:title" content="Arash Astanboos, portfolio">
 <meta property="og:description" content="Data analysis, automation and secure human–AI systems. Arash Astanboos, M.Sc. Computer Science student in Bonn.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230071e3'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff9f0a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/main.js"></script>
+<script src="assets/js/signal.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,9 +29,10 @@
     <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </div></header>
+<div class="scroll-line" aria-hidden="true"></div>
 <main id="main">
 
-<section class="hero motif m-contours" id="about"><div class="wrap">
+<section class="hero" id="about" data-shape="noise"><div class="wrap">
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
@@ -48,8 +50,8 @@
   </div>
 </div></section>
 
-<section class="story-sec motif m-chart" id="story"><div class="wrap story-grid">
-  <h2>How I got<br>into data</h2>
+<section class="story-sec" id="story" data-shape="chart"><div class="wrap story-grid">
+  <h2>How I got into data</h2>
   <ol class="story">
     <li><span class="story-when">2018–22</span><div>
       <h3>Games taught me to read data</h3>
@@ -81,22 +83,22 @@
 
 <section class="work" id="work"><div class="wrap">
   <h2 class="work-h">Selected work</h2>
-<article class="case motif m-forest">
+<article class="case" data-shape="forest">
   <div class="case-text">
     <p class="case-meta">10/2026</p>
     <h3><a href="projects/gras-dashboard.html">Forest-map comparison dashboard</a></h3>
-    <p class="case-num">89.8% <small>vs</small> 37.5%</p>
+    <p class="case-num"><span data-count="89.8" data-dec="1">89.8</span>% <small>vs</small> <span data-count="37.5" data-dec="1">37.5</span>%</p>
     <p class="case-note">tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020</p>
     <ul class="case-did"><li>Earth Engine to PostGIS pipeline on a 10 m grid</li><li>Bootstrap intervals and k-means clusters per region</li><li>An LLM assistant that answers only from the data and checks its own numbers</li></ul>
     <a class="case-link" href="projects/gras-dashboard.html">Read the case</a>
   </div>
   <a class="case-media" href="projects/gras-dashboard.html" tabindex="-1" aria-hidden="true"><img src="assets/img/gras/overview.webp" alt="Forest-map comparison dashboard" loading="lazy"></a>
 </article>
-<article class="case motif m-papers">
+<article class="case" data-shape="papers">
   <div class="case-text">
     <p class="case-meta">10/2026 – 02/2027 <span class="case-status">Ongoing</span></p>
     <h3><a href="projects/metaex-lab.html">LLM-assisted meta-research extraction</a></h3>
-    <p class="case-num">90%</p>
+    <p class="case-num"><span data-count="90">90</span>%</p>
     <p class="case-note">of closed fields coded right by a fully local set-up, tested against 54 hand-coded papers; 80% of its answers need no human review</p>
     <ul class="case-did"><li>24 model set-ups benchmarked in three stages</li><li>Calibration and bootstrap confidence intervals, not just accuracy</li><li>A plan to scale from 54 to about 12,700 papers</li></ul>
     <a class="case-link" href="projects/metaex-lab.html">Read the case</a>
@@ -104,33 +106,33 @@
   <a class="case-media" href="projects/metaex-lab.html" tabindex="-1" aria-hidden="true"><img src="assets/img/metaex/pipeline.svg" alt="LLM-assisted meta-research extraction" loading="lazy"></a>
 </article>
   <h2 class="ix-h" id="projects">Everything else</h2>
-  <div class="ix-wrap">
+  <div class="ix-wrap" data-shape="flow">
   <ul class="ix">
-<li><a class="ix-row motif m-calendar" href="projects/termincheck.html" data-img="assets/img/termincheck/cover.svg">
+<li><a class="ix-row" href="projects/termincheck.html" data-img="assets/img/termincheck/cover.svg">
   <span class="ix-year">08/2026</span>
   <span class="ix-title">TerminCheck</span>
   <span class="ix-kind">Automation, Web scraping</span><img class="ix-thumb" src="assets/img/termincheck/cover.svg" alt="" loading="lazy"></a></li>
-<li><a class="ix-row motif m-flow" href="projects/n8n-automation.html" data-img="assets/img/n8n/workflow.webp">
+<li><a class="ix-row" href="projects/n8n-automation.html" data-img="assets/img/n8n/workflow.webp">
   <span class="ix-year">2026</span>
   <span class="ix-title">Self-hosted AI automation with n8n</span>
   <span class="ix-kind">Automation, LLM, APIs</span><img class="ix-thumb" src="assets/img/n8n/workflow.webp" alt="" loading="lazy"></a></li>
-<li><a class="ix-row motif m-roads" href="projects/traffic-forecasting.html" data-img="assets/img/traffic/gps-vs-gt.webp">
+<li><a class="ix-row" href="projects/traffic-forecasting.html" data-img="assets/img/traffic/gps-vs-gt.webp">
   <span class="ix-year">Summer 2025</span>
   <span class="ix-title">Traffic speed forecasting with Graph Transformers</span>
   <span class="ix-kind">Machine learning, Graph neural networks</span><img class="ix-thumb" src="assets/img/traffic/gps-vs-gt.webp" alt="" loading="lazy"></a></li>
-<li><a class="ix-row motif m-parachute" href="projects/skydive.html" data-img="assets/img/skydive/land-on-target.webp">
+<li><a class="ix-row" href="projects/skydive.html" data-img="assets/img/skydive/land-on-target.webp">
   <span class="ix-year">2022</span>
   <span class="ix-title">Skydiving VR simulator</span>
   <span class="ix-kind">VR, Unity</span><img class="ix-thumb" src="assets/img/skydive/land-on-target.webp" alt="" loading="lazy"></a></li>
-<li><a class="ix-row motif m-players" href="projects/repolarity-studio.html" data-img="assets/img/repolarity/murder-in-shelter.webp">
+<li><a class="ix-row" href="projects/repolarity-studio.html" data-img="assets/img/repolarity/murder-in-shelter.webp">
   <span class="ix-year">2020 – 2022</span>
   <span class="ix-title">Murder in Shelter at Repolarity Studio</span>
   <span class="ix-kind">Game studio, Co-founder, Game design</span><img class="ix-thumb" src="assets/img/repolarity/murder-in-shelter.webp" alt="" loading="lazy"></a></li>
-<li><a class="ix-row motif m-print" href="projects/poster-design.html" data-img="assets/img/design/gamejam-poster-orange.webp">
+<li><a class="ix-row" href="projects/poster-design.html" data-img="assets/img/design/gamejam-poster-orange.webp">
   <span class="ix-year">2019 – 2020</span>
   <span class="ix-title">Posters and event graphics</span>
   <span class="ix-kind">Graphic design, Photoshop</span><img class="ix-thumb" src="assets/img/design/gamejam-poster-orange.webp" alt="" loading="lazy"></a></li>
-<li><a class="ix-row motif m-eggs" href="projects/unbound-games.html" data-img="assets/img/unbound/tokhme-morgh-mother-hen.webp">
+<li><a class="ix-row" href="projects/unbound-games.html" data-img="assets/img/unbound/tokhme-morgh-mother-hen.webp">
   <span class="ix-year">2018 – 2019</span>
   <span class="ix-title">Games at Unbound Game Studio</span>
   <span class="ix-kind">Game development, Unity3D, Project lead</span><img class="ix-thumb" src="assets/img/unbound/tokhme-morgh-mother-hen.webp" alt="" loading="lazy"></a></li>
@@ -139,12 +141,12 @@
   </div>
 </div></section>
 
-<section class="outside motif m-volunteer" id="volunteering"><div class="wrap outside-grid">
+<section class="outside" id="volunteering" data-shape="volunteer"><div class="wrap outside-grid">
   <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
     <h2>Outside work</h2>
     <div class="outside-item">
-      <p class="outside-big">140+</p>
+      <p class="outside-big"><span data-count="140">140</span>+</p>
       <h3>Head of the university's video game society</h3>
       <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
       <p>We ran the FUM Online Game Jam, 48 hours with more than 140 participants, finalists and sponsors, and held
@@ -161,7 +163,7 @@
   </div>
 </div></section>
 
-<section class="cv motif m-path" id="cv"><div class="wrap cv-grid">
+<section class="cv" id="cv" data-shape="network"><div class="wrap cv-grid">
   <div>
     <h2>CV</h2>
     <p class="muted">Open a line for the details.</p>
@@ -198,7 +200,7 @@
   </div>
 </div></section>
 
-<section class="contact motif m-plane" id="contact"><div class="wrap">
+<section class="contact" id="contact"><div class="wrap">
   <h2>Need someone who can clean the data and question the answer?</h2>
   <p>I'm looking for a working student role in NRW or remote. Email is the fastest way to reach me.</p>
   <a class="contact-mail" href="mailto:arash.astan@uni-bonn.de">arash.astan@uni-bonn.de</a>

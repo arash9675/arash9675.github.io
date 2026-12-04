@@ -591,10 +591,11 @@ def head(title, desc, base):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230071e3'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff9f0a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
 {FONTS}
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <script src="{base}assets/js/main.js"></script>
+<script src="{base}assets/js/signal.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -612,6 +613,7 @@ def head(title, desc, base):
     <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false">{MENU}</button>
   </div>
 </div></header>
+<div class="scroll-line" aria-hidden="true"></div>
 <main id="main">
 """
 
@@ -633,13 +635,13 @@ def foot():
 PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
 CASES = {
     "gras-dashboard": {
-        "num": "89.8% <small>vs</small> 37.5%",
+        "num": '<span data-count="89.8" data-dec="1">89.8</span>% <small>vs</small> <span data-count="37.5" data-dec="1">37.5</span>%',
         "num_note": "tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020",
         "did": ["Earth Engine to PostGIS pipeline on a 10 m grid", "Bootstrap intervals and k-means clusters per region",
                 "An LLM assistant that answers only from the data and checks its own numbers"],
     },
     "metaex-lab": {
-        "num": "90%",
+        "num": '<span data-count="90">90</span>%',
         "num_note": "of closed fields coded right by a fully local set-up, tested against 54 hand-coded papers; 80% of its answers need no human review",
         "did": ["24 model set-ups benchmarked in three stages", "Calibration and bootstrap confidence intervals, not just accuracy",
                 "A plan to scale from 54 to about 12,700 papers"],
@@ -689,7 +691,7 @@ def case(p):
     media = f'<img src="{p["cover"]}" alt="{escape(p["title"])}" loading="lazy">'
     did = "".join(f"<li>{escape(d)}</li>" for d in c["did"])
     status = f' <span class="case-status">{escape(p["badge"])}</span>' if p.get("badge") else ""
-    return f"""<article class="case motif m-{MOTIF[p['slug']]}">
+    return f"""<article class="case" data-shape="{MOTIF[p['slug']]}">
   <div class="case-text">
     <p class="case-meta">{escape(p['year'])}{status}</p>
     <h3><a href="projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
@@ -705,7 +707,7 @@ def case(p):
 def index_row(p):
     img = f' data-img="{p["cover"]}"' if p.get("cover") else ""
     thumb = f'<img class="ix-thumb" src="{p["cover"]}" alt="" loading="lazy">' if p.get("cover") else ""
-    return f"""<li><a class="ix-row motif m-{MOTIF.get(p['slug'], 'contours')}" href="projects/{p['slug']}.html"{img}>
+    return f"""<li><a class="ix-row" href="projects/{p['slug']}.html"{img}>
   <span class="ix-year">{escape(p['year'])}</span>
   <span class="ix-title">{escape(p['title'])}</span>
   <span class="ix-kind">{kick(p['kicker'])}</span>{thumb}</a></li>"""
@@ -731,7 +733,7 @@ def index_page():
     return head(f"{PERSON['name']}, portfolio",
                 "Data analysis, automation and secure human–AI systems. Arash Astanboos, M.Sc. Computer Science student in Bonn.",
                 "") + f"""
-<section class="hero motif m-contours" id="about"><div class="wrap">
+<section class="hero" id="about" data-shape="noise"><div class="wrap">
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 class="hero-name"><span>Arash</span> <span>Astanboos</span></h1>
@@ -749,8 +751,8 @@ def index_page():
   </div>
 </div></section>
 
-<section class="story-sec motif m-chart" id="story"><div class="wrap story-grid">
-  <h2>How I got<br>into data</h2>
+<section class="story-sec" id="story" data-shape="chart"><div class="wrap story-grid">
+  <h2>How I got into data</h2>
   <ol class="story">
     <li><span class="story-when">2018–22</span><div>
       <h3>Games taught me to read data</h3>
@@ -784,7 +786,7 @@ def index_page():
   <h2 class="work-h">Selected work</h2>
 {chr(10).join(case(p) for p in cases)}
   <h2 class="ix-h" id="projects">Everything else</h2>
-  <div class="ix-wrap">
+  <div class="ix-wrap" data-shape="flow">
   <ul class="ix">
 {chr(10).join(index_row(p) for p in rest)}
   </ul>
@@ -792,12 +794,12 @@ def index_page():
   </div>
 </div></section>
 
-<section class="outside motif m-volunteer" id="volunteering"><div class="wrap outside-grid">
+<section class="outside" id="volunteering" data-shape="volunteer"><div class="wrap outside-grid">
   <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
     <h2>Outside work</h2>
     <div class="outside-item">
-      <p class="outside-big">140+</p>
+      <p class="outside-big"><span data-count="140">140</span>+</p>
       <h3>Head of the university's video game society</h3>
       <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
       <p>We ran the FUM Online Game Jam, 48 hours with more than 140 participants, finalists and sponsors, and held
@@ -814,7 +816,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="cv motif m-path" id="cv"><div class="wrap cv-grid">
+<section class="cv" id="cv" data-shape="network"><div class="wrap cv-grid">
   <div>
     <h2>CV</h2>
     <p class="muted">Open a line for the details.</p>
@@ -831,7 +833,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="contact motif m-plane" id="contact"><div class="wrap">
+<section class="contact" id="contact"><div class="wrap">
   <h2>Need someone who can clean the data and question the answer?</h2>
   <p>I'm looking for a working student role in NRW or remote. Email is the fastest way to reach me.</p>
   <a class="contact-mail" href="mailto:{PERSON['email']}">{escape(PERSON['email'])}</a>
