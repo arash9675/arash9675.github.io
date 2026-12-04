@@ -471,3 +471,7 @@ h2, .story-grid > h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 60
 }
 
 .story-grid > h2 { max-width: 8ch; }
+
+/* Project headers: keep the lead narrow so the data formation has room on the right. */
+@media (min-width: 761px) { .p-hero .lead { max-width: 44ch; } }
+@media (max-width: 760px) { .p-hero.has-shape { padding-top: 132px; } }

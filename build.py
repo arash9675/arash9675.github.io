@@ -844,10 +844,10 @@ def index_page():
 """ + foot()
 
 
-# Line-art background behind each project page header, drawn from what the project is about.
-MOTIF = {"gras-dashboard": "forest", "metaex-lab": "papers", "traffic-forecasting": "roads",
-         "n8n-automation": "flow", "termincheck": "calendar", "unbound-games": "eggs",
-         "repolarity-studio": "players", "skydive": "parachute", "poster-design": "print"}
+# The dot field behind each project header forms a small piece of data from that project (see GEN in signal.js).
+SHAPE = {"gras-dashboard": "clusters", "metaex-lab": "review", "traffic-forecasting": "forecast",
+         "n8n-automation": "funnel", "termincheck": "ticks", "unbound-games": "growth",
+         "repolarity-studio": "suspect", "skydive": "descent", "poster-design": "crowd"}
 
 
 def project_page(i, p):
@@ -882,7 +882,7 @@ def project_page(i, p):
     return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
 <div class="wrap">
   <p class="crumbs"><a href="{base}index.html#work">All projects</a></p>
-  <section class="p-hero motif m-{MOTIF.get(p['slug'], 'contours')}">
+  <section class="p-hero" data-shape="{SHAPE.get(p['slug'], 'histogram')}" data-top>
     <p class="p-meta"><span class="p-year">{escape(p['year'])}</span> {kick(p['kicker'])}</p>
     <h1>{escape(p['title'])}</h1>
     <p class="lead">{escape(p['summary'])}</p>

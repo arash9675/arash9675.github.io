@@ -23,7 +23,7 @@
 
     // Headings: scramble -> word, once, when they enter the view.
     const glyphs = '01#%&*+=<>/\\[]{}?';
-    const heads = document.querySelectorAll('.story-grid > h2, .work-h, .ix-h, .outside h2, .cv-grid h2, .contact h2');
+    const heads = document.querySelectorAll('.story-grid > h2, .work-h, .ix-h, .outside h2, .cv-grid h2, .contact h2, .p-main > h2');
     const decode = el => {
       const final = el.textContent; const t0 = performance.now(), dur = 650 + final.length * 12;
       el.setAttribute('aria-label', final);
@@ -106,7 +106,40 @@
         const top = Math.max(...cnt), h = new Array(bins).fill(0);
         return { ar: 0.45, pts: bin.map(b => [b / (bins - 1), 1 - (h[b]++) / top, Math.abs(b - mid) < 2 ? 1 : 0]) };
       },
+      // Project pages
+      ticks: () => {  // TerminCheck: a check every 20 seconds, nothing, nothing ... then one slot opens
+        const n = 40, hit = 29, per = Math.ceil(N / n);
+        return { ar: 0.3, pts: Array.from({ length: N }, (_, i) => {
+          const k = i % n, j = (i / n) | 0;
+          if (k === hit) return [k / (n - 1), 1 - j / per, 1];
+          return [k / (n - 1), 0.62 + (j / per) * 0.38, 0];
+        }) };
+      },
+      funnel: () => {  // n8n: many job postings come in, the LLM scores them, a few matches come out
+        return { ar: 0.42, pts: Array.from({ length: N }, (_, i) => {
+          const x = R();
+          if (x > 0.72 && i % 3) return [R() * 0.7, R(), 0];
+          const w = 0.5 * (1 - ease(x)) + 0.03;
+          return [x, 0.5 + gauss() * w * 0.45, x > 0.72 ? 1 : 0];
+        }) };
+      },
+      suspect: () => {  // Murder in Shelter: players in a ring, one of them is the murderer
+        const n = 12;
+        return { sz: 9, ar: 1, pts: Array.from({ length: N }, (_, i) => {
+          if (i >= n) return [R(), R(), -1];
+          const a = i / n * 6.283 - 1.571;
+          return [0.5 + Math.cos(a) * 0.45, 0.5 + Math.sin(a) * 0.45, i === 7 ? 1 : 0];
+        }) };
+      },
+      descent: () => {  // Skydive VR: freefall, the canopy opens, a slow glide onto the target
+        const alt = x => x < 0.35 ? x / 0.35 * 0.7 : 0.7 + (1 - Math.exp(-(x - 0.35) * 4)) * 0.27;
+        return { ar: 0.45, pts: Array.from({ length: N }, (_, i) => {
+          if (i % 10 === 0) { const a = R() * 6.283, r = Math.sqrt(R()) * 0.07; return [0.93 + Math.cos(a) * r * 0.5, 0.97 + Math.sin(a) * r * 0.25, 1]; }
+          const x = R(); return [x * 0.93, alt(x) + gauss() * 0.008, x > 0.35 ? 1 : 0];
+        }) };
+      },
     };
+    sections.forEach(s => s.classList.add('has-shape'));
     const shapes = {};
     [...new Set(sections.map(s => s.dataset.shape))].forEach(n => { if (GEN[n]) shapes[n] = GEN[n](); });
 
@@ -134,15 +167,31 @@
       const mid = H * 0.5;
       for (const s of sections) {
         const r = s.getBoundingClientRect();
-        if (r.top > mid || r.bottom < mid) continue;
-        const into = Math.min(mid - r.top, r.bottom - mid);
-        const p = ease(clamp(into / (H * 0.32)));
+        let p;
+        if ('top' in s.dataset) p = r.top > H ? 0 : ease(clamp((r.bottom - H * 0.05) / (H * 0.3)));
+        else {
+          if (r.top > mid || r.bottom < mid) continue;
+          p = ease(clamp(Math.min(mid - r.top, r.bottom - mid) / (H * 0.32)));
+        }
         if (p > bp) { bp = p; best = s; }
       }
       return [best, bp];
     };
 
     const box = (s, sh) => {
+      if ('top' in s.dataset) {
+        // Project header: the formation sits in the free space right of the title and scrolls with it.
+        const r = s.getBoundingClientRect(), fc = s.querySelector('.facts');
+        const h1 = s.querySelector('h1').getBoundingClientRect(), ld = s.querySelector('.lead');
+        const wrap = s.parentElement.getBoundingClientRect();
+        const x0 = small ? wrap.left : Math.max(wrap.left + wrap.width * 0.6, ld ? ld.getBoundingClientRect().right + 40 : 0), x1 = wrap.right;
+        // never on top of the text: start below the title when the title reaches into the free space
+        let y0 = (!small && h1.right > x0 ? h1.bottom : r.top) + 24, y1 = (fc ? fc.getBoundingClientRect().top : r.bottom) - 24;
+        if (small) { y0 = r.top + 8; y1 = s.firstElementChild.getBoundingClientRect().top - 16; }  // its own strip above the title
+        let w = x1 - x0, h = Math.min(y1 - y0, w * sh.ar * (sh.sz ? 0.8 : 1));
+        w = Math.min(w, h / sh.ar);
+        return [x1 - w, y0 + (y1 - y0 - h) / 2, w, h];
+      }
       // The shape fills most of the screen behind the content, faint enough that text stays readable.
       const bw = W * (small ? 0.94 : 0.86);
       const bh = Math.min(H * (sh.sz ? 0.5 : 0.8), bw * sh.ar);
@@ -174,7 +223,7 @@
         d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
         const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
         const fade = q && !used ? 1 - 0.8 * f : 1;
-        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(used && sh.sz ? 0.3 + 0.12 * f : 0.35 + 0.55 * f) * fade})`;
+        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(used && sh.sz && !('top' in sec.dataset) ? 0.3 + 0.12 * f : 0.35 + 0.55 * f) * fade})`;
         else ctx.fillStyle = `rgba(${dotRGB},${baseA * (0.6 + 0.9 * (used ? f : 0)) * fade})`;
         const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : sig ? 2.4 : 1.8;
         ctx.fillRect(d.x, d.y, s, s);
