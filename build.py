@@ -636,14 +636,14 @@ PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
 CASES = {
     "gras-dashboard": {
         "shape": "clusters",
-        "num": '<span data-count="89.8" data-dec="1">89.8</span>% <small>vs</small> <span data-count="37.5" data-dec="1">37.5</span>%',
+        "num": '89.8% <small>vs</small> 37.5%',
         "num_note": "tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020",
         "did": ["Earth Engine to PostGIS pipeline on a 10 m grid", "Bootstrap intervals and k-means clusters per region",
                 "An LLM assistant that answers only from the data and checks its own numbers"],
     },
     "metaex-lab": {
         "shape": "review",
-        "num": '<span data-count="90">90</span>%',
+        "num": '90%',
         "num_note": "of closed fields coded right by a fully local set-up, tested against 54 hand-coded papers; 80% of its answers need no human review",
         "did": ["24 model set-ups benchmarked in three stages", "Calibration and bootstrap confidence intervals, not just accuracy",
                 "A plan to scale from 54 to about 12,700 papers"],
@@ -801,7 +801,7 @@ def index_page():
   <div>
     <h2>Outside work</h2>
     <div class="outside-item">
-      <p class="outside-big"><span data-count="140">140</span>+</p>
+      <p class="outside-big">140+</p>
       <h3>Head of the university's video game society</h3>
       <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
       <p>We ran the FUM Online Game Jam, 48 hours with more than 140 participants, finalists and sponsors, and held

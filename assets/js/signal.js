@@ -1,7 +1,6 @@
 // "Signal from noise": scroll-reactive effects.
 // 1. A field of dots behind the page. While a section with data-shape sits in the middle of the screen,
 //    the dots pull into a small piece of data behaviour for that section (see GEN); between sections they scatter.
-// 2. Numbers with data-count follow scroll position (they count down again if you scroll back).
 // 3. Section headings unscramble the first time they come into view.
 // 4. A thin progress line along the top.
 // Everything is skipped for people who ask for reduced motion; the page reads the same without it.
@@ -12,19 +11,10 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const line = document.querySelector('.scroll-line');
-    const counters = [...document.querySelectorAll('[data-count]')];
-    counters.forEach(el => { el.dataset.final = el.textContent; });
 
     function onScroll() {
       const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
       if (line) line.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-      if (calm) return;
-      counters.forEach(el => {
-        const r = el.getBoundingClientRect();
-        const p = ease(clamp((vh - r.top) / (vh * 0.55)));
-        const v = parseFloat(el.dataset.count) * p, dec = parseInt(el.dataset.dec || '0', 10);
-        el.textContent = p >= 1 ? el.dataset.final : v.toFixed(dec);
-      });
     }
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
