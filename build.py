@@ -591,7 +591,7 @@ def head(title, desc, base):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a53f2b'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ccc9a1'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230071e3'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff9f0a'/%3E%3C/svg%3E">
 {FONTS}
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <script src="{base}assets/js/main.js"></script>
