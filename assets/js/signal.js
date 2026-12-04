@@ -23,7 +23,7 @@
 
     // Headings: scramble -> word, once, when they enter the view.
     const glyphs = '01#%&*+=<>/\\[]{}?';
-    const heads = document.querySelectorAll('.story-grid > h2, .work-h, .ix-h, .outside h2, .cv-grid h2, .contact h2, .p-main > h2');
+    const heads = document.querySelectorAll('.story-grid > h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2, .contact h2, .p-main > h2');
     const decode = el => {
       const final = el.textContent; const t0 = performance.now(), dur = 650 + final.length * 12;
       el.setAttribute('aria-label', final);
@@ -171,7 +171,9 @@
         if ('top' in s.dataset) p = r.top > H ? 0 : ease(clamp((r.bottom - H * 0.05) / (H * 0.3)));
         else {
           if (r.top > mid || r.bottom < mid) continue;
-          p = ease(clamp(Math.min(mid - r.top, r.bottom - mid) / (H * 0.32)));
+          // Forms quickly as the section reaches the middle, holds until 75% of the way through it, then dissolves.
+          const prog = (mid - r.top) / r.height;
+          p = ease(Math.min(clamp((mid - r.top) / (H * 0.18)), clamp((1 - prog) / 0.25)));
         }
         if (p > bp) { bp = p; best = s; }
       }
@@ -223,10 +225,8 @@
         d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
         const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
         const fade = q && !used ? 1 - 0.8 * f : 1;
-        // A formed pattern shows at 75% opacity; loose noise stays faint.
-        const on = used ? f : 0, A = 0.75;
-        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(0.35 + (A - 0.35) * on) * fade})`;
-        else ctx.fillStyle = `rgba(${dotRGB},${(baseA * 0.6 + (A - baseA * 0.6) * on) * fade})`;
+        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(used && sh.sz && !('top' in sec.dataset) ? 0.3 + 0.12 * f : 0.35 + 0.55 * f) * fade})`;
+        else ctx.fillStyle = `rgba(${dotRGB},${baseA * (0.6 + 0.9 * (used ? f : 0)) * fade})`;
         const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : sig ? 2.4 : 1.8;
         ctx.fillRect(d.x, d.y, s, s);
       }
