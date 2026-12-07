@@ -30,6 +30,42 @@ PERSON = {
 # Order here is the order on the home page. "tags" drive the filter buttons.
 PROJECTS = [
     {
+        "slug": "chess2",
+        "start": "2026-12",
+        "title": "Chess2: chess with a diplomat",
+        "kicker": "Game design · Rules design · Browser game",
+        "tags": "games",
+        "year": "2026",
+        "summary": "My own chess variant: one extra piece per side, the Diplomat, which can never capture or be captured "
+                   "but blocks lines for both sides. Playable on this page against the computer or a friend.",
+        "cover": "assets/img/chess2/cover.png",
+        "facts": [("Type", "Personal project"), ("Rules", "My own design"), ("New piece", "Diplomat (D)"),
+                  ("Play", "Computer or pass and play")],
+        "stack": ["Game design", "Rules design", "Playtesting", "HTML", "CSS", "JavaScript", "Chess AI (alpha-beta search)"],
+        "role": "I designed the variant and its rules. The playable browser version was built with Claude, an AI assistant.",
+        "embed": "assets/games/chess2.html",
+        "body": """
+<h2>Why a diplomat</h2>
+<p>In normal chess many endgames are dead draws even when one side is clearly ahead. King and knight against a lone
+king is the classic one: the knight cannot take away every square the king can escape to. I wanted a piece that changes
+that without adding more violence to the game. The Diplomat never takes anything. It just stands on a square, and a
+square it stands on is a square the other king cannot run to. So a position that ends in a draw in normal chess can
+still have a solution.</p>
+<h2>The rules</h2>
+<ul>
+  <li>Standard chess, plus one Diplomat per side: White's starts on a4, Black's on a5.</li>
+  <li>It moves like a queen, but only to empty squares.</li>
+  <li>It has diplomatic immunity: it never captures, can never be captured, gives no check and attacks nothing.</li>
+  <li>It blocks lines for both sides, including castling when it stands between king and rook.</li>
+  <li>After it moves it rests for one of your turns. A Diplomat move uses your whole turn, which can get you out of zugzwang.</li>
+  <li>Everything else, from en passant to threefold repetition, works as in normal chess. In notation it is D, for example Df6.</li>
+</ul>
+<h2>Play it</h2>
+""",
+        "shots_title": "Screenshots",
+        "shots": [],
+    },
+    {
         "slug": "gras-dashboard",
         "start": "2026-10",
         "title": "Forest-map comparison dashboard",
@@ -871,7 +907,19 @@ def index_page():
 # The dot field behind each project header forms a small piece of data from that project (see GEN in signal.js).
 SHAPE = {"gras-dashboard": "clusters", "metaex-lab": "review", "traffic-forecasting": "forecast",
          "n8n-automation": "funnel", "termincheck": "ticks", "unbound-games": "growth",
-         "repolarity-studio": "suspect", "skydive": "descent", "poster-design": "crowd"}
+         "repolarity-studio": "suspect", "chess2": "board", "skydive": "descent", "poster-design": "crowd"}
+
+
+def embed_html(p, base):
+    if not p.get("embed"):
+        return ""
+    src = base + p["embed"]
+    return (f'<div class="game-embed"><iframe src="{src}" title="{escape(p["title"])}, playable" loading="lazy"></iframe></div>'
+            f'<p class="embed-open"><a href="{src}">Open the game full screen</a></p>'
+            # same origin, so the frame grows to fit the game instead of scrolling inside the page
+            '<script>(()=>{const f=document.querySelector(".game-embed iframe");const fit=()=>{try{const d=f.contentDocument;'
+            'if(!d)return;d.documentElement.style.overflow="hidden";f.style.height=d.documentElement.scrollHeight+"px"}catch(e){}};'
+            'f.addEventListener("load",()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});addEventListener("resize",fit)})()</script>')
 
 
 def project_page(i, p):
@@ -917,6 +965,7 @@ def project_page(i, p):
   <div class="p-layout">
     <article class="p-main">
       {p['body']}
+      {embed_html(p, base)}
       {shots}
     </article>
     <aside class="p-side">

@@ -107,6 +107,17 @@
         return { ar: 0.45, pts: bin.map(b => [b / (bins - 1), 1 - (h[b]++) / top, Math.abs(b - mid) < 2 ? 1 : 0]) };
       },
       // Project pages
+      board: () => {  // Chess2: a lone king in the corner, its last escape square taken by the diplomat
+        const cells = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) cells.push([c / 7, r / 7, (r + c) % 2 ? 0 : -1]);
+        const mark = { '0,0': 1, '1,0': 1, '0,1': 1, '1,1': 1 };
+        return { sz: 9, ar: 1, pts: Array.from({ length: N }, (_, i) => {
+          if (i >= 64) return [R(), R(), -1];
+          const c = i % 8, r = (i / 8) | 0;
+          if (mark[c + ',' + r]) return [c / 7, r / 7, 1];
+          return (r + c) % 2 ? [c / 7, r / 7, 0] : [R(), R(), -1];
+        }) };
+      },
       ticks: () => {  // TerminCheck: a check every 20 seconds, nothing, nothing ... then one slot opens
         const n = 40, hit = 29, per = Math.ceil(N / n);
         return { ar: 0.3, pts: Array.from({ length: N }, (_, i) => {
