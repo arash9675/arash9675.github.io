@@ -512,3 +512,7 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .game-embed iframe { display: block; width: 100%; height: 900px; border: 0; }
 @media (max-width: 900px) { .game-embed iframe { height: 1320px; } }
 .embed-open { font-size: .9rem; }
+/* Skills keywords under each "Everything else" row */
+.ix-row { grid-template-areas: "year thumb" "title thumb" "kind thumb" "skills skills"; }
+.ix-skills { grid-area: skills; font-size: .8rem; color: var(--ink-3); line-height: 1.45; margin-top: 6px; }
+@media (min-width: 1060px) { .ix-row { grid-template-areas: "year title" "year kind" "year skills"; } }

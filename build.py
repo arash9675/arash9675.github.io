@@ -602,7 +602,7 @@ GAME_BTN = '\n    <button class="play-btn" type="button" hidden>Play the curve</
 JOB_SKILLS = {
     "Solo Game Developer (side project)": ["Godot", "Game design", "Prototyping"],
     "Working Student, Service (20 h/week)": ["Sales reporting", "Cash and stock reconciliation"],
-    "Working Student, Business Intelligence & Data Analytics": ["SQL", "Python", "ETL", "Snowflake", "Snowpark", "Informix",
+    "Working Student, Business Intelligence & Data Analytics": ["Data engineering", "SQL", "Python", "ETL / ELT", "Data warehousing", "Business intelligence", "Data analysis", "Snowflake", "Snowpark", "Informix",
         "Power BI", "Tableau", "KPI dashboards", "Data migration", "Data validation", "Data quality", "Jira Service Management"],
     "Co-founder, Project Lead and Game Designer": ["Game design", "Team lead", "Scrum", "Jira"],
     "Junior Programmer, Project Lead from 09/2018": ["Unity3D", "C#", "A/B testing", "User metrics", "Kanban", "Scrum"],
@@ -743,6 +743,36 @@ def demo():
 </figure>"""
 
 
+# Data science methods per project, shown with the tools in the "Skills" line. Only what each project page describes.
+METHODS = {
+    "metaex-lab": ["Data science", "NLP", "Information extraction", "LLM evaluation", "Benchmarking", "Gold-standard dataset",
+                   "Data annotation / coding scheme", "Structured LLM output", "Local LLMs", "Model comparison",
+                   "Confidence calibration", "Bootstrap confidence intervals", "F1, precision, recall", "Accuracy metrics",
+                   "Human-in-the-loop review", "Hypothesis-test extraction", "Data pipeline", "PDF text processing",
+                   "Experiment design", "Research reporting", "Meta-research"],
+    "gras-dashboard": ["Data engineering", "ETL pipeline", "Geospatial analysis", "Remote sensing data", "Data cleaning",
+                       "Data validation", "Statistics", "Bootstrap confidence intervals", "K-means clustering",
+                       "Data visualization", "Dashboard design", "LLM assistant", "LLM grounding / fact checks",
+                       "Testing", "CI/CD"],
+    "traffic-forecasting": ["Machine learning", "Deep learning", "Graph neural networks", "Transformers",
+                            "Time-series forecasting", "Spatio-temporal data", "Model evaluation (RMSE)",
+                            "Ablation study", "Experiment design"],
+    "n8n-automation": ["Workflow automation", "API integration", "Data pipeline", "Data normalisation", "LLM scoring",
+                       "Error handling", "Self-hosting"],
+    "termincheck": ["Web scraping", "Browser automation", "Monitoring and alerting", "Deduplication"],
+    "unbound-games": ["A/B testing", "User metrics", "KPI analysis", "Data-driven product decisions"],
+    "chess2": ["Game AI", "Search algorithms"],
+}
+
+
+def all_skills(p):
+    seen, out = set(), []
+    for x in METHODS.get(p["slug"], []) + p["stack"]:
+        if x.lower() not in seen:
+            seen.add(x.lower()); out.append(x)
+    return out
+
+
 def skills_line(items):
     return f'<p class="skills-used"><span>Skills</span> {escape(", ".join(items))}</p>' if items else ""
 
@@ -759,7 +789,7 @@ def case(p):
     <p class="case-num">{c['num']}</p>
     <p class="case-note">{escape(c['num_note'])}</p>
     <ul class="case-did">{did}</ul>
-    {skills_line(p["stack"])}
+    {skills_line(all_skills(p))}
     <a class="case-link" href="projects/{p['slug']}.html">Read the case</a>
   </div>
   <a class="case-media" href="projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
@@ -772,7 +802,8 @@ def index_row(p):
     return f"""<li><a class="ix-row" href="projects/{p['slug']}.html"{img}>
   <span class="ix-year">{escape(p['year'])}</span>
   <span class="ix-title">{escape(p['title'])}</span>
-  <span class="ix-kind">{kick(p['kicker'])}</span>{thumb}</a></li>"""
+  <span class="ix-kind">{kick(p['kicker'])}</span>
+  <span class="ix-skills">{escape(", ".join(all_skills(p)))}</span>{thumb}</a></li>"""
 
 
 def index_page():
@@ -959,7 +990,7 @@ def project_page(i, p):
     <h1>{escape(p['title'])}</h1>
     <p class="lead">{escape(p['summary'])}</p>
     <dl class="facts">{facts}</dl>
-    {skills_line(p["stack"])}
+    {skills_line(all_skills(p))}
   </section>
   {video}
   <div class="p-layout">
@@ -987,7 +1018,7 @@ if __name__ == "__main__":
     # schema.org Person: lets search engines and job tools read the skills as data
     ld = {"@context": "https://schema.org", "@type": "Person", "name": PERSON["name"], "url": "https://arash9675.github.io",
           "jobTitle": "M.Sc. Computer Science student", "sameAs": [PERSON["linkedin"], PERSON["github"]],
-          "knowsAbout": sorted({x for _, items in SKILLS for x in items} | {x for v in JOB_SKILLS.values() for x in v})}
+          "knowsAbout": sorted({x for _, items in SKILLS for x in items} | {x for v in JOB_SKILLS.values() for x in v} | {x for v in METHODS.values() for x in v})}
     ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>'
     (ROOT / "index.html").write_text(index_page().replace("</head>", ld_tag, 1), encoding="utf-8")
     for i, p in enumerate(PROJECTS):
