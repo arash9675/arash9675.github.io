@@ -41,7 +41,7 @@ PROJECTS = [
         "cover": "assets/img/chess2/cover.png",
         "facts": [("Type", "Personal project"), ("Rules", "My own design"), ("New piece", "Diplomat (D)"),
                   ("Play", "Computer or pass and play")],
-        "stack": ["Game design", "Rules design", "Playtesting", "HTML", "CSS", "JavaScript", "Chess AI (alpha-beta search)"],
+        "stack": ["Game design", "Rules design", "Playtesting", "HTML", "CSS", "JavaScript", "Chess AI (minimax with alpha-beta pruning)"],
         "role": "I designed the variant and its rules. The playable browser version was built with Claude, an AI assistant.",
         "embed": "assets/games/chess2.html",
         "body": """
