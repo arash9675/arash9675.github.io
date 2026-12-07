@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Chess2</title>
+<title>Diplomatic Chess</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -165,7 +165,7 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
 
 <div class="app">
   <div class="top">
-    <div class="brand"><div class="mark" id="brandMark"></div>Chess2 <small>with diplomats</small></div>
+    <div class="brand"><div class="mark" id="brandMark"></div>Diplomatic Chess</div>
     <div class="top-actions">
       <button class="btn ghost" id="rulesBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg><span>Rules</span></button>
       <button class="btn" id="newBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New game</span></button>
@@ -244,9 +244,9 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
 
 <div class="overlay" id="rulesDlg" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-    <header><h2 id="rulesTitle">How Chess2 works</h2><button class="close" data-close type="button" aria-label="Close">&times;</button></header>
+    <header><h2 id="rulesTitle">How Diplomatic Chess works</h2><button class="close" data-close type="button" aria-label="Close">&times;</button></header>
     <div class="body rules">
-      <div class="pcrow"><span id="rulesPc"></span><div>Chess2 is standard chess with one extra piece per side: the <b>Diplomat</b>.</div></div>
+      <div class="pcrow"><span id="rulesPc"></span><div>Diplomatic Chess is standard chess with one extra piece per side: the <b>Diplomat</b>.</div></div>
       <div><h3>Where the diplomats start</h3><p>White's diplomat starts on <b>a4</b> and Black's on <b>a5</b>, facing each other on the a-file, out of the way of the centre.</p></div>
       <div><h3>How the diplomat moves</h3><ul>
         <li>It moves like a queen, but only to empty squares.</li>

@@ -30,9 +30,9 @@ PERSON = {
 # Order here is the order on the home page. "tags" drive the filter buttons.
 PROJECTS = [
     {
-        "slug": "chess2",
+        "slug": "diplomatic-chess",
         "start": "2026-12",
-        "title": "Chess2: chess with a diplomat",
+        "title": "Diplomatic Chess",
         "kicker": "Game design · Rules design · Browser game",
         "tags": "games",
         "year": "2026",
@@ -62,7 +62,7 @@ still have a solution: king and knight can never mate a lone king in normal ches
 </ul>
 <h2>Mating patterns</h2>
 <p>Three positions that show what the Diplomat changes. Each was checked with the game's own move generator.</p>
-<div class="game-embed doc"><iframe src="../assets/games/chess2-mates.html" title="Chess2 mating patterns" loading="lazy"></iframe></div>
+<div class="game-embed doc"><iframe src="../assets/games/chess2-mates.html" title="Diplomatic Chess mating patterns" loading="lazy"></iframe></div>
 <h2>Play it</h2>
 """,
         "shots_title": "Screenshots",
@@ -764,7 +764,7 @@ METHODS = {
                        "Error handling", "Self-hosting"],
     "termincheck": ["Web scraping", "Browser automation", "Monitoring and alerting", "Deduplication"],
     "unbound-games": ["A/B testing", "User metrics", "KPI analysis", "Data-driven product decisions"],
-    "chess2": ["Game AI", "Search algorithms"],
+    "diplomatic-chess": ["Game AI", "Search algorithms"],
 }
 
 
@@ -941,7 +941,7 @@ def index_page():
 # The dot field behind each project header forms a small piece of data from that project (see GEN in signal.js).
 SHAPE = {"gras-dashboard": "clusters", "metaex-lab": "review", "traffic-forecasting": "forecast",
          "n8n-automation": "funnel", "termincheck": "ticks", "unbound-games": "growth",
-         "repolarity-studio": "suspect", "chess2": "board", "skydive": "descent", "poster-design": "crowd"}
+         "repolarity-studio": "suspect", "diplomatic-chess": "board", "skydive": "descent", "poster-design": "crowd"}
 
 
 def embed_html(p, base):
