@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diplomat mating patterns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Mating patterns for Chess2, in the portfolio's paper, ink and signal orange. Embedded on projects/chess2.html. */
+:root{color-scheme:light;
+  --ink:#f3f2ee;--desk:#ebe9e3;--desk-2:#e2e0d9;--line:#d6d4cc;--paper:#111;--muted:#5c5c5c;--faint:#8a8a8a;
+  --brass:#c2410c;--seal:#ff5a1f;--sq-l:#f1efe8;--sq-d:#b9b5aa;--frame:#d6d4cc;
+  --font:"Instrument Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --ink:#0e0e0e;--desk:#171717;--desk-2:#222;--line:#2a2a2a;--paper:#ededed;--muted:#a3a3a3;--faint:#6b6b6b;
+  --brass:#ff7a45;--seal:#ff6a2b;--sq-l:#d9d6cd;--sq-d:#6f6b62;--frame:#2a2a2a}}
+*{box-sizing:border-box;min-width:0}
+html{overflow:hidden}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;color:var(--muted);font-size:14px;margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .sqn{width:26px;height:22px;font-size:12px}
+.case{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start;
+  border-top:1px solid var(--line);padding:24px 0}
+@media(max-width:700px){.case{grid-template-columns:minmax(0,1fr);gap:18px}}
+.bwrap{position:relative;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--frame)}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1}
+.sq{position:relative}.sq.l{background:var(--sq-l)}.sq.d{background:var(--sq-d)}
+.sq.chk{background-image:radial-gradient(circle,rgba(255,90,31,.95) 0%,rgba(255,90,31,.6) 32%,rgba(255,90,31,0) 72%)}
+.sq svg.pc{position:absolute;inset:4%;width:92%;height:92%;z-index:2}
+.co{position:absolute;font:600 10px/1 var(--font);z-index:1}.co.f{right:3px;bottom:3px}.co.r{left:3px;top:3px}
+.sq.l .co{color:#8a8578}.sq.d .co{color:var(--sq-l)}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.tag{font:600 13px/1 var(--font);color:var(--brass);margin:0 0 8px}
+h2{font:600 24px/1.1 var(--font);letter-spacing:-.03em;margin:0 0 10px}
+.fen{color:var(--muted);font-size:15px;margin:0 0 14px}
+.fen b{color:var(--paper);font-weight:600}
+ul.esc{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+ul.esc li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.sqn{font:600 16px/1 var(--font);display:grid;place-items:center;height:32px;border-radius:4px;border:2px solid}
+.sqn.att{border-color:var(--seal);color:var(--brass)}.sqn.dip{border-color:var(--brass);color:var(--brass);border-style:dashed}.sqn.chk{border-color:var(--seal);background:var(--seal);color:#111}
+.note{color:var(--muted);font-size:15px;margin:0}
+.note b{color:var(--paper)}
+.ok{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:12px}
+.ok i{width:8px;height:8px;border-radius:50%;background:#5a9a6a}
+.ok.warn i{background:var(--seal)}
+footer{color:var(--faint);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body>
+<div class="legend">
+  <span><span class="sqn chk">+</span>King in check</span>
+  <span><span class="sqn att">✕</span>Escape square covered</span>
+  <span><span class="sqn dip">D</span>Escape square filled by an uncapturable Diplomat</span>
+</div>
+<main id="cases"></main>
+<footer>Each final position was checked with the Chess2 game's own move generator: Black is in check with zero legal moves in the two mates, and has exactly one move (Df6) in the third diagram.</footer>
+<script>
+{
+const PC_COL={w:{fill:'#fbf8ef',st:'#1d1d1d',dl:'#8d8d8d'},b:{fill:'#3a3a3a',st:'#0a0a0a',dl:'#7a7a7a'}};
+const BASE='<rect x="22" y="82" width="56" height="9.5" rx="3"/><rect x="28" y="75" width="44" height="7.5" rx="2"/>';
+const BODY_TALL='<path d="M33 75C35 62 39 54 41 49h18c2 5 6 13 8 26z"/><rect x="35" y="43.5" width="30" height="6" rx="2"/>';
+const SHAPES={
+  R:{g:BASE+'<path d="M33 75l3-35h28l3 35z"/><rect x="30" y="33.5" width="40" height="7" rx="1.5"/><path d="M29 34V17h9v6h7.5v-6h9v6H62v-6h9v17z"/>',d:'<path d="M38 48h24M37.4 66h25.2"/>'},
+  N:{g:BASE+'<path d="M35.5 75c-1-11 3-18 10-24-5 1.5-10 4-15.5 4-5.5 0-8.5-5-6.5-9.5 3-6.5 10-12.5 16.5-18.5 1-6 4-10 7-12l2-5.5 4.5 6.5c9.5 2.5 17.5 11.5 18.5 26 1 13-3 24-5 33z"/>',d:'<path d="M56 22c7 8 9 22 6 38"/><circle cx="43.5" cy="29.5" r="1.6"/><circle cx="29.5" cy="47.5" r="1.1"/>'},
+  B:{g:BASE+'<path d="M34 75c2-12 6-19 8-23h16c2 4 6 11 8 23z"/><rect x="37" y="46.5" width="26" height="6" rx="2"/><path d="M50 12c-9 8-14 16-13 23 1 6.5 6 11 13 11s12-4.5 13-11c1-7-4-15-13-23z"/><circle cx="50" cy="9" r="3.6"/>',d:'<path d="M53 22l-8 11"/>'},
+  K:{g:BASE+BODY_TALL+'<path d="M47 5h6v5h5v5h-5v9h-6v-9h-5v-5h5z"/><path d="M35 43.5c-4-9.5-3-17.5 4-19.5 5-1 9 3 11 7 2-4 6-8 11-7 7 2 8 10 4 19.5z"/>',d:'<path d="M50 31v12"/>'}
+};
+function pieceSVG(p){
+  const c=p[0],t=p[1];if(t==='S')return diplomatSVG(c);
+  const k=PC_COL[c],sh=SHAPES[t];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${k.fill}" stroke="${k.st}" stroke-width="3.2" stroke-linejoin="round">${sh.g}</g>${sh.d?`<g fill="none" stroke="${k.dl}" stroke-width="2.4" stroke-linecap="round">${sh.d}</g>`:''}</svg>`;
+}
+function diplomatSVG(c){
+  const w=c==='w',fill=w?'#fbf8ef':'#3a3a3a',st=w?'#1d1d1d':'#0a0a0a',brass='#ff5a1f';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="${st}" stroke-width="3.2" stroke-linejoin="round">
+<rect x="22" y="82" width="56" height="9.5" rx="3" fill="${fill}"/><rect x="28" y="75" width="44" height="7.5" rx="2" fill="${fill}"/>
+<path d="M33.5 75C35 63 39 56 42 52h16c3 4 7 11 8.5 23z" fill="${fill}"/><rect x="37" y="46.5" width="26" height="6" rx="2" fill="${fill}"/>
+<circle cx="50" cy="37" r="9.5" fill="${fill}"/><rect x="38.5" y="7.5" width="23" height="19" rx="2" fill="${fill}"/>
+<rect x="31" y="24.5" width="38" height="5" rx="2.5" fill="${fill}"/></g><path d="M38.5 72.5l3.8.2 17-16.4-3.6-2.6z" fill="${brass}"/><rect x="40.1" y="18.2" width="19.8" height="3.8" fill="${brass}"/></svg>`;
+}
+const xy=s=>[s.charCodeAt(0)-97+.5,8-(+s[1])+.5];
+const RED='#ff5a1f',DIP='#c2410c';
+const CASES=[
+ {tag:'Case 1',title:'King, Bishop and Diplomat',
+  pos:{h8:'bK',f7:'wK',h7:'wS',e5:'wB',b1:'bS'},check:'h8',arrows:[['e5','h8',RED]],
+  marks:{g8:'att',g7:'att',h7:'dip'},
+  line:'White: <b>Kf7, Be5, Diplomat h7</b>. Black: <b>Kh8</b>, Diplomat b1.',
+  esc:[['h8','chk','The bishop on e5 checks along the long diagonal e5, f6, g7, h8.'],
+       ['g8','att','Covered by the White king on f7.'],
+       ['g7','att','Covered twice, by the king on f7 and by the bishop.'],
+       ['h7','dip','The White Diplomat stands here. The king cannot capture it, so the square is closed for good.']],
+  note:'<b>Watch the Black Diplomat.</b> A bishop check can be blocked. If Black\'s Diplomat is ready to move and can reach f6 or g7, it can step in and the mate is gone. From b1 it cannot reach either square, so this is mate.',ok:'Engine check: 0 legal moves for Black.'},
+ {tag:'Case 2',title:'King, Knight and Diplomat',
+  pos:{h8:'bK',g6:'wK',g8:'wS',f7:'wN',b1:'bS'},check:'h8',arrows:[['f7','h8',RED,true]],
+  marks:{g8:'dip',g7:'att',h7:'att'},
+  line:'White: <b>Kg6, Nf7, Diplomat g8</b>. Black: <b>Kh8</b>, Diplomat anywhere.',
+  esc:[['h8','chk','The knight on f7 checks. A knight check cannot be blocked, and the king cannot reach f7 to take it.'],
+       ['g8','dip','The White Diplomat stands here and cannot be captured.'],
+       ['g7','att','Covered by the White king on g6.'],
+       ['h7','att','Covered by the White king on g6.']],
+  note:'<b>This one always works.</b> Nothing can block a knight, and Black\'s Diplomat cannot capture, so wherever Black\'s Diplomat stands and whether it is ready or resting, it is mate. In normal chess King and Knight can never mate a lone king. The Diplomat makes it possible.',ok:'Engine check: 0 legal moves for Black, with the Black Diplomat on any square.'},
+ {tag:'The catch',title:'When the bishop mate fails',
+  pos:{h8:'bK',f7:'wK',h7:'wS',e5:'wB',a6:'bS'},check:'h8',arrows:[['e5','h8',RED],['a6','f6',DIP]],
+  marks:{f6:'dip'},
+  line:'Same as case 1, but Black\'s Diplomat is on <b>a6</b> and ready to move.',
+  esc:[['f6','dip','Black plays Df6 along the sixth rank and blocks the check. White cannot capture the Diplomat, so the bishop\'s line stays shut while it stays there.']],
+  note:'So with the bishop, White has to deliver mate when Black\'s Diplomat is resting (it just moved) or cannot reach the check line. With the knight, this problem does not exist.',ok:'Engine check: Black\'s only legal move is Df6.',warn:true}
+];
+const piece=p=>pieceSVG(p).replace('<svg','<svg class="pc"');
+function board(c){
+  let h='';
+  for(let r=7;r>=0;r--)for(let f=0;f<8;f++){const s=String.fromCharCode(97+f)+(r+1),l=(f+r)%2===1;
+    h+=`<div class="sq ${l?'l':'d'}${c.check===s?' chk':''}">${r===0?`<span class="co f">${s[0]}</span>`:''}${f===0?`<span class="co r">${r+1}</span>`:''}${c.pos[s]?piece(c.pos[s]):''}</div>`}
+  let o='<defs>'+[RED,DIP].map((k,i)=>`<marker id="ah${i}${c.id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${k}"/></marker>`).join('')+'</defs>';
+  for(const[s,k]of Object.entries(c.marks)){const[x,y]=xy(s);
+    o+=k==='att'?`<g stroke="${RED}" stroke-width=".07" stroke-linecap="round"><path d="M${x-.17} ${y-.17}L${x+.17} ${y+.17}M${x+.17} ${y-.17}L${x-.17} ${y+.17}"/></g><rect x="${x-.46}" y="${y-.46}" width=".92" height=".92" fill="none" stroke="${RED}" stroke-width=".05" rx=".06"/>`
+      :`<rect x="${x-.44}" y="${y-.44}" width=".88" height=".88" fill="none" stroke="${DIP}" stroke-width=".06" stroke-dasharray=".12 .08" rx=".06"/>`}
+  for(const[a,b,k,kn]of c.arrows){const[x1,y1]=xy(a),[x2,y2]=xy(b),i=k===DIP?1:0;
+    const len=Math.hypot(x2-x1,y2-y1),ex=x2-(x2-x1)/len*.38,ey=y2-(y2-y1)/len*.38;
+    o+=`<path d="${kn?`M${x1} ${y1}L${x2} ${y1}L${x2} ${y2+.38}`:`M${x1} ${y1}L${ex} ${ey}`}" fill="none" stroke="${k}" stroke-width=".13" stroke-linecap="round" stroke-linejoin="round" opacity=".9" marker-end="url(#ah${i}${c.id})"/>`}
+  return `<div class="bwrap"><div class="board">${h}</div><svg class="ov" viewBox="0 0 8 8" aria-hidden="true">${o}</svg></div>`;
+}
+document.getElementById('cases').innerHTML=CASES.map((c,i)=>{c.id=i;return `<section class="case" aria-label="${c.title}">${board(c)}<div>
+  <p class="tag">${c.tag}</p><h2>${c.title}</h2><p class="fen">${c.line}</p>
+  <ul class="esc">${c.esc.map(([s,k,t])=>`<li><span class="sqn ${k}">${s}</span><span>${t}</span></li>`).join('')}</ul>
+  <p class="note">${c.note}</p><div class="ok${c.warn?' warn':''}"><i></i>${c.ok}</div></div></section>`}).join('');
+}
+</script>
+</body></html>

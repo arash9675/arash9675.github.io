@@ -50,7 +50,7 @@
 king is the classic one: the knight cannot take away every square the king can escape to. I wanted a piece that changes
 that without adding more violence to the game. The Diplomat never takes anything. It just stands on a square, and a
 square it stands on is a square the other king cannot run to. So a position that ends in a draw in normal chess can
-still have a solution.</p>
+still have a solution: king and knight can never mate a lone king in normal chess, but with the Diplomat they can.</p>
 <h2>The rules</h2>
 <ul>
   <li>Standard chess, plus one Diplomat per side: White's starts on a4, Black's on a5.</li>
@@ -60,9 +60,12 @@ still have a solution.</p>
   <li>After it moves it rests for one of your turns. A Diplomat move uses your whole turn, which can get you out of zugzwang.</li>
   <li>Everything else, from en passant to threefold repetition, works as in normal chess. In notation it is D, for example Df6.</li>
 </ul>
+<h2>Mating patterns</h2>
+<p>Three positions that show what the Diplomat changes. Each was checked with the game's own move generator.</p>
+<div class="game-embed doc"><iframe src="../assets/games/chess2-mates.html" title="Chess2 mating patterns" loading="lazy"></iframe></div>
 <h2>Play it</h2>
 
-      <div class="game-embed"><iframe src="../assets/games/chess2.html" title="Chess2: chess with a diplomat, playable" loading="lazy"></iframe></div><p class="embed-open"><a href="../assets/games/chess2.html">Open the game full screen</a></p><script>(()=>{const f=document.querySelector(".game-embed iframe");const fit=()=>{try{const d=f.contentDocument;if(!d)return;d.documentElement.style.overflow="hidden";f.style.height=d.documentElement.scrollHeight+"px"}catch(e){}};f.addEventListener("load",()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});addEventListener("resize",fit)})()</script>
+      <div class="game-embed"><iframe src="../assets/games/chess2.html" title="Chess2: chess with a diplomat, playable" loading="lazy"></iframe></div><p class="embed-open"><a href="../assets/games/chess2.html">Open the game full screen</a></p><script>(()=>{document.querySelectorAll(".game-embed iframe").forEach(f=>{const fit=()=>{try{const d=f.contentDocument;if(!d)return;d.documentElement.style.overflow="hidden";f.style.height=d.documentElement.scrollHeight+"px"}catch(e){}};f.addEventListener("load",()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});addEventListener("resize",fit)})})()</script>
       
     </article>
     <aside class="p-side">
