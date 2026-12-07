@@ -46,6 +46,10 @@
 
     // Dot field
     const sections = [...document.querySelectorAll('[data-shape]')];
+    // text the dots should stay out of (inline-level boxes, so each line of text gets its own rectangle)
+    const textEls = [...document.querySelectorAll('main p, main li, main dt, main dd, main h1, main h2, main h3, main summary, main figcaption, main .ix-title, main .ix-kind, main .ix-skills, main .ix-year, main .story-when, main .cv-when')]
+      .filter(el => !el.closest('.game-embed'));
+    const rng = document.createRange();
     if (!sections.length) return;
     const cv = document.createElement('canvas');
     cv.className = 'noise-field'; cv.setAttribute('aria-hidden', 'true');
@@ -222,8 +226,16 @@
       const f = sh ? p : 0;
       const b = sh ? box(sec, sh) : null;
       ctx.clearRect(0, 0, W, H);
+      // Text on screen: dots that fall on a line of text are drawn much fainter, so the text stays readable.
+      const boxes = [];
+      for (const el of textEls) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > H || !r.width) continue;
+        rng.selectNodeContents(el);
+        for (const lr of rng.getClientRects()) if (lr.width > 2) boxes.push([lr.left - 3, lr.top - 2, lr.right + 3, lr.bottom + 2]);
+      }
       const k = 1 - Math.pow(0.001, dt / 1000);  // frame-rate independent easing towards the target
-      const baseA = small ? 0.55 : 0.65;  // loose floating dots: clearly visible against the page
+      const baseA = small ? 0.4 : 0.45;  // loose floating dots: visible, but text keeps a paper halo (see style.css)
       for (let i = 0; i < N; i++) {
         const d = dots[i];
         const jx = Math.sin(t * d.sp + d.ph) * 14 * (1 - f), jy = Math.cos(t * d.sp * 0.8 + d.ph) * 14 * (1 - f);
@@ -235,7 +247,8 @@
         }
         d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
         const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
-        const fade = q && !used ? 1 - 0.8 * f : 1;
+        let fade = q && !used ? 1 - 0.8 * f : 1;
+        for (const bx of boxes) if (d.x > bx[0] && d.x < bx[2] && d.y > bx[1] && d.y < bx[3]) { fade *= 0.15; break; }
         // Floating dots and formed patterns both stand out from the page; formed ones a bit more.
         const on = used ? f : 0, big = used && sh.sz && !('top' in sec.dataset);
         if (sig) ctx.fillStyle = `rgba(${sigRGB},${(big ? 0.55 : 0.6 + 0.4 * f) * fade})`;
