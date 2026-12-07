@@ -1,3 +1,4 @@
+import json
 """Builds the portfolio's HTML pages from the data below.
 
 Run:  python3 build.py
@@ -555,6 +556,24 @@ EXPERIENCE = [
     ], "projects/poster-design.html"),
 ]
 
+# Skills per job for the visible "Skills" line (keywords recruiters and screening tools look for).
+# Only tools named in the bullets above or confirmed by Arash.
+# The "Play the curve" mini game (assets/js/game.js) stays off the live site until Arash says publish.
+GAME = False
+GAME_TAG = '<script src="assets/js/game.js" defer></script>\n' if GAME else ""
+GAME_BTN = '\n    <button class="play-btn" type="button" hidden>Play the curve</button>' if GAME else ""
+
+JOB_SKILLS = {
+    "Solo Game Developer (side project)": ["Godot", "Game design", "Prototyping"],
+    "Working Student, Service (20 h/week)": ["Sales reporting", "Cash and stock reconciliation"],
+    "Working Student, Business Intelligence & Data Analytics": ["SQL", "Python", "ETL", "Snowflake", "Snowpark", "Informix",
+        "Power BI", "Tableau", "KPI dashboards", "Data migration", "Data validation", "Data quality", "Jira Service Management"],
+    "Co-founder, Project Lead and Game Designer": ["Game design", "Team lead", "Scrum", "Jira"],
+    "Junior Programmer, Project Lead from 09/2018": ["Unity3D", "C#", "A/B testing", "User metrics", "Kanban", "Scrum"],
+    "M.Sc. Computer Science": ["Data science", "Machine learning", "Data mining", "Spatio-temporal analytics", "Secure software engineering"],
+    "B.Sc. Software Engineering": ["Software architecture", "Databases", "Algorithms", "CNNs", "TF-IDF"],
+}
+
 SKILLS = [
     ("Programming", ["Python (Pandas, NumPy, scikit-learn, PyTorch)", "SQL (advanced)", "C#", "Java", "JavaScript (n8n)", "MATLAB"]),
     ("BI & databases", ["Power BI", "Tableau", "Snowflake (Snowpark)", "Informix", "PostgreSQL / PostGIS", "Data modelling", "Excel"]),
@@ -688,6 +707,10 @@ def demo():
 </figure>"""
 
 
+def skills_line(items):
+    return f'<p class="skills-used"><span>Skills</span> {escape(", ".join(items))}</p>' if items else ""
+
+
 def case(p):
     c = CASES[p["slug"]]
     media = f'<img src="{p["cover"]}" alt="{escape(p["title"])}" loading="lazy">'
@@ -700,6 +723,7 @@ def case(p):
     <p class="case-num">{c['num']}</p>
     <p class="case-note">{escape(c['num_note'])}</p>
     <ul class="case-did">{did}</ul>
+    {skills_line(p["stack"])}
     <a class="case-link" href="projects/{p['slug']}.html">Read the case</a>
   </div>
   <a class="case-media" href="projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
@@ -727,7 +751,7 @@ def index_page():
         more = f' <a href="{link}">See the project</a>' if link else ""
         cv.append(f"""<li class="cv-{kind}"><span class="cv-when">{escape(when)}</span>
   <details><summary><b>{escape(title)}</b><span>{escape(org.replace(' · ', ', '))}</span></summary>
-  <ul>{lis}</ul>{more}</details></li>""")
+  <ul>{lis}</ul>{more}</details>{skills_line(JOB_SKILLS.get(title, []))}</li>""")
     skills = "".join(f"<div><dt>{escape(h)}</dt><dd>{escape(', '.join(items))}</dd></div>" for h, items in SKILLS)
     photo = (f'<img class="photo" src="{PERSON["photo"]}" alt="{escape(PERSON["name"])}">' if PERSON["photo"] else "")
     fa = f'<span class="name-fa" lang="fa" dir="rtl">{escape(PERSON["name_fa"])}</span>' if PERSON.get("name_fa") else ""
@@ -754,7 +778,7 @@ def index_page():
 </div></section>
 
 <section class="story-sec" id="story" data-shape="growth"><div class="wrap story-grid">
-  <h2>How I got into data</h2>
+  <div class="story-head"><h2>How I got into data</h2>{GAME_BTN}</div>
   <ol class="story">
     <li><span class="story-when">2018–22</span><div>
       <h3>Games taught me to read data</h3>
@@ -784,7 +808,7 @@ def index_page():
   </ol>
 </div></section>
 
-<section class="work" id="work"><div class="wrap">
+{GAME_TAG}<section class="work" id="work"><div class="wrap">
   <h2 class="work-h">Selected work</h2>
 {chr(10).join(case(p) for p in cases)}
   <h2 class="ix-h" id="projects">Everything else</h2>
@@ -887,6 +911,7 @@ def project_page(i, p):
     <h1>{escape(p['title'])}</h1>
     <p class="lead">{escape(p['summary'])}</p>
     <dl class="facts">{facts}</dl>
+    {skills_line(p["stack"])}
   </section>
   {video}
   <div class="p-layout">
@@ -910,7 +935,12 @@ def project_page(i, p):
 
 if __name__ == "__main__":
     (ROOT / "projects").mkdir(exist_ok=True)
-    (ROOT / "index.html").write_text(index_page(), encoding="utf-8")
+    # schema.org Person: lets search engines and job tools read the skills as data
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": PERSON["name"], "url": "https://arash9675.github.io",
+          "jobTitle": "M.Sc. Computer Science student", "sameAs": [PERSON["linkedin"], PERSON["github"]],
+          "knowsAbout": sorted({x for _, items in SKILLS for x in items} | {x for v in JOB_SKILLS.values() for x in v})}
+    ld_tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>'
+    (ROOT / "index.html").write_text(index_page().replace("</head>", ld_tag, 1), encoding="utf-8")
     for i, p in enumerate(PROJECTS):
         (ROOT / "projects" / f"{p['slug']}.html").write_text(project_page(i, p), encoding="utf-8")
     print(f"built index.html and {len(PROJECTS)} project pages")

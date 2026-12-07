@@ -135,8 +135,8 @@ p { margin: 0 0 1em; }
 /* ---------- Home: story ---------- */
 .story-sec { padding: 72px 0; border-top: 2px solid var(--ink); }
 .story-grid { display: grid; gap: 28px; }
-@media (min-width: 960px) { .story-grid { grid-template-columns: 260px 1fr; gap: 56px; } .story-grid > h2 { position: sticky; top: 92px; align-self: start; } }
-.story-grid > h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: .98; }
+@media (min-width: 960px) { .story-grid { grid-template-columns: 260px 1fr; gap: 56px; } .story-head { position: sticky; top: 92px; align-self: start; } }
+.story-head h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: .98; }
 .story { list-style: none; margin: 0; padding: 0; }
 .story > li { display: grid; gap: 6px 28px; padding: 0 0 36px; }
 .story > li + li { border-top: 1px solid var(--rule); padding-top: 28px; }
@@ -389,7 +389,7 @@ body { background: var(--paper); }
 
 /* Type: plain Instrument Sans, no condensed cuts */
 h2, .story h3, .case h3, .ix-title, .outside-item h3, .cv-sub, .story-when, .entry-body h3, .p-hero h1, .next-prev a, .case-num, .outside-big, .bar b { font-stretch: 100% !important; }
-h2, .story-grid > h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
 .hero-name { font-weight: 600; letter-spacing: -.045em; }
 .site-header { background: color-mix(in srgb, var(--paper) 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .nav a:hover, .brand:hover { color: var(--blue); }
@@ -470,8 +470,39 @@ h2, .story-grid > h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 60
   .case-media img, .story-shots img, .outside-poster img { animation: none !important; clip-path: none !important; }
 }
 
-.story-grid > h2 { max-width: 8ch; }
+.story-head h2 { max-width: 8ch; }
 
 /* Project headers: keep the lead narrow so the data formation has room on the right. */
 @media (min-width: 761px) { .p-hero .lead { max-width: 44ch; } }
 @media (max-width: 760px) { .p-hero.has-shape { padding-top: 132px; } }
+
+/* Mini game: "Play the curve" in the story section (assets/js/game.js) */
+.play-btn { margin-top: 20px; font: 500 .95rem/1 var(--sans, inherit); padding: 10px 14px; border: 1px solid var(--ink); border-radius: 4px;
+  background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.play-btn::before { content: ""; width: 0; height: 0; border-left: 8px solid var(--signal); border-block: 5px solid transparent; }
+.play-btn:hover { background: var(--ink); color: var(--paper); }
+.play-btn[hidden] { display: none; }
+.game { position: fixed; inset: 0; z-index: 100; background: var(--paper); }
+.game canvas { display: block; width: 100%; height: 100%; outline: none; }
+.game-hud { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; gap: 20px; align-items: center;
+  font: 600 .95rem/1 inherit; color: var(--ink); font-variant-numeric: tabular-nums; }
+.game-score { color: var(--signal); font-size: 1.4rem; }
+.game-close { margin-left: auto; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+.game-help { position: absolute; top: 54px; left: 16px; right: 16px; margin: 0; color: var(--ink-2); font-size: .9rem; max-width: 60ch; }
+.game-pad { position: absolute; bottom: 16px; left: 16px; right: 16px; display: none; gap: 10px; }
+.game-pad button { flex: 1; height: 56px; border: 1px solid var(--ink); background: color-mix(in srgb, var(--paper) 80%, transparent);
+  color: var(--ink); border-radius: 6px; font: 600 1rem/1 inherit; touch-action: none; user-select: none; -webkit-user-select: none; }
+.game-pad button[data-k="j"] { flex: 2; background: var(--signal); color: #111; border-color: var(--signal); }
+@media (pointer: coarse) { .game-pad { display: flex; } .game-help { display: none; } }
+.game-end { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 18px; padding: 24px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent); }
+.game-end[hidden] { display: none; }
+.game-end p { font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.02em; max-width: 22ch; margin: 0 auto; color: var(--ink); }
+.game-end .btn { justify-self: center; }
+
+/* "Skills" keyword line on case files, project headers and CV entries */
+.skills-used { font-size: .88rem; color: var(--ink-2); margin: 10px 0 18px; line-height: 1.5; }
+.skills-used span { font-weight: 600; color: var(--ink); margin-right: 6px; }
+.cv-list .skills-used { margin: 6px 0 0; }
+.cv-list > li > .skills-used { grid-column: 2; }
+@media (max-width: 700px) { .cv-list > li > .skills-used { grid-column: 1 / -1; } }
