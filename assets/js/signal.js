@@ -223,7 +223,7 @@
       const b = sh ? box(sec, sh) : null;
       ctx.clearRect(0, 0, W, H);
       const k = 1 - Math.pow(0.001, dt / 1000);  // frame-rate independent easing towards the target
-      const baseA = small ? 0.22 : 0.3;
+      const baseA = small ? 0.55 : 0.65;  // loose floating dots: clearly visible against the page
       for (let i = 0; i < N; i++) {
         const d = dots[i];
         const jx = Math.sin(t * d.sp + d.ph) * 14 * (1 - f), jy = Math.cos(t * d.sp * 0.8 + d.ph) * 14 * (1 - f);
@@ -236,9 +236,11 @@
         d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
         const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
         const fade = q && !used ? 1 - 0.8 * f : 1;
-        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(used && sh.sz && !('top' in sec.dataset) ? 0.3 + 0.12 * f : 0.35 + 0.55 * f) * fade})`;
-        else ctx.fillStyle = `rgba(${dotRGB},${baseA * (0.6 + 0.9 * (used ? f : 0)) * fade})`;
-        const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : sig ? 2.4 : 1.8;
+        // Floating dots and formed patterns both stand out from the page; formed ones a bit more.
+        const on = used ? f : 0, big = used && sh.sz && !('top' in sec.dataset);
+        if (sig) ctx.fillStyle = `rgba(${sigRGB},${(big ? 0.55 : 0.6 + 0.4 * f) * fade})`;
+        else ctx.fillStyle = `rgba(${dotRGB},${(baseA * 0.6 + (0.78 - baseA * 0.6) * on) * fade})`;
+        const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : (sig ? 2.4 : 1.8) + (used ? 0.4 * f : 0);
         ctx.fillRect(d.x, d.y, s, s);
       }
       requestAnimationFrame(frame);
