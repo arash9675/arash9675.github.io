@@ -47,10 +47,12 @@ PROJECTS = [
         "body": """
 <h2>Why a diplomat</h2>
 <p>In normal chess many endgames are dead draws even when one side is clearly ahead. King and knight against a lone
-king is the classic one: the knight cannot take away every square the king can escape to. I wanted a piece that changes
-that without adding more violence to the game. The Diplomat never takes anything. It just stands on a square, and a
-square it stands on is a square the other king cannot run to. So a position that ends in a draw in normal chess can
-still have a solution: king and knight can never mate a lone king in normal chess, but with the Diplomat they can.</p>
+king is the classic one: the knight cannot take away every square the king can escape to. Today even wars are often
+settled through diplomacy and negotiation, so I wanted to update chess the same way: a piece that can win you a game
+that is otherwise impossible to win, without shedding any blood. The Diplomat never takes anything. It just moves to an
+empty square and stands there, and no other piece can move onto that square, so the king cannot run to it either.
+A position that is a draw in normal chess can still have a solution: king and knight can never mate a lone king in
+normal chess, but with the Diplomat and a diplomatic approach they can.</p>
 <h2>The rules</h2>
 <ul>
   <li>Standard chess, plus one Diplomat per side: White's starts on a4, Black's on a5.</li>
