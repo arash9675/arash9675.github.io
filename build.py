@@ -36,10 +36,11 @@ PROJECTS = [
         "kicker": "Game design · Rules design · Browser game",
         "tags": "games",
         "year": "2026",
-        "summary": "My own chess variant: one extra piece per side, the Diplomat, which can never capture or be captured "
-                   "but blocks lines for both sides. Playable on this page against the computer or a friend.",
+        "summary": "Chess plus one piece. Every rule of normal chess stays the same; the only twist is the Diplomat, "
+                   "which can never capture or be captured and simply blocks the square it stands on. "
+                   "A tiny change with new interactions: endgames that are draws in normal chess can now be won.",
         "cover": "assets/img/chess2/cover.png",
-        "facts": [("Type", "Personal project"), ("Rules", "My own design"), ("New piece", "Diplomat (D)"),
+        "facts": [("Type", "Personal project"), ("Twist", "Chess + 1 piece"), ("New piece", "Diplomat (D)"),
                   ("Play", "Computer or pass and play")],
         "stack": ["Game design", "Rules design", "Playtesting", "HTML", "CSS", "JavaScript", "Chess AI (minimax with alpha-beta pruning)"],
         "role": "I designed the variant and its rules. The playable browser version was built with Claude, an AI assistant.",
@@ -55,6 +56,8 @@ empty square and stands there, and no other piece can move onto that square, so 
 A position that is a draw in normal chess can still have a solution: king and knight can never mate a lone king in
 normal chess, but with the Diplomat and a diplomatic approach they can.</p>
 <h2>The rules</h2>
+<p>All the rules of normal chess stay exactly as they are. The twist is one extra piece per side and the new
+interactions it brings:</p>
 <ul>
   <li>Standard chess, plus one Diplomat per side: White's starts on a4, Black's on a5.</li>
   <li>It moves like a queen, but only to empty squares.</li>

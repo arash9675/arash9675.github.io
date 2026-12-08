@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diplomatic Chess, Arash Astanboos</title>
-<meta name="description" content="My own chess variant: one extra piece per side, the Diplomat, which can never capture or be captured but blocks lines for both sides. Playable on this page against the computer or a friend.">
+<meta name="description" content="Chess plus one piece. Every rule of normal chess stays the same; the only twist is the Diplomat, which can never capture or be captured and simply blocks the square it stands on. A tiny change with new interactions: endgames that are draws in normal chess can now be won.">
 <meta property="og:title" content="Diplomatic Chess, Arash Astanboos">
-<meta property="og:description" content="My own chess variant: one extra piece per side, the Diplomat, which can never capture or be captured but blocks lines for both sides. Playable on this page against the computer or a friend.">
+<meta property="og:description" content="Chess plus one piece. Every rule of normal chess stays the same; the only twist is the Diplomat, which can never capture or be captured and simply blocks the square it stands on. A tiny change with new interactions: endgames that are draws in normal chess can now be won.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -38,8 +38,8 @@
     <figure class="mate-loop" data-mate-loop role="img"></figure><script src="../assets/js/mate-loop.js" defer></script>
     <p class="p-meta"><span class="p-year">2026</span> Game design, Rules design, Browser game</p>
     <h1>Diplomatic Chess</h1>
-    <p class="lead">My own chess variant: one extra piece per side, the Diplomat, which can never capture or be captured but blocks lines for both sides. Playable on this page against the computer or a friend.</p>
-    <dl class="facts"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Rules</dt><dd>My own design</dd></div><div><dt>New piece</dt><dd>Diplomat (D)</dd></div><div><dt>Play</dt><dd>Computer or pass and play</dd></div></dl>
+    <p class="lead">Chess plus one piece. Every rule of normal chess stays the same; the only twist is the Diplomat, which can never capture or be captured and simply blocks the square it stands on. A tiny change with new interactions: endgames that are draws in normal chess can now be won.</p>
+    <dl class="facts"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Twist</dt><dd>Chess + 1 piece</dd></div><div><dt>New piece</dt><dd>Diplomat (D)</dd></div><div><dt>Play</dt><dd>Computer or pass and play</dd></div></dl>
     <p class="skills-used"><span>Skills</span> Game AI, Search algorithms, Game design, Rules design, Playtesting, HTML, CSS, JavaScript, Chess AI (minimax with alpha-beta pruning)</p>
   </section>
   
@@ -55,6 +55,8 @@ empty square and stands there, and no other piece can move onto that square, so 
 A position that is a draw in normal chess can still have a solution: king and knight can never mate a lone king in
 normal chess, but with the Diplomat and a diplomatic approach they can.</p>
 <h2>The rules</h2>
+<p>All the rules of normal chess stay exactly as they are. The twist is one extra piece per side and the new
+interactions it brings:</p>
 <ul>
   <li>Standard chess, plus one Diplomat per side: White's starts on a4, Black's on a5.</li>
   <li>It moves like a queen, but only to empty squares.</li>

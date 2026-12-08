@@ -88,11 +88,11 @@
       },
       // Project pages
       board: () => {  // Diplomatic Chess: the floating dots settle into the board under the looping mate (mate-loop.js)
-        return { sz: 6, ar: 1, pts: Array.from({ length: N }, (_, i) => {
-          if (i >= 64) return [R(), R(), -1];
-          const c = i % 8, r = (i / 8) | 0;
-          return (r + c) % 2 ? [c / 7, r / 7, 0] : [c / 7, r / 7, -1];
-        }) };
+        // each dark square is a small 3 x 3 patch of ordinary-sized dots
+        const pts = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2)
+          for (let k = 0; k < 9; k++) pts.push([(c + 0.22 + (k % 3) * 0.28) / 8, (r + 0.22 + ((k / 3) | 0) * 0.28) / 8, 0]);
+        return { ar: 1, pts: Array.from({ length: N }, (_, i) => i < pts.length ? pts[i] : [R(), R(), -1]) };
       },
       ticks: () => {  // TerminCheck: a check every 20 seconds, nothing, nothing ... then one slot opens
         const n = 40, hit = 29, per = Math.ceil(N / n);
@@ -169,9 +169,9 @@
 
     const box = (s, sh) => {
       const lb = s.querySelector('.ml-board');
-      if (lb) {  // dots land on the centres of the dark squares of the animated board
+      if (lb) {  // dots fill the dark squares of the animated board
         const r = lb.getBoundingClientRect(), c = r.width / 8;
-        return [r.left + c / 2 - 3, r.top + c / 2 - 3, c * 7, c * 7];
+        return [r.left - 1, r.top - 1, r.width, r.height];
       }
       if ('top' in s.dataset) {
         // Project header: the formation sits in the free space right of the title and scrolls with it.

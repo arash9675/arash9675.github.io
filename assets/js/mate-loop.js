@@ -1,19 +1,21 @@
 // Diplomatic Chess page: the last three moves of a game, looped in the header.
 // King, knight and Diplomat mate a lone king, which is impossible in normal chess.
-// Line: 1. Dg8 Kh8  2. Kg6 Dd4  3. Nf7#   (White: Kf6, Ne5, Dd5 / Black: Kh7, Da1)
+// Forced mate in 3, checked against every Black defence with the game's own move generator:
+// White Kh6, Nd6, Df8 / Black Kg8, Da1 (Black's Diplomat just moved, so it rests on Black's first turn)
+// 1. Kg6 Kh8 (only move)  2. Dg8 any  3. Nf7#
 (function () {
   document.addEventListener('DOMContentLoaded', () => {
     const box = document.querySelector('[data-mate-loop]');
     if (!box) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sq = s => [s.charCodeAt(0) - 97, 8 - +s[1]];
-    const start = { wK: 'f6', wN: 'e5', wD: 'd5', bK: 'h7', bD: 'a1' };
+    const start = { wK: 'h6', wN: 'd6', wD: 'f8', bK: 'g8', bD: 'a1' };
     const moves = [
-      ['wD', 'g8', '1. Dg8', 'The Diplomat takes g8 for good.'],
-      ['bK', 'h8', '1… Kh8', ''],
-      ['wK', 'g6', '2. Kg6', 'The king covers g7 and h7.'],
-      ['bD', 'd4', '2… Dd4', 'Black\'s Diplomat cannot help: it never blocks a knight.'],
-      ['wN', 'f7', '3. Nf7#', 'Checkmate with king and knight.'],
+      ['wK', 'g6', '1. Kg6', 'Black\'s Diplomat is resting, so the king must move.'],
+      ['bK', 'h8', '1… Kh8', 'The only legal move.'],
+      ['wD', 'g8', '2. Dg8', 'The Diplomat takes g8. Nobody can capture it.'],
+      ['bD', 'b1', '2… Db1', 'Any Black move. None of them stops the knight.'],
+      ['wN', 'f7', '3. Nf7#', 'Forced mate in three with king and knight.'],
     ];
     const label = { K: 'K', N: 'N', D: 'D' };
 
@@ -23,7 +25,7 @@
     box.innerHTML = `<div class="ml-board">${cells}<i class="ml-check"></i>${Object.keys(start).map(id =>
       `<b class="ml-pc ${id[0]}" data-id="${id}">${label[id[1]]}</b>`).join('')}</div>
       <p class="ml-moves" aria-live="off"></p><p class="ml-note"></p>`;
-    box.setAttribute('aria-label', 'Animation: 1. Dg8 Kh8 2. Kg6 Dd4 3. Nf7 checkmate, king and knight mate with the Diplomat\'s help');
+    box.setAttribute('aria-label', 'Animation of a forced mate in three: 1. Kg6 Kh8 2. Dg8 Db1 3. Nf7 checkmate');
 
     const pcs = {}; box.querySelectorAll('.ml-pc').forEach(el => { pcs[el.dataset.id] = el; });
     const check = box.querySelector('.ml-check'), list = box.querySelector('.ml-moves'), note = box.querySelector('.ml-note');
@@ -31,7 +33,7 @@
 
     function reset() {
       Object.entries(start).forEach(([id, s]) => place(id, s));
-      box.classList.remove('mate'); list.textContent = ''; note.textContent = 'White to move.';
+      box.classList.remove('mate'); list.textContent = ''; note.textContent = 'White to move and mate in three.';
     }
     function show(k) {
       const [id, to, san, txt] = moves[k];
