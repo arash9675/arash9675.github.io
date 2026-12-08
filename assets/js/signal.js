@@ -1,7 +1,6 @@
 // "Signal from noise": scroll-reactive effects.
 // 1. A field of dots behind the page. While a section with data-shape sits in the middle of the screen,
 //    the dots pull into a small piece of data behaviour for that section (see GEN); between sections they scatter.
-// 3. Section headings unscramble the first time they come into view.
 // 4. A thin progress line along the top.
 // Everything is skipped for people who ask for reduced motion; the page reads the same without it.
 (function () {
@@ -20,29 +19,6 @@
     addEventListener('resize', onScroll);
     onScroll();
     if (calm) return;
-
-    // Headings: scramble -> word, once, when they enter the view.
-    const glyphs = '01#%&*+=<>/\\[]{}?';
-    const heads = document.querySelectorAll('.story-grid > h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2, .contact h2, .p-main > h2');
-    const decode = el => {
-      const final = el.textContent; const t0 = performance.now(), dur = 650 + final.length * 12;
-      el.setAttribute('aria-label', final);
-      const step = now => {
-        const k = clamp((now - t0) / dur);
-        let out = '';
-        for (let i = 0; i < final.length; i++) {
-          const c = final[i];
-          out += (c === ' ' || i / final.length < k) ? c : glyphs[(Math.random() * glyphs.length) | 0];
-        }
-        el.textContent = out;
-        if (k < 1) requestAnimationFrame(step); else el.textContent = final;
-      };
-      requestAnimationFrame(step);
-    };
-    const hio = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { decode(e.target); hio.unobserve(e.target); }
-    }), { threshold: 0.6 });
-    heads.forEach(h => { h.dataset.decode = ''; hio.observe(h); });
 
     // Dot field
     const sections = [...document.querySelectorAll('[data-shape]')];
@@ -111,15 +87,11 @@
         return { ar: 0.45, pts: bin.map(b => [b / (bins - 1), 1 - (h[b]++) / top, Math.abs(b - mid) < 2 ? 1 : 0]) };
       },
       // Project pages
-      board: () => {  // Chess2: a lone king in the corner, its last escape square taken by the diplomat
-        const cells = [];
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) cells.push([c / 7, r / 7, (r + c) % 2 ? 0 : -1]);
-        const mark = { '0,0': 1, '1,0': 1, '0,1': 1, '1,1': 1 };
-        return { sz: 9, ar: 1, pts: Array.from({ length: N }, (_, i) => {
+      board: () => {  // Diplomatic Chess: the floating dots settle into the board under the looping mate (mate-loop.js)
+        return { sz: 6, ar: 1, pts: Array.from({ length: N }, (_, i) => {
           if (i >= 64) return [R(), R(), -1];
           const c = i % 8, r = (i / 8) | 0;
-          if (mark[c + ',' + r]) return [c / 7, r / 7, 1];
-          return (r + c) % 2 ? [c / 7, r / 7, 0] : [R(), R(), -1];
+          return (r + c) % 2 ? [c / 7, r / 7, 0] : [c / 7, r / 7, -1];
         }) };
       },
       ticks: () => {  // TerminCheck: a check every 20 seconds, nothing, nothing ... then one slot opens
@@ -196,6 +168,11 @@
     };
 
     const box = (s, sh) => {
+      const lb = s.querySelector('.ml-board');
+      if (lb) {  // dots land on the centres of the dark squares of the animated board
+        const r = lb.getBoundingClientRect(), c = r.width / 8;
+        return [r.left + c / 2 - 3, r.top + c / 2 - 3, c * 7, c * 7];
+      }
       if ('top' in s.dataset) {
         // Project header: the formation sits in the free space right of the title and scrolls with it.
         const r = s.getBoundingClientRect(), fc = s.querySelector('.facts');

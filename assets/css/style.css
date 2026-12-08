@@ -548,3 +548,17 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .ml-pc[data-id="wD"]::before { background: #fbf8ef; border-color: var(--signal); } .ml-pc[data-id="wD"] { color: #c2410c; }
 .ml-pc[data-id="bD"]::before { background: #1d1d1d; border-color: var(--signal); } .ml-pc[data-id="bD"] { color: #ff7a45; }
 .ml-sq::after { opacity: .35; }
+/* Diplomatic Chess header, v2: the board itself is drawn by the floating dots; pieces are plain site-style tiles.
+   White = outlined, Black = filled (chess convention), Diplomats in signal orange. */
+.ml-board { border: 0; }
+.ml-sq, .ml-sq.d { background: none; } .ml-sq::after { display: none; }
+.ml-check { border-radius: 2px; }
+.mate-loop.mate .ml-check { opacity: .35; }
+.ml-pc { font: 600 calc(var(--s) * .46)/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; }
+.ml-pc::before { inset: 12%; border-radius: 3px; }
+.ml-pc.w, .ml-pc[data-id="wD"] { color: var(--ink); } .ml-pc.w::before { background: var(--paper); border: 1.5px solid var(--ink); }
+.ml-pc.b { color: var(--paper); } .ml-pc.b::before { background: var(--ink); border: 1.5px solid var(--ink); }
+.ml-pc[data-id$="D"]::before { border-radius: 50%; }
+.ml-pc[data-id="wD"]::before { background: var(--paper); border: 1.5px solid var(--signal); } .ml-pc[data-id="wD"] { color: var(--signal); }
+.ml-pc[data-id="bD"]::before { background: var(--signal); border-color: var(--signal); } .ml-pc[data-id="bD"] { color: #111; }
+.ml-moves { white-space: normal; word-spacing: .2em; max-width: calc(var(--s) * 8); }

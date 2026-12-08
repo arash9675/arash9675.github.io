@@ -991,7 +991,7 @@ def project_page(i, p):
     return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
 <div class="wrap">
   <p class="crumbs"><a href="{base}index.html#work">All projects</a></p>
-  <section class="p-hero{' has-loop' if p.get('hero_loop') else ''}"{'' if p.get('hero_loop') else f' data-shape="{SHAPE.get(p["slug"], "histogram")}" data-top'}>
+  <section class="p-hero{' has-loop' if p.get('hero_loop') else ''}" data-shape="{SHAPE.get(p['slug'], 'histogram')}" data-top>
     {'<figure class="mate-loop" data-mate-loop role="img"></figure><script src="../assets/js/mate-loop.js" defer></script>' if p.get('hero_loop') else ''}
     <p class="p-meta"><span class="p-year">{escape(p['year'])}</span> {kick(p['kicker'])}</p>
     <h1>{escape(p['title'])}</h1>
