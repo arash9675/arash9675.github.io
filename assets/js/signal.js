@@ -202,6 +202,7 @@
       const sh = sec && shapes[sec.dataset.shape];
       const f = sh ? p : 0;
       const b = sh ? box(sec, sh) : null;
+      const lock = !!(sec && sec.querySelector('.ml-board')) && f > 0.97;
       ctx.clearRect(0, 0, W, H);
       // Text on screen: dots that fall on a line of text are drawn much fainter, so the text stays readable.
       const boxes = [];
@@ -222,7 +223,8 @@
           tx += (b[0] + q[0] * b[2] - tx) * f;
           ty += (b[1] + q[1] * b[3] - ty) * f;
         }
-        d.x += (tx - d.x) * k; d.y += (ty - d.y) * k;
+        // once a board is fully formed it is locked to its squares, so it never trails behind while the page scrolls
+        if (lock && used) { d.x = tx; d.y = ty; } else { d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; }
         const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
         let fade = q && !used ? 1 - 0.8 * f : 1;
         for (const bx of boxes) if (d.x > bx[0] && d.x < bx[2] && d.y > bx[1] && d.y < bx[3]) { fade *= 0.15; break; }
