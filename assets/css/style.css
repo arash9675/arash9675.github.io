@@ -563,3 +563,11 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .ml-pc[data-id="bD"]::before { background: var(--signal); border-color: var(--signal); } .ml-pc[data-id="bD"] { color: #111; }
 .ml-moves { white-space: normal; word-spacing: .2em; max-width: calc(var(--s) * 8); }
 @media (max-width: 760px) { .p-hero.has-shape.has-loop { padding-top: 28px; } }
+/* Diplomatic Chess rules: one-line summary, then a label + short line per rule */
+.p-main .rule-sum { border-left: 3px solid var(--signal); padding: 4px 0 4px 14px; font-size: 1.05rem; color: var(--ink); }
+.p-main .rule-sum b { color: var(--blue); }
+.p-main .rules { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 18px; margin: 18px 0 8px; }
+.p-main .rules dt, .p-main .rules dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--rule); }
+.p-main .rules dt { font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); padding-top: 12px; }
+.p-main .rules dd { color: var(--ink-2); }
+.p-main .rules dd b { color: var(--ink); }

@@ -47,24 +47,23 @@
     <article class="p-main">
       
 <h2>Why a diplomat</h2>
-<p>In normal chess many endgames are dead draws even when one side is clearly ahead. King and knight against a lone
+<p>In normal chess many endgames are <b>dead draws</b> even when one side is clearly ahead. King and knight against a lone
 king is the classic one: the knight cannot take away every square the king can escape to. Today even wars are often
 settled through diplomacy and negotiation, so I wanted to update chess the same way: a piece that can win you a game
-that is otherwise impossible to win, without shedding any blood. The Diplomat never takes anything. It just moves to an
-empty square and stands there, and no other piece can move onto that square, so the king cannot run to it either.
+that is otherwise impossible to win, <b>without shedding any blood</b>. The Diplomat never takes anything. It just moves to an
+empty square and stands there, and no other piece can move onto that square, so <b>the king cannot run to it either</b>.
 A position that is a draw in normal chess can still have a solution: king and knight can never mate a lone king in
-normal chess, but with the Diplomat and a diplomatic approach they can.</p>
+normal chess, but <b>with the Diplomat and a diplomatic approach they can</b>.</p>
 <h2>The rules</h2>
-<p>All the rules of normal chess stay exactly as they are. The twist is one extra piece per side and the new
-interactions it brings:</p>
-<ul>
-  <li>Standard chess, plus one Diplomat per side: White's starts on a4, Black's on a5.</li>
-  <li>It moves like a queen, but only to empty squares.</li>
-  <li>It has diplomatic immunity: it never captures, can never be captured, gives no check and attacks nothing.</li>
-  <li>It blocks lines for both sides, including castling when it stands between king and rook.</li>
-  <li>After it moves it rests for one of your turns. A Diplomat move uses your whole turn, which can get you out of zugzwang.</li>
-  <li>Everything else, from en passant to threefold repetition, works as in normal chess. In notation it is D, for example Df6.</li>
-</ul>
+<p class="rule-sum"><b>Normal chess + one Diplomat per side.</b> It can't capture, can't be captured, and blocks the square it stands on.</p>
+<dl class="rules">
+  <dt>Start</dt><dd>White's Diplomat on <b>a4</b>, Black's on <b>a5</b>.</dd>
+  <dt>Moves</dt><dd>Like a <b>queen</b>, but only to <b>empty squares</b>.</dd>
+  <dt>Immune</dt><dd><b>Never captures</b> and <b>can't be captured</b>. Gives no check, attacks nothing.</dd>
+  <dt>Blocks</dt><dd>Blocks lines <b>for both sides</b>, castling too when it stands between king and rook.</dd>
+  <dt>Rests</dt><dd>After it moves, it <b>sits out your next turn</b>. A Diplomat move is your whole turn, so it can get you out of zugzwang.</dd>
+  <dt>The rest</dt><dd><b>Unchanged.</b> En passant, promotion, repetition: all normal chess. Written as <b>D</b>, e.g. Df6.</dd>
+</dl>
 <h2>Play it</h2>
 <div class="game-embed"><iframe src="../assets/games/chess2.html" title="Diplomatic Chess, playable" loading="lazy"></iframe></div><p class="embed-open"><a href="../assets/games/chess2.html">Open the game full screen</a></p><script>addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".game-embed iframe").forEach(f=>{const fit=()=>{try{const d=f.contentDocument;if(!d)return;d.documentElement.style.overflow="hidden";f.style.height=d.documentElement.scrollHeight+"px"}catch(e){}};f.addEventListener("load",()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});addEventListener("resize",fit);fit()})})</script>
 <h2>Mating patterns</h2>
