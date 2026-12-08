@@ -132,8 +132,10 @@
 
     let W = 0, H = 0, dpr = 1, dotRGB = '17,17,17', sigRGB = '255,90,31';
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // measure the canvas as it is laid out (excludes a desktop scrollbar), so a dot drawn at x sits at x on screen
+      const cr = cv.getBoundingClientRect();
+      dpr = Math.min(devicePixelRatio || 1, 2); W = Math.round(cr.width) || innerWidth; H = Math.round(cr.height) || innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       dots.forEach(d => { if (!d.x) { d.x = d.hx * W; d.y = d.hy * H; } });
     };
     const readColors = () => {
@@ -145,6 +147,7 @@
     };
     resize(); readColors();
     addEventListener('resize', resize);
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);  // e.g. a scrollbar appearing after load
     new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', readColors);
 
@@ -171,7 +174,7 @@
       const lb = s.querySelector('.ml-board');
       if (lb) {  // dots fill the dark squares of the animated board
         const r = lb.getBoundingClientRect(), c = r.width / 8;
-        return [r.left - 1, r.top - 1, r.width, r.height];
+        return [r.left, r.top, r.width, r.height];
       }
       if ('top' in s.dataset) {
         // Project header: the formation sits in the free space right of the title and scrolls with it.
@@ -233,7 +236,7 @@
         if (sig) ctx.fillStyle = `rgba(${sigRGB},${(big ? 0.55 : 0.6 + 0.4 * f) * fade})`;
         else ctx.fillStyle = `rgba(${dotRGB},${(baseA * 0.6 + (0.78 - baseA * 0.6) * on) * fade})`;
         const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : (sig ? 2.4 : 1.8) + (used ? 0.4 * f : 0);
-        ctx.fillRect(d.x, d.y, s, s);
+        ctx.fillRect(d.x - s / 2, d.y - s / 2, s, s);
       }
       requestAnimationFrame(frame);
     }
