@@ -44,6 +44,7 @@ PROJECTS = [
         "stack": ["Game design", "Rules design", "Playtesting", "HTML", "CSS", "JavaScript", "Chess AI (minimax with alpha-beta pruning)"],
         "role": "I designed the variant and its rules. The playable browser version was built with Claude, an AI assistant.",
         "embed": "assets/games/chess2.html",
+        "hero_loop": True,
         "body": """
 <h2>Why a diplomat</h2>
 <p>In normal chess many endgames are dead draws even when one side is clearly ahead. King and knight against a lone
@@ -990,7 +991,8 @@ def project_page(i, p):
     return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
 <div class="wrap">
   <p class="crumbs"><a href="{base}index.html#work">All projects</a></p>
-  <section class="p-hero" data-shape="{SHAPE.get(p['slug'], 'histogram')}" data-top>
+  <section class="p-hero{' has-loop' if p.get('hero_loop') else ''}"{'' if p.get('hero_loop') else f' data-shape="{SHAPE.get(p["slug"], "histogram")}" data-top'}>
+    {'<figure class="mate-loop" data-mate-loop role="img"></figure><script src="../assets/js/mate-loop.js" defer></script>' if p.get('hero_loop') else ''}
     <p class="p-meta"><span class="p-year">{escape(p['year'])}</span> {kick(p['kicker'])}</p>
     <h1>{escape(p['title'])}</h1>
     <p class="lead">{escape(p['summary'])}</p>
