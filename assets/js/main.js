@@ -152,7 +152,7 @@
       groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
         if (el.classList.contains('rv')) return;
         const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
-        el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 0.08 + 's');
+        el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 5) * 0.05).toFixed(2) + 's');
         el.classList.add('rv');
         io.observe(el);
       }));

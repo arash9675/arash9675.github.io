@@ -571,3 +571,31 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .p-main .rules dt { font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); padding-top: 12px; }
 .p-main .rules dd { color: var(--ink-2); }
 .p-main .rules dd b { color: var(--ink); }
+
+/* ---------- Motion pass (Emil Kowalski's rules): one strong ease-out, UI under 300ms, hover motion only on real pointers,
+   press feedback on buttons, pieces move with transform instead of left/top ---------- */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-move: cubic-bezier(.77, 0, .175, 1); }
+.btn, .play-btn, .icon-btn { transition: background-color .16s var(--ease-out), color .16s var(--ease-out), border-color .16s var(--ease-out), transform .16s var(--ease-out); }
+.btn:active, .play-btn:active, .icon-btn:active { transform: scale(.97); }
+.ix-title { transition: color .2s var(--ease-out), transform .25s var(--ease-out); }
+.ix-preview img { transition: opacity .2s var(--ease-out), transform .25s var(--ease-out), filter .2s var(--ease-out); }
+.ix-preview img.swap { filter: blur(2px); }
+.cv-list summary::after { transition: transform .2s var(--ease-out); }
+.case-media img { transition: transform .3s var(--ease-out); }
+.outside-poster { transition: transform .3s var(--ease-out); }
+.hero-id .photo { transition: filter .3s var(--ease-out); }
+.story-shots img { transition: filter .3s var(--ease-out); }
+.ix .ix-row.motif::before { transition: opacity .25s var(--ease-out); }
+/* touch screens keep a hover state after a tap, so hover movement only runs with a mouse or trackpad */
+@media (hover: none), (pointer: coarse) {
+  .case-media:hover img { transform: none; }
+  .outside-poster:hover { transform: rotate(-2.5deg); }
+  .ix-row.on .ix-title { transform: none; }
+}
+/* page entrance: shorter and a smaller rise, so content is readable sooner */
+.anim .rv { transform: translateY(12px); transition: opacity .5s var(--ease-out) var(--d, 0s), transform .5s var(--ease-out) var(--d, 0s); }
+/* chess loop: pieces slide on the GPU */
+.ml-pc { left: 0; top: 0; transform: translate(calc(var(--x) * var(--s)), calc(var(--y) * var(--s)));
+  transition: transform .6s var(--ease-move); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .btn:active, .play-btn:active, .icon-btn:active { transform: none; } .ml-pc { transition: none; } }
+.anim .hero-name span > i { animation-duration: .7s; animation-timing-function: var(--ease-out); }
