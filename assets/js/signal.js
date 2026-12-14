@@ -294,8 +294,13 @@
         const dx = dots[i].x - e.clientX, dy = dots[i].y - e.clientY, dd = dx * dx + dy * dy;
         if (dd < bd) { bd = dd; best = i; }
       }
-      if (best >= 0) {
-        pops.set(best, t);
+      if (best >= 0) pops.set(best, t);
+      // scatter: every formed dot gets a kick away from the click, then springs back home
+      for (let i = 0; i < N; i++) {
+        if (!sh.pts[i] || sh.pts[i][2] === -1) continue;
+        const d = dots[i], dx = d.x - e.clientX, dy = d.y - e.clientY, dd = Math.hypot(dx, dy) || 1;
+        const a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.2, v = (420 + Math.random() * 520) * Math.exp(-dd / 520);
+        d.vx = (d.vx || 0) + Math.cos(a) * v; d.vy = (d.vy || 0) + Math.sin(a) * v;
       }
     });
 
@@ -353,6 +358,15 @@
         let sig = (f > 0.5 && q && (used || !sh.free) ? q[2] === 1 : d.sig) || lit > 0.35;
         let ox = 0, oy = 0, grow = 0, glow = 0;
         if (play && used) {
+          // flow: a slow travelling wave keeps the formed shape breathing
+          ox += Math.sin(t * 1.1 + d.y * 0.018 + d.ph) * 3.2; oy += Math.cos(t * 0.9 + d.x * 0.016 + d.ph) * 3.2;
+          // scatter spring (underdamped, so dots overshoot a little as they settle back)
+          const ddt = dt / 1000;
+          d.sx = d.sx || 0; d.sy = d.sy || 0; d.vx = d.vx || 0; d.vy = d.vy || 0;
+          d.vx += (-d.sx * 38 - d.vx * 5.5) * ddt; d.vy += (-d.sy * 38 - d.vy * 5.5) * ddt;
+          d.sx += d.vx * ddt; d.sy += d.vy * ddt;
+          ox += d.sx; oy += d.sy;
+          const sp = Math.min(1, Math.hypot(d.vx, d.vy) / 600); grow += sp * 1.2; glow += sp * 0.6;
           const px = d.x - ptr.x, py = d.y - ptr.y, pd = Math.hypot(px, py) || 1;
           if (pd < 90) { const u = 1 - pd / 90, push = u * u * 18; ox += px / pd * push; oy += py / pd * push; grow += u * 1.4; glow += u * 0.5; }
           for (const r of ripples) {

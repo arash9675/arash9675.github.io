@@ -697,7 +697,7 @@ CASES = {
     },
     "metaex-lab": {
         "shape": "review",
-        "play": "Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to make a ripple.",
+        "play": "Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to scatter them.",
         "num": '93%',
         "num_note": "agreement with expert coders on closed fields (kappa 0.77) for the best open-weight set-up, on par with GPT (92%) at almost no running cost",
         "did": ["8+ set-ups benchmarked against expert coding of 54 papers and 467 tests",
