@@ -26,6 +26,14 @@
       el.addEventListener('focus', () => set(true)); el.addEventListener('blur', () => set(false));
     });
     if (calm) return;
+    // Hovering a CV line or an Arash IRL entry: nearby loose dots drift to its outline and light up
+    let lure = null, lureA = 0;
+    document.querySelectorAll('.cv-list > li, .outside-item').forEach(el => {
+      const on = () => { lure = el; }, off = () => { if (lure === el) lure = null; };
+      el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
+      el.addEventListener('focusin', on); el.addEventListener('focusout', off);
+    });
+    let lureEl = null, lureR = null;
 
     // Story pictures fade in as their chapter scrolls in (style.css .js-art)
     const arts = document.querySelectorAll('.story-art');
@@ -316,20 +324,33 @@
         rng.selectNodeContents(el);
         for (const lr of rng.getClientRects()) if (lr.width > 2) boxes.push([lr.left - 3, lr.top - 2, lr.right + 3, lr.bottom + 2]);
       }
+      if (lure) lureEl = lure;
+      lureA += ((lure ? 1 : 0) - lureA) * Math.min(1, dt / 220);
+      if (lureEl && lureA > 0.01) { const r = lureEl.getBoundingClientRect(); lureR = [r.left - 14, r.top - 10, r.right + 14, r.bottom + 10]; } else lureR = null;
       const k = 1 - Math.pow(0.001, dt / 1000);  // frame-rate independent easing towards the target
       const baseA = small ? 0.4 : 0.45;  // loose floating dots: visible, but text keeps a paper halo (see style.css)
       for (let i = 0; i < N; i++) {
         const d = dots[i];
         const q = sh ? sh.pts[i] : null, used = q && q[2] !== -1, roam = sh && sh.free && !used ? 1 : 1 - f;
         const jx = Math.sin(t * d.sp + d.ph) * 14 * roam, jy = Math.cos(t * d.sp * 0.8 + d.ph) * 14 * roam;
-        let tx = d.hx * W + jx, ty = d.hy * H + jy;
+        let tx = d.hx * W + jx, ty = d.hy * H + jy, lit = 0;
+        if (lureR && !used) {
+          // nearest point on the entry's outline (dots inside are pushed out to the closest edge)
+          let cx = Math.min(Math.max(tx, lureR[0]), lureR[2]), cy = Math.min(Math.max(ty, lureR[1]), lureR[3]);
+          if (cx === tx && cy === ty) {
+            const e = [tx - lureR[0], lureR[2] - tx, ty - lureR[1], lureR[3] - ty], m = Math.min(...e);
+            if (m === e[0]) cx = lureR[0]; else if (m === e[1]) cx = lureR[2]; else if (m === e[2]) cy = lureR[1]; else cy = lureR[3];
+          }
+          const dd = Math.hypot(cx - tx, cy - ty);
+          if (dd < 240) { const w = (1 - dd / 240) ** 2 * lureA; tx += (cx - tx) * w; ty += (cy - ty) * w; lit = w; }
+        }
         if (used) {
           tx += (b[0] + q[0] * b[2] - tx) * f;
           ty += (b[1] + q[1] * b[3] - ty) * f;
         }
         // once a board is fully formed it is locked to its squares, so it never trails behind while the page scrolls
         if (lock && used) { d.x = tx; d.y = ty; } else { d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; }
-        let sig = f > 0.5 && q && (used || !sh.free) ? q[2] === 1 : d.sig;
+        let sig = (f > 0.5 && q && (used || !sh.free) ? q[2] === 1 : d.sig) || lit > 0.35;
         let ox = 0, oy = 0, grow = 0, glow = 0;
         if (play && used) {
           const px = d.x - ptr.x, py = d.y - ptr.y, pd = Math.hypot(px, py) || 1;
