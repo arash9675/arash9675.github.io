@@ -119,6 +119,16 @@
         const pts = use.concat(rim);
         return { ar: 1, under: true, pts: Array.from({ length: N }, (_, i) => i < pts.length ? pts[i] : [R(), R(), -1]) };
       },
+      world: () => {  // homepage forest card: the whole world in horizontal slices across the page, Brazil and Uganda in signal
+        // equirectangular, 75N to 56S, 150 x 40 cells: '.' sea, 'l' land, 'h' study country (scratchpad worlddots.py)
+        const G = [".......................lllll..lllllllllllll........lllllllllllllll...............................ll.........lllllllllllllllll.lll....ll...............",".......lllllllll....llll..lllllll.lll..llllllll.....llllllllllllll.................lllll...............lllllllllllllllllllllllllllllllllllllll....l...","llll...llllllllllllllllllllllllllllllllll...llllll..lllllllll...................llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll","...ll..lllllllllllllllllllllllllllllll.lll...llll....lllll........ll..........llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",".....lllllllllllllllllllllllllllllll......lllll.l.......l....................llllll.llllllllllllllllllllllllllllllllllllllllllllllllllllllll..lllll...","........llll.......lllllllllllllllllll.....lllllll......................lll...llll.llllllllllllllllllllllllllllllllllllllllllllllllll.......llll......","...................llllllllllllllllllllll.llllllllll...................llll..llllllllllllllllllllllllllllllllllllllllllllllllllllllllll....lll........",".....................lllllllllllllllllllllllllllllll....................lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll...............",".......................llllllllllllllllllllllllll..lll....................lllllllllllllllllllllllllllllllllllllllllllllllllllllllllll.l...............",".......................llllllllllllllllllllllllll.........................lllllllllllll....llll.llllllllllllllllllllllllllllllllllll..ll..............",".......................llllllllllllllllllllll..........................lllll..ll.lllllllllllllll.llllllllllllllllllllllllllllllll....ll...............","........................llllllllllllllllllll...........................llll....lll.ll.llllllllll.lllllllllllllllllllllllllllll.ll..lll................",".........................llllllllllllllllll.............................llllllll.........lllllllllllllllllllllllllllllllllllll...lll..................","..........................llllllllllllllll............................llllllllllllllllllllllllllllllllllllllllllllllllllllllll........................","...........................llllllll.....ll...........................lllllllllllllllllllllllllllllllllllllllllllllllllllllllll........................","............................lllllll.......l.........................lllllllllllllllllllllllllllllll....lllllllllllllllllllllll........................",".........l.....................llll..ll...ll.......................lllllllllllllllllllllllllllllllll....llllllll.lllllllll............................","................................lllllll...l..l......................lllllllllllllllllllllllllllllll......lllll....llllll.....l........................","....................................lllll..........................lllllllllllllllllllllllllllll..........lll......llllll....l........................",".......................................ll...lll.....................lllllllllllllllllllllllllllll.........lll.......lllll...llll......................",".........................................llllllllll..................lllllllllllllllllllllllllll............ll.....ll........lll......................","..........................................lllllllhllll.................ll....llllllllllllllllll...................lllll...lll.........................","..........................................lllhhhhhhhhhh.......................lllllllllhhhllll......................lll.lllll.lll.....................",".........................................lllllhhhhhhhhhhh.....................lllllllllllllll........................ll.llllll....l.l.................",".........................................lllhhhhhhhhhhhhhhhhh...................llllllllllll..........................ll....lll.....llll.lll..........","..........................................llhhhhhhhhhhhhhhhhh...................llllllllllll..............................llllll.....llll....ll.......","..........................................lllllhhhhhhhhhhhhh....................llllllllllll......................................ll..l...............","...........................................llllllhhhhhhhhhh.....................llllllllllll..ll...............................lllll..ll........l.....",".............................................llllllhhhhhhhh.....................lllllllllll..lll.............................lllllllllll..............",".............................................lllllhhhhhhhh......................llllllllll...lll...........................lllllllllllllll.....ll.....",".............................................lllllllhhhh.........................lllllllll...ll...........................lllllllllllllllll...........",".............................................llllllhhhh..........................llllllll.................................llllllllllllllllll..........",".............................................lllllllhh............................llllll...................................llllllllllllllll...........","............................................lllllllll..............................l.......................................ll......lllllll.........l..","............................................llllllll.................................................................................llll..........lll","............................................llll.......................................................................................ll.........lll.","............................................llll................................................................................................lll...","...........................................lllll......................................................................................................","...........................................llll.......................................................................................................","............................................llll......................................................................................................"];
+        const land = [];
+        G.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== '.') land.push([(i + .5) / 150, (j + .5) / 40, ch === 'h' ? 1 : 0]); }));
+        let use = land;
+        if (land.length > N) { const hot = land.filter(p => p[2]), rest = land.filter(p => !p[2]), k = rest.length / (N - hot.length);
+          use = hot.concat(Array.from({ length: N - hot.length }, (_, i) => rest[Math.floor(i * k)])); }
+        return { ar: 131 / 360, pts: Array.from({ length: N }, (_, i) => i < use.length ? use[i] : [R(), R(), -1]) };
+      },
       // Project pages
       board: () => {  // Diplomatic Chess: the floating dots settle into the board under the looping mate (mate-loop.js)
         // each dark square is a small 3 x 3 patch of ordinary-sized dots
@@ -236,9 +246,9 @@
       return [(W - w) / 2, (H - bh) / 2 + 24, w, bh];
     };
 
-    // Fidget mode for sections marked data-play: hover pushes the dots aside, a click flips the nearest dot
+    // Fidget mode for sections marked data-play: hover pushes the dots aside, a click pops the nearest dot and sends a ripple
     // (pop) and sends a water-like ripple through its neighbours.
-    const ptr = { x: -1e4, y: -1e4 }, ripples = [], flips = {}, pops = new Map();
+    const ptr = { x: -1e4, y: -1e4 }, ripples = [], pops = new Map();
     let playSec = null, playF = 0, playBox = null;
     const inBox = (x, y) => playBox && x > playBox[0] - 30 && x < playBox[0] + playBox[2] + 30 && y > playBox[1] - 30 && y < playBox[1] + playBox[3] + 30;
     if (document.querySelector('[data-play]')) document.documentElement.classList.add('js-play');
@@ -248,7 +258,7 @@
       if (!playSec || playF < 0.85 || !inBox(e.clientX, e.clientY) || e.target.closest('a, button, input, select, textarea')) return;
       ripples.push({ x: e.clientX, y: e.clientY, t0: t });
       if (ripples.length > 6) ripples.shift();
-      let best = -1, bd = 26 * 26;  // the dot under the pointer flips and pops
+      let best = -1, bd = 26 * 26;  // the dot under the pointer pops
       const sh = shapes[playSec.dataset.shape];
       for (let i = 0; i < N; i++) {
         if (!sh.pts[i] || sh.pts[i][2] === -1) continue;
@@ -256,8 +266,6 @@
         if (dd < bd) { bd = dd; best = i; }
       }
       if (best >= 0) {
-        const set = flips[playSec.dataset.shape] ||= new Set();
-        set.has(best) ? set.delete(best) : set.add(best);
         pops.set(best, t);
       }
     });
@@ -277,7 +285,6 @@
       playSec = play ? sec : null; playF = f; playBox = play ? b : null;
       if (play) sec.style.cursor = f > 0.85 && inBox(ptr.x, ptr.y) ? 'pointer' : '';
       while (ripples.length && t - ripples[0].t0 > 1.8) ripples.shift();
-      const flipSet = play && flips[sec.dataset.shape];
       const hush = quiet.some(q => { const r = q.getBoundingClientRect(); return r.top < H * 0.5 && r.bottom > H * 0.5; });
       if (hush !== hushed) { hushed = hush; cv.style.opacity = hush ? '0' : ''; }
       // Text on screen: dots that fall on a line of text are drawn much fainter, so the text stays readable.
@@ -304,7 +311,6 @@
         let sig = f > 0.5 && q ? q[2] === 1 : d.sig;
         let ox = 0, oy = 0, grow = 0, glow = 0;
         if (play && used) {
-          if (flipSet && flipSet.has(i)) sig = !sig;
           const px = d.x - ptr.x, py = d.y - ptr.y, pd = Math.hypot(px, py) || 1;
           if (pd < 90) { const u = 1 - pd / 90, push = u * u * 18; ox += px / pd * push; oy += py / pd * push; grow += u * 1.4; glow += u * 0.5; }
           for (const r of ripples) {

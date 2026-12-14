@@ -130,10 +130,10 @@
   <circle class="sa-rim" cx="160" cy="136" r="122"/>
   <path class="sa-lead" d="M87,146 L32,208 H6"/><text class="sa-lbl" x="6" y="202">Brazil</text>
   <path class="sa-lead" d="M253,125 L279,91 H318"/><text class="sa-lbl" x="318" y="86" text-anchor="end">Uganda</text>
-</svg><p class="sa-cap">Forest-map dashboard: Brazil and Uganda</p></div><div class="sa-pair" data-pair="metaex"><svg class="sa-scan" viewBox="0 0 320 240" role="img" aria-label="Animation: a paper is scanned, extracted values with confidence fill a table, an unsure value goes to a person, then the count grows from 1 paper to 54 to about 1,075">
+</svg><p class="sa-cap">Forest-map dashboard: Brazil and Uganda</p></div><div class="sa-pair" data-pair="metaex"><svg class="sa-scan" viewBox="0 0 320 240" role="img" aria-label="Animation: a paper is scanned, extracted values with confidence fill a table, an unsure value goes to a person, then the paper flips away and the next one comes off a tall stack">
   <defs><linearGradient id="sa-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sa-beam0"/><stop offset="1" class="sa-beam1"/></linearGradient></defs>
-  <g class="sa-sheet s2"><path class="sa-paper" d="M8 10 H118 L138 30 V226 H8 Z"/></g>
-  <g class="sa-sheet s1"><path class="sa-paper" d="M8 10 H118 L138 30 V226 H8 Z"/></g>
+  <g class="sa-stack"><path class="sa-paper sa-st" d="M20 22 H130 L150 42 V238 H20 Z"/><path class="sa-paper sa-st" d="M18 20 H128 L148 40 V236 H18 Z"/><path class="sa-paper sa-st" d="M16 18 H126 L146 38 V234 H16 Z"/><path class="sa-paper sa-st" d="M14 16 H124 L144 36 V232 H14 Z"/><path class="sa-paper sa-st" d="M12 14 H122 L142 34 V230 H12 Z"/><path class="sa-paper sa-st" d="M10 12 H120 L140 32 V228 H10 Z"/></g>
+  <g class="sa-doc">
   <path class="sa-paper" d="M8 10 H118 L138 30 V226 H8 Z"/><path class="sa-paper" d="M118 10 V30 H138"/>
   <g class="sa-lines">
     <rect x="20" y="22" width="70" height="5"/><rect x="20" y="34" width="96" height="3"/>
@@ -148,6 +148,7 @@
   <rect class="sa-hl h3" x="18" y="138" width="66" height="11" rx="2"/>
   <rect class="sa-hl h4" x="64" y="180" width="50" height="11" rx="2"/>
   <g class="sa-beamg"><rect x="4" y="-14" width="138" height="14" fill="url(#sa-beam)"/><rect class="sa-hot" x="4" y="-1" width="138" height="2"/></g>
+  </g>
   <g class="sa-tbl">
     <rect class="sa-th" x="154" y="10" width="162" height="24"/>
     <text class="sa-t sa-tw" x="162" y="26">Field</text><text class="sa-t sa-tw" x="238" y="26">Value · conf.</text>
@@ -164,19 +165,8 @@
     <g class="sa-chip c4"><rect x="234" y="130" width="78" height="18" rx="3"/><text x="240" y="143">p = .011 <tspan class="sa-cf">.98</tspan></text></g>
     <text class="sa-t sa-s sa-done" x="154" y="206">✓ 3 accepted · 1 sent to a person</text>
   </g>
-  <g class="sa-db">
-    <rect x="156" y="38" width="158" height="6"/><rect class="sa-dbh" x="156" y="50" width="158" height="6"/><rect x="156" y="62" width="158" height="6"/>
-    <rect x="156" y="74" width="158" height="6"/><rect x="156" y="86" width="158" height="6"/><rect class="sa-dbh" x="156" y="98" width="158" height="6"/>
-    <rect x="156" y="110" width="158" height="6"/><rect x="156" y="122" width="158" height="6"/><rect x="156" y="134" width="158" height="6"/>
-    <rect x="156" y="146" width="158" height="6"/>
-  </g>
-  <g class="sa-count">
-    <text class="sa-k k1" x="154" y="188">1 paper</text><text class="sa-t sa-s sa-k k1" x="154" y="206">1–3 min, on the lab's own server</text>
-    <text class="sa-k k2" x="154" y="188">54 papers</text><text class="sa-t sa-s sa-k k2" x="154" y="206">93% agree with expert coders</text>
-    <text class="sa-k k3" x="154" y="188">≈1,075 papers</text><text class="sa-t sa-s sa-k k3" x="154" y="206">next: 5 venues, about 1–2.5 days</text>
-  </g>
-</svg>
-<p class="sa-cap">Systematic reviews: one paper read and checked, then the whole corpus (example values)</p></div></figure><span class="story-when">Now</span><div>
+ </svg>
+<p class="sa-cap">Systematic reviews: paper after paper read and checked (example values)</p></div></figure><span class="story-when">Now</span><div>
       <h3>From skills to finished products</h3>
       <p>In my two latest projects I combined what each step taught me and took it all the way to something people can use.</p>
       <dl class="courses">
@@ -194,7 +184,7 @@
 
 <section class="work" id="work"><div class="wrap">
   <h2 class="work-h">Projects</h2>
-<article class="case" data-shape="globe">
+<article class="case" data-shape="world">
   <div class="case-text">
     <p class="case-meta">10/2026</p>
     <h3><a href="projects/gras-dashboard.html">Forest-map comparison dashboard</a></h3>
@@ -215,7 +205,7 @@
     <ul class="case-did"><li>8+ set-ups benchmarked against expert coding of 54 papers and 467 tests</li><li>Hypothesis tests extracted with F1 of about 0.70, p-values matching in over 90% of cases</li><li>1 to 3 minutes per paper instead of hours, on the lab&#x27;s own server</li></ul>
     <p class="skills-used"><span>Skills</span> Data science, NLP, Information extraction, LLM evaluation, Benchmarking, Gold-standard dataset, Data annotation / coding scheme, Structured LLM output, Local LLMs, Model comparison, Cohen&#x27;s kappa, F1, precision, recall, Accuracy metrics, Cross-validation, Error analysis, Hypothesis-test extraction, Data pipeline, PDF text processing, Experiment design, Meta-research, Python, Ollama, Qwen, Nemotron, Decision models: JEV, Nimble, pplx, kev, GPT (comparison), JSON Schema, OpenAlex</p>
     <a class="case-link" href="projects/metaex-lab.html">Read the case</a>
-    <p class="dots-hint">Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to flip one.</p>
+    <p class="dots-hint">Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to make a ripple.</p>
   </div>
   <a class="case-media" href="projects/metaex-lab.html" tabindex="-1" aria-hidden="true"><img src="assets/img/metaex/results.svg" alt="Automating systematic reviews with open-weight LLMs" loading="lazy"></a>
 </article>
@@ -273,11 +263,12 @@
 </div></section>
 
 <section class="outside" id="volunteering" data-shape="crowd"><div class="wrap outside-grid">
-  <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
     <h2>Arash IRL</h2>
     <p class="outside-intro">I like helping people solve their problems, and a lot of what I do outside work is voluntary.</p>
     <div class="outside-item">
+      <a class="oi-img" href="projects/tabu-wash.html"><img src="assets/img/laundry/buildings.webp" alt="Tabu Wash on a phone: which machines are free in each building" loading="lazy" style="object-position:top"></a>
+      <div class="oi-text">
       <h3>Network mentor in my student dormitory</h3>
       <p class="outside-org">Bonn, voluntary, since 09/2026</p>
       <p>When a resident's Internet stops working, I'm the person they knock on. I fix their connections and set up
@@ -288,8 +279,11 @@
       four buildings are free, rings when your cycle is done, and lets neighbours report a faulty machine. Residents make fewer
       wasted trips downstairs, and problems reach the people who can fix them.</p>
       <a href="projects/tabu-wash.html">See the app</a>
+      </div>
     </div>
     <div class="outside-item">
+      <a class="oi-img" href="https://ashianeh.de"><img src="assets/img/ashianeh/home.webp" alt="The ashianeh.de home page in English" loading="lazy" style="object-position:left top"></a>
+      <div class="oi-text">
       <h3>Ashianeh, a guide for Iranians in North Rhine-Westphalia</h3>
       <p class="outside-org">Bonn, voluntary, 2026</p>
       <p>Newcomers from Iran keep asking the same questions about residence permits, jobs, housing and paperwork, and the
@@ -298,13 +292,17 @@
       experienced, plus offices, doctors and Iranian businesses across the region with their current status. I host and run it
       myself on my own server.</p>
       <a href="https://ashianeh.de">Visit ashianeh.de</a>
+      </div>
     </div>
     <div class="outside-item">
+      <a class="oi-img" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy" style="object-position:center top"></a>
+      <div class="oi-text">
       <h3>Head of the university's video game society</h3>
       <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
       <p>I led the society's team and we ran the FUM Online Game Jam: 48 hours, more than 140 participants, finalists and sponsors.
-      We also held Unity and game design workshops, and I designed every poster and social media visual myself, including the one on the left.</p>
+      We also held Unity and game design workshops, and I designed every poster and social media visual myself, including this one.</p>
       <a href="projects/poster-design.html">See the posters</a>
+      </div>
     </div>
   </div>
 </div></section>

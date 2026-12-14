@@ -595,7 +595,7 @@ def word_cloud():
             '<span class="wc-s">security and human–AI</span></p>')
 ART_NOW = ('<div class="sa-pair" data-pair="gras">' + story_svg("globe") + '<p class="sa-cap">Forest-map dashboard: Brazil and Uganda</p></div>'
            + '<div class="sa-pair" data-pair="metaex">' + story_svg("scan")
-           + '<p class="sa-cap">Systematic reviews: one paper read and checked, then the whole corpus (example values)</p></div>')
+           + '<p class="sa-cap">Systematic reviews: paper after paper read and checked (example values)</p></div>')
 ART_GAMES, ART_STUDY, ART_BI = story_svg("games"), word_cloud(), story_svg("bi")
 
 JOB_SKILLS = {
@@ -689,7 +689,7 @@ def foot():
 PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
 CASES = {
     "gras-dashboard": {
-        "shape": "globe",
+        "shape": "world",
         "num": '89.8% <small>vs</small> 37.5%',
         "num_note": "tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020",
         "did": ["Earth Engine to PostGIS pipeline on a 10 m grid", "Bootstrap intervals and k-means clusters per region",
@@ -697,7 +697,7 @@ CASES = {
     },
     "metaex-lab": {
         "shape": "review",
-        "play": "Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to flip one.",
+        "play": "Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to make a ripple.",
         "num": '93%',
         "num_note": "agreement with expert coders on closed fields (kappa 0.77) for the best open-weight set-up, on par with GPT (92%) at almost no running cost",
         "did": ["8+ set-ups benchmarked against expert coding of 54 papers and 467 tests",
@@ -899,11 +899,12 @@ def index_page():
 </div></section>
 
 <section class="outside" id="volunteering" data-shape="crowd"><div class="wrap outside-grid">
-  <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
     <h2>Arash IRL</h2>
     <p class="outside-intro">I like helping people solve their problems, and a lot of what I do outside work is voluntary.</p>
     <div class="outside-item">
+      <a class="oi-img" href="projects/tabu-wash.html"><img src="assets/img/laundry/buildings.webp" alt="Tabu Wash on a phone: which machines are free in each building" loading="lazy" style="object-position:top"></a>
+      <div class="oi-text">
       <h3>Network mentor in my student dormitory</h3>
       <p class="outside-org">Bonn, voluntary, since 09/2026</p>
       <p>When a resident's Internet stops working, I'm the person they knock on. I fix their connections and set up
@@ -914,8 +915,11 @@ def index_page():
       four buildings are free, rings when your cycle is done, and lets neighbours report a faulty machine. Residents make fewer
       wasted trips downstairs, and problems reach the people who can fix them.</p>
       <a href="projects/tabu-wash.html">See the app</a>
+      </div>
     </div>
     <div class="outside-item">
+      <a class="oi-img" href="https://ashianeh.de"><img src="assets/img/ashianeh/home.webp" alt="The ashianeh.de home page in English" loading="lazy" style="object-position:left top"></a>
+      <div class="oi-text">
       <h3>Ashianeh, a guide for Iranians in North Rhine-Westphalia</h3>
       <p class="outside-org">Bonn, voluntary, 2026</p>
       <p>Newcomers from Iran keep asking the same questions about residence permits, jobs, housing and paperwork, and the
@@ -924,13 +928,17 @@ def index_page():
       experienced, plus offices, doctors and Iranian businesses across the region with their current status. I host and run it
       myself on my own server.</p>
       <a href="https://ashianeh.de">Visit ashianeh.de</a>
+      </div>
     </div>
     <div class="outside-item">
+      <a class="oi-img" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy" style="object-position:center top"></a>
+      <div class="oi-text">
       <h3>Head of the university's video game society</h3>
       <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
       <p>I led the society's team and we ran the FUM Online Game Jam: 48 hours, more than 140 participants, finalists and sponsors.
-      We also held Unity and game design workshops, and I designed every poster and social media visual myself, including the one on the left.</p>
+      We also held Unity and game design workshops, and I designed every poster and social media visual myself, including this one.</p>
       <a href="projects/poster-design.html">See the posters</a>
+      </div>
     </div>
   </div>
 </div></section>

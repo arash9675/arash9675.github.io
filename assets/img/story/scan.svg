@@ -1,7 +1,7 @@
-<svg class="sa-scan" viewBox="0 0 320 240" role="img" aria-label="Animation: a paper is scanned, extracted values with confidence fill a table, an unsure value goes to a person, then the count grows from 1 paper to 54 to about 1,075">
+<svg class="sa-scan" viewBox="0 0 320 240" role="img" aria-label="Animation: a paper is scanned, extracted values with confidence fill a table, an unsure value goes to a person, then the paper flips away and the next one comes off a tall stack">
   <defs><linearGradient id="sa-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sa-beam0"/><stop offset="1" class="sa-beam1"/></linearGradient></defs>
-  <g class="sa-sheet s2"><path class="sa-paper" d="M8 10 H118 L138 30 V226 H8 Z"/></g>
-  <g class="sa-sheet s1"><path class="sa-paper" d="M8 10 H118 L138 30 V226 H8 Z"/></g>
+  <g class="sa-stack"><path class="sa-paper sa-st" d="M20 22 H130 L150 42 V238 H20 Z"/><path class="sa-paper sa-st" d="M18 20 H128 L148 40 V236 H18 Z"/><path class="sa-paper sa-st" d="M16 18 H126 L146 38 V234 H16 Z"/><path class="sa-paper sa-st" d="M14 16 H124 L144 36 V232 H14 Z"/><path class="sa-paper sa-st" d="M12 14 H122 L142 34 V230 H12 Z"/><path class="sa-paper sa-st" d="M10 12 H120 L140 32 V228 H10 Z"/></g>
+  <g class="sa-doc">
   <path class="sa-paper" d="M8 10 H118 L138 30 V226 H8 Z"/><path class="sa-paper" d="M118 10 V30 H138"/>
   <g class="sa-lines">
     <rect x="20" y="22" width="70" height="5"/><rect x="20" y="34" width="96" height="3"/>
@@ -16,6 +16,7 @@
   <rect class="sa-hl h3" x="18" y="138" width="66" height="11" rx="2"/>
   <rect class="sa-hl h4" x="64" y="180" width="50" height="11" rx="2"/>
   <g class="sa-beamg"><rect x="4" y="-14" width="138" height="14" fill="url(#sa-beam)"/><rect class="sa-hot" x="4" y="-1" width="138" height="2"/></g>
+  </g>
   <g class="sa-tbl">
     <rect class="sa-th" x="154" y="10" width="162" height="24"/>
     <text class="sa-t sa-tw" x="162" y="26">Field</text><text class="sa-t sa-tw" x="238" y="26">Value · conf.</text>
@@ -32,15 +33,4 @@
     <g class="sa-chip c4"><rect x="234" y="130" width="78" height="18" rx="3"/><text x="240" y="143">p = .011 <tspan class="sa-cf">.98</tspan></text></g>
     <text class="sa-t sa-s sa-done" x="154" y="206">✓ 3 accepted · 1 sent to a person</text>
   </g>
-  <g class="sa-db">
-    <rect x="156" y="38" width="158" height="6"/><rect class="sa-dbh" x="156" y="50" width="158" height="6"/><rect x="156" y="62" width="158" height="6"/>
-    <rect x="156" y="74" width="158" height="6"/><rect x="156" y="86" width="158" height="6"/><rect class="sa-dbh" x="156" y="98" width="158" height="6"/>
-    <rect x="156" y="110" width="158" height="6"/><rect x="156" y="122" width="158" height="6"/><rect x="156" y="134" width="158" height="6"/>
-    <rect x="156" y="146" width="158" height="6"/>
-  </g>
-  <g class="sa-count">
-    <text class="sa-k k1" x="154" y="188">1 paper</text><text class="sa-t sa-s sa-k k1" x="154" y="206">1–3 min, on the lab's own server</text>
-    <text class="sa-k k2" x="154" y="188">54 papers</text><text class="sa-t sa-s sa-k k2" x="154" y="206">93% agree with expert coders</text>
-    <text class="sa-k k3" x="154" y="188">≈1,075 papers</text><text class="sa-t sa-s sa-k k3" x="154" y="206">next: 5 venues, about 1–2.5 days</text>
-  </g>
-</svg>
+ </svg>
