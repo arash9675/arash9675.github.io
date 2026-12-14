@@ -943,7 +943,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="cv" id="cv" data-shape="histogram"><div class="wrap cv-grid">
+<section class="cv" id="cv" data-shape="timeline"><div class="wrap cv-grid">
   <div>
     <h2>CV</h2>
     <p class="muted">Open a line for the details.</p>

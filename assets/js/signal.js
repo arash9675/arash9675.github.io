@@ -129,6 +129,22 @@
           use = hot.concat(Array.from({ length: N - hot.length }, (_, i) => rest[Math.floor(i * k)])); }
         return { ar: 131 / 360, pts: Array.from({ length: N }, (_, i) => i < use.length ? use[i] : [R(), R(), -1]) };
       },
+      timeline: () => {  // CV: one dotted bar per job or degree, placed by its dates; what is still running is in signal
+        const now = new Date(), yNow = now.getFullYear() + now.getMonth() / 12;
+        const when = t => { const m = t.match(/(\d{2}\/)?(\d{4})/); return m ? +m[2] + (m[1] ? (parseInt(m[1]) - 1) / 12 : 0) : null; };
+        const rows = [...document.querySelectorAll('.cv-list > li')].map(li => {
+          const tx = (li.querySelector('.cv-when') || {}).textContent || '', [a, b] = tx.split('–');
+          const s0 = when(a || ''), open = /present|expected/i.test(b || ''), e0 = open ? yNow : when(b || '') ?? s0;
+          return s0 ? [s0, Math.max(e0, s0 + 0.25), open, li.classList.contains('cv-edu')] : null;
+        }).filter(Boolean);
+        if (!rows.length) return { ar: 0.5, free: true, pts: Array.from({ length: N }, () => [R(), R(), -1]) };
+        const y0 = Math.floor(Math.min(...rows.map(r => r[0]))), y1 = Math.ceil(yNow + 0.5), X = y => (y - y0) / (y1 - y0);
+        const L = rows.length + 1, pts = [];
+        rows.forEach((r, j) => { for (let x = X(r[0]); x <= X(r[1]); x += 0.006) pts.push([x, j / L, r[2] ? 1 : 0]); });
+        for (let x = 0; x <= 1; x += 0.012) pts.push([x, 1, 0]);                        // the time axis
+        for (let y = y0; y <= y1; y++) for (let k = 1; k <= 3; k++) pts.push([X(y), 1 - k * 0.025, 0]);  // a tick per year
+        return { ar: 0.5, free: true, side: true, pts: Array.from({ length: N }, (_, i) => i < pts.length ? pts[i] : [R(), R(), -1]) };
+      },
       // Project pages
       board: () => {  // Diplomatic Chess: the floating dots settle into the board under the looping mate (mate-loop.js)
         // each dark square is a small 3 x 3 patch of ordinary-sized dots
@@ -232,6 +248,11 @@
         w = Math.min(w, h / sh.ar);
         return [x1 - w, y0 + (y1 - y0 - h) / 2, w, h];
       }
+      if (sh.side && !small) {
+        const col = s.querySelector('.cv-grid > div'), r = col.getBoundingClientRect(), sr = s.getBoundingClientRect();
+        const y0 = Math.max(r.bottom + 40, sr.top + 220), w = r.width, h = Math.min(w * sh.ar, sr.bottom - y0 - 40);
+        if (h > 80) return [r.left, y0, w, h];
+      }
       // The globe is a picture, not a texture: on wide screens it sits whole in the free space under the screenshot.
       const md = sh.under && !small && s.querySelector('.case-media');
       if (md) {
@@ -299,16 +320,16 @@
       const baseA = small ? 0.4 : 0.45;  // loose floating dots: visible, but text keeps a paper halo (see style.css)
       for (let i = 0; i < N; i++) {
         const d = dots[i];
-        const jx = Math.sin(t * d.sp + d.ph) * 14 * (1 - f), jy = Math.cos(t * d.sp * 0.8 + d.ph) * 14 * (1 - f);
+        const q = sh ? sh.pts[i] : null, used = q && q[2] !== -1, roam = sh && sh.free && !used ? 1 : 1 - f;
+        const jx = Math.sin(t * d.sp + d.ph) * 14 * roam, jy = Math.cos(t * d.sp * 0.8 + d.ph) * 14 * roam;
         let tx = d.hx * W + jx, ty = d.hy * H + jy;
-        const q = sh ? sh.pts[i] : null, used = q && q[2] !== -1;
         if (used) {
           tx += (b[0] + q[0] * b[2] - tx) * f;
           ty += (b[1] + q[1] * b[3] - ty) * f;
         }
         // once a board is fully formed it is locked to its squares, so it never trails behind while the page scrolls
         if (lock && used) { d.x = tx; d.y = ty; } else { d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; }
-        let sig = f > 0.5 && q ? q[2] === 1 : d.sig;
+        let sig = f > 0.5 && q && (used || !sh.free) ? q[2] === 1 : d.sig;
         let ox = 0, oy = 0, grow = 0, glow = 0;
         if (play && used) {
           const px = d.x - ptr.x, py = d.y - ptr.y, pd = Math.hypot(px, py) || 1;
@@ -322,7 +343,7 @@
           if (p0 !== undefined) { const a = t - p0; if (a > 0.9) pops.delete(i); else { grow += 7 * Math.exp(-a * 6) * (1 + Math.sin(a * 28) * 0.25); glow += 1 - a; } }
           ox *= f; oy *= f; grow *= f; glow = Math.min(1, glow * f);
         }
-        let fade = q && !used ? 1 - 0.8 * f : 1;
+        let fade = q && !used && !sh.free ? 1 - 0.8 * f : 1;
         for (const bx of boxes) if (d.x > bx[0] && d.x < bx[2] && d.y > bx[1] && d.y < bx[3]) { fade *= 0.15; break; }
         // Floating dots and formed patterns both stand out from the page; formed ones a bit more.
         const on = used ? f : 0, big = used && sh.sz && !('top' in sec.dataset);
