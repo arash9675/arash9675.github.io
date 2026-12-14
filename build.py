@@ -890,7 +890,7 @@ def index_page():
   <h2 class="work-h">Projects</h2>
 {chr(10).join(case(p) for p in cases)}
   <h2 class="ix-h" id="projects">Everything else</h2>
-  <div class="ix-wrap" data-shape="forecast">
+  <div class="ix-wrap" data-shape="noise">
   <ul class="ix">
 {chr(10).join(index_row(p) for p in rest)}
   </ul>
@@ -898,7 +898,7 @@ def index_page():
   </div>
 </div></section>
 
-<section class="outside" id="volunteering" data-shape="crowd"><div class="wrap outside-grid">
+<section class="outside" id="volunteering" data-shape="noise"><div class="wrap outside-grid">
   <div>
     <h2>Arash IRL</h2>
     <p class="outside-intro">I like helping people solve their problems, and a lot of what I do outside work is voluntary.</p>

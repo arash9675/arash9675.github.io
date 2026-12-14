@@ -674,15 +674,15 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .sa-db rect { fill: var(--rule); } .sa-db .sa-dbh { fill: var(--signal); opacity: .6; }
 .sa-k { font: 700 19px/1 var(--display, system-ui), sans-serif; fill: var(--signal); letter-spacing: -.02em; }
 .sa-k.sa-t { font: 500 10.5px/1 var(--sans, system-ui), sans-serif; fill: var(--ink-2); letter-spacing: 0; }
-.sa-scan * { animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.2,.8,.2,1); animation-play-state: paused; }
+.sa-scan * { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.2,.8,.2,1); animation-play-state: paused; }
 .story-art.in .sa-scan * { animation-play-state: running; }
 .sa-beamg { animation-name: sa-beam; animation-timing-function: linear; }
 @keyframes sa-beam { 0%, 4% { transform: translateY(10px); opacity: 0; } 5% { opacity: 1; } 36% { transform: translateY(228px); opacity: 1; } 40%, 100% { transform: translateY(228px); opacity: 0; } }
 .h1 { animation-name: sa-hl1; } .h2 { animation-name: sa-hl2; } .h3 { animation-name: sa-hl3; } .h4 { animation-name: sa-hl4; }
-@keyframes sa-hl1 { 0%, 5% { opacity: 0; } 6.5%, 57% { opacity: .35; } 60%, 100% { opacity: 0; } }
-@keyframes sa-hl2 { 0%, 14% { opacity: 0; } 15.5%, 57% { opacity: .35; } 60%, 100% { opacity: 0; } }
-@keyframes sa-hl3 { 0%, 21% { opacity: 0; } 22.5%, 57% { opacity: .35; } 60%, 100% { opacity: 0; } }
-@keyframes sa-hl4 { 0%, 28% { opacity: 0; } 29.5%, 57% { opacity: .35; } 60%, 100% { opacity: 0; } }
+@keyframes sa-hl1 { 0%, 5% { opacity: 0; } 6.5%, 72% { opacity: .35; } 74%, 100% { opacity: 0; } }
+@keyframes sa-hl2 { 0%, 14% { opacity: 0; } 15.5%, 72% { opacity: .35; } 74%, 100% { opacity: 0; } }
+@keyframes sa-hl3 { 0%, 21% { opacity: 0; } 22.5%, 72% { opacity: .35; } 74%, 100% { opacity: 0; } }
+@keyframes sa-hl4 { 0%, 28% { opacity: 0; } 29.5%, 72% { opacity: .35; } 74%, 100% { opacity: 0; } }
 .c1 { animation-name: sa-c1; } .c2 { animation-name: sa-c2; } .c3 { animation-name: sa-c3; } .c4 { animation-name: sa-c4; }
 @keyframes sa-c1 { 0%, 7% { opacity: 0; transform: translate(-216px, 2px); } 8% { opacity: 1; transform: translate(-216px, 2px); } 13%, 100% { opacity: 1; transform: none; } }
 @keyframes sa-c2 { 0%, 16% { opacity: 0; transform: translate(-176px, -70px); } 17% { opacity: 1; transform: translate(-176px, -70px); } 23%, 100% { opacity: 1; transform: none; } }
@@ -691,12 +691,12 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .sa-wait { animation-name: sa-wait; } @keyframes sa-wait { 0%, 21% { opacity: 0; } 23%, 100% { opacity: 1; } }
 .sa-tray { animation-name: sa-tray; } @keyframes sa-tray { 0%, 14% { opacity: 0; } 16%, 100% { opacity: 1; } }
 .sa-done { animation-name: sa-done; fill: var(--signal); font-weight: 600; } @keyframes sa-done { 0%, 38% { opacity: 0; } 41%, 100% { opacity: 1; } }
-.sa-phase1 { animation-name: sa-p1; } @keyframes sa-p1 { 0%, 64% { opacity: 1; } 72%, 100% { opacity: 0; } }
+.sa-phase1 { animation-name: sa-p1; } @keyframes sa-p1 { 0%, 70% { opacity: 1; } 76%, 100% { opacity: 0; } }
 /* a tall stack waits behind; the scanned paper comes off it, then flips away for the next one */
 .sa-st { stroke: var(--ink-3); }
 .sa-doc { transform-box: fill-box; transform-origin: 30% 100%; animation-name: sa-doc; }
-@keyframes sa-doc { 0% { transform: translate(12px, 12px); opacity: 1; } 5%, 62% { transform: none; opacity: 1; }
-  74% { transform: translate(-30px, -14px) rotate(-14deg); opacity: 0; } 100% { transform: translate(12px, 12px); opacity: 0; } }
+@keyframes sa-doc { 0%, 68% { transform: none; opacity: 1; } 78% { transform: translate(-30px, -14px) rotate(-14deg); opacity: 0; }
+  79% { transform: translate(12px, 12px); opacity: 0; } 81% { transform: translate(12px, 12px); opacity: 1; } 87%, 100% { transform: none; opacity: 1; } }
 /* no motion wanted: show the finished table with the unsure value in review, no beam, no phase 2 */
 @media (prefers-reduced-motion: reduce) {
   .sa-scan * { animation: none !important; } .sa-beamg { display: none; } .sa-hl { opacity: .35; }
