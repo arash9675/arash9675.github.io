@@ -20,6 +20,14 @@
     onScroll();
     if (calm) return;
 
+    // Story pictures fade in as their chapter scrolls in (style.css .js-art)
+    const arts = document.querySelectorAll('.story-art');
+    if (arts.length && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-art');
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '0px 0px -12% 0px' });
+      arts.forEach(a => io.observe(a));
+    }
+
     // Dot field
     const sections = [...document.querySelectorAll('[data-shape]')];
     // text the dots should stay out of (inline-level boxes, so each line of text gets its own rectangle)
@@ -31,6 +39,8 @@
     cv.className = 'noise-field'; cv.setAttribute('aria-hidden', 'true');
     document.body.prepend(cv);
     const ctx = cv.getContext('2d');
+    const quiet = [...document.querySelectorAll('[data-nodots]')]; let hushed = false;
+    cv.style.transition = 'opacity .45s ease';
     const small = matchMedia('(max-width: 760px)').matches;
     const N = small ? 700 : 1600;
     const dots = Array.from({ length: N }, (_, i) => ({
@@ -207,6 +217,8 @@
       const b = sh ? box(sec, sh) : null;
       const lock = !!(sec && sec.querySelector('.ml-board')) && f > 0.97;
       ctx.clearRect(0, 0, W, H);
+      const hush = quiet.some(q => { const r = q.getBoundingClientRect(); return r.top < H * 0.5 && r.bottom > H * 0.5; });
+      if (hush !== hushed) { hushed = hush; cv.style.opacity = hush ? '0' : ''; }
       // Text on screen: dots that fall on a line of text are drawn much fainter, so the text stays readable.
       const boxes = [];
       for (const el of textEls) {

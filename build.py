@@ -135,45 +135,43 @@ those polygons, where the two disagree, and what each one can safely be used for
     {
         "slug": "metaex-lab",
         "start": "2026-10",
-        "title": "LLM-assisted meta-research extraction",
+        "title": "Automating systematic reviews with open-weight LLMs",
         "kicker": "LLM pipeline · Evaluation · Usable security",
         "tags": "ai data",
         "featured_second": True,
         "year": "10/2026 – 02/2027",
-        "summary": "metaex, a pipeline that uses LLMs to extract study metadata (sample sizes, methods, participants, "
-                   "hypothesis tests) from usable-security papers, so meta-research that was coded by hand can scale "
-                   "to thousands of papers.",
+        "summary": "metaex, a pipeline that reads usable-security papers and records how each study was done (design, "
+                   "methods, sample and every hypothesis test), so systematic reviews that took months of hand coding "
+                   "take minutes per paper.",
         "cover": "assets/img/metaex/results.svg",
         "badge": "Ongoing",
-        "facts": [("Context", "Lab, University of Bonn"), ("Role", "Researcher / developer"),
-                  ("Best local", "90% closed · F1 0.66"), ("Gold", "54 papers, 467 tests")],
-        "stack": ["Python", "Ollama", "Qwen 27B", "Decision models: Jev (TypeSafe API), nimble-v3, kev, pplx-decider", "JSON Schema", "Bootstrap CIs", "OpenAlex", "LaTeX"],
+        "facts": [("Context", "Usable Security Lab (BeSec), University of Bonn"), ("Role", "Research assistant"),
+                  ("Best open-weight", "93% closed · kappa 0.77"), ("Gold", "54 papers, 467 tests")],
+        "stack": ["Python", "Ollama", "Qwen", "Nemotron", "Decision models: JEV, Nimble, pplx, kev", "GPT (comparison)", "JSON Schema", "OpenAlex"],
         "repo": None,
-        "role": "Researcher and developer in a university lab. I built the extraction toolkit, designed the benchmark, "
-                "ran the model comparisons and wrote the lab reports.",
+        "role": "Research assistant at the Usable Security Lab (BeSec), University of Bonn. I built the extraction "
+                "pipeline, the benchmark and the corpus pipeline, and ran the model comparisons.",
         "body": """
 <h2>The problem</h2>
-<p>Meta-research in usable security depends on papers coded by hand: how many participants, which study method,
-which statistical tests. That is slow, hard to repeat for new venues and years, and coders disagree with each other.
-metaex lets models do the first pass and measures how far their answers can be trusted.</p>
+<p>Science depends on systematic reviews and meta-analyses: studies that read hundreds of papers and record how each one
+was done, from methods and participants to statistical tests and results. Today researchers do this coding by hand. It
+takes months, so reviews are rare and go out of date quickly. In usable security alone, the top five venues published
+over 10,000 papers between 2022 and 2026.</p>
 
-<h2>Research questions</h2>
+<h2>What I built</h2>
 <ul>
-  <li><b>Accuracy:</b> how well do the models fill in the coding scheme, compared with the human coding of Ortloff et al.?</li>
-  <li><b>Calibration:</b> are the confidence scores honest enough that low-confidence answers can be handed to a person?</li>
-  <li><b>Transfer:</b> does the pipeline still work on papers from a psychology and a medicine journal, which are written differently?</li>
+  <li><b>metaex</b>, a Python pipeline that reads a full paper and fills a structured schema based on Ortloff et al.
+      (SOUPS 2023). It records study design, data-collection methods, sample, and every hypothesis test with its
+      statistic, N and p-value.</li>
+  <li>A <b>benchmark</b> that scores 8+ set-ups against Ortloff's expert annotations of 54 papers and 467 tests. The
+      set-ups cover open-weight LLMs (Qwen, Nemotron), decision models (JEV, Nimble, pplx, kev), hybrids and GPT. It
+      reports accuracy, Cohen's kappa, test-level F1, speed and cost.</li>
+  <li><b>Hybrid and routing designs.</b> Fast decision models answer the closed questions, and an LLM extracts the open
+      fields and the tests. All of it runs on the lab's own server, so papers never leave the university.</li>
+  <li>A <b>corpus pipeline</b> that counted and filtered the five venues (about 1,075 suitable papers) and collected
+      the PDFs.</li>
 </ul>
 
-<h2>Data</h2>
-<ul>
-  <li><b>Gold standard:</b> Ortloff et al.'s manual coding of 54 security and privacy papers (SOUPS 2023):
-      64 studies and 467 hypothesis tests.</li>
-  <li><b>Annotation form:</b> Ortloff et al.'s PowerDB structure with 38 fields: 29 closed fields (yes/no and multiple
-      choice, such as research type, data collection methods and which test families are used), 7 open fields (such as
-      title, year and sample size), the list of studies, and every hypothesis test with its statistic, N and p.</li>
-  <li><b>Corpus for the full run:</b> about 12,700 papers from 2022–2026: CHI, USENIX Security, ACM CCS, IEEE S&amp;P and
-      SOUPS, plus a psychology and a medicine journal. Open-access PDFs come through OpenAlex.</li>
-</ul>
 
 <h2>Two kinds of model, four ways to combine them</h2>
 <ul>
@@ -203,129 +201,49 @@ metaex lets models do the first pass and measures how far their answers can be t
 </table></div>
 <p>The local models run on the lab's Mac Studio (M3 Ultra, 512 GB unified memory) under Ollama, one request at a time.
 Two more decision models were excluded because their 4k and 16k windows could not hold a whole paper, and the 120B-class
-LLMs were left out to keep run times manageable. 24 set-ups in total.</p>
+LLMs were left out to keep run times manageable.</p>
 
-<h2>Staged evaluation</h2>
-<p>Prompts stay frozen during a run, so set-ups remain comparable. <b>Stage 1</b> runs every set-up on one paper as a
-functional check and timing basis. <b>Stage 2</b> runs 20 papers, which sets the routing of the routed hybrid and gives
-confidence intervals. <b>Stage 3</b> runs all 54 papers. Routing was also re-chosen on held-out papers with
-cross-validation, so its gain is not measured on the papers it was tuned on.</p>
-
-<h2>Results on all 54 papers</h2>
-<p>Closed: agreement with the human coding on the 26 scored closed fields, with 95% confidence intervals. Open: mean span
-score. Auto-accept: share of closed answers with confidence of at least 0.95, which need no review.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Set-up</th><th>Closed</th><th>κ</th><th>Open</th><th>Test F1</th><th>Auto-accept</th><th>s/paper</th></tr></thead>
-  <tbody>
-    <tr><td>Decision only, nimble-v3</td><td>90% [88, 92]</td><td>.71</td><td>.80</td><td>.45</td><td>83%</td><td>57</td></tr>
-    <tr><td>Decision only, Jev (hosted, closed fields)</td><td>88% [85, 90]</td><td>.71</td><td></td><td></td><td>1%</td><td>0.6</td></tr>
-    <tr><td>LLM only, Qwen 27B</td><td>90% [88, 92]</td><td>.76</td><td>.91</td><td>.69</td><td>60%</td><td>219</td></tr>
-    <tr><td>LLM only, Nemotron 30B</td><td>84% [82, 86]</td><td>.59</td><td>.90</td><td>.27</td><td>0%</td><td>26</td></tr>
-    <tr><td><b>Hybrid nimble-v3 + Qwen (recommended)</b></td><td><b>90% [88, 92]</b></td><td><b>.70</b></td><td><b>.91</b></td><td><b>.66</b></td><td><b>80%</b></td><td><b>180</b></td></tr>
-    <tr><td>Hybrid Jev + Qwen</td><td>87% [85, 90]</td><td>.71</td><td>.91</td><td>.66</td><td>1%</td><td>161</td></tr>
-    <tr><td>Hybrid nimble-v3 + Nemotron (fast)</td><td>90% [88, 92]</td><td>.70</td><td>.88</td><td>.27</td><td>80%</td><td>44</td></tr>
-    <tr><td>Routed hybrid pplx-decider + Qwen</td><td>91% [90, 93]</td><td>.76</td><td>.91</td><td>.68</td><td>67%</td><td>242</td></tr>
-  </tbody>
-</table></div>
+<h2>Results</h2>
 <ul>
-  <li><b>Closed fields are close across set-ups (84–91%).</b> The small local nimble-v3 matches Qwen and beats Jev, and it
-      is the only well-calibrated model: 80–83% of its answers can be accepted without review, against 1% for Jev.</li>
-  <li><b>Open fields and tests need an LLM.</b> Every set-up with Qwen scores 0.91 on open fields, against about 0.80 when a
-      decision model picks from candidates. Qwen finds tests best (F1 0.66–0.69); Nemotron is 8× faster but finds only about
-      one test in five.</li>
-  <li><b>Routing adds little.</b> In-sample it gains 1–2 points; chosen on held-out papers the gain is 0–0.7 points, and auto-accept drops.</li>
-  <li><b>Recommendation:</b> nimble-v3 + Qwen. 90% on closed fields, 0.91 on open fields, test F1 0.66, 80% of closed answers
-      auto-accepted, 3 minutes per paper, fully local and free.</li>
+  <li><b>93% agreement with expert coders</b> on closed fields (kappa 0.77) for the best open-weight hybrid. That is on
+      par with GPT (92%), at almost no running cost.</li>
+  <li>Hypothesis tests extracted with an <b>F1 of about 0.70</b>, with p-values matching in over 90% of cases.</li>
+  <li>About <b>1 to 3 minutes per paper</b> instead of hours of manual work.</li>
+  <li>Error analysis showed that most remaining "errors" come from coding rules the original authors never wrote down,
+      not from reading mistakes. Making those rules explicit raised some fields from 37% to 83% accuracy.</li>
 </ul>
 
-<h2>Stage 1: every set-up on one paper</h2>
-<p>One paper (Acar et al., IEEE S&amp;P 2017): 25 scored closed fields, 7 coded hypothesis tests, about 23,700 tokens of text.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Set-up</th><th>Closed</th><th>Open</th><th>Tests TP/FP/FN</th><th>Test F1</th><th>Seconds</th></tr></thead>
-  <tbody>
-    <tr><td>Decision only, pplx-decider 27B</td><td>23/25</td><td>0.80</td><td>6/48/1</td><td>0.20</td><td>236</td></tr>
-    <tr><td>Decision only, nimble-v3</td><td>22/25</td><td>0.80</td><td>6/47/1</td><td>0.20</td><td>99</td></tr>
-    <tr><td>Decision only, kev 27B</td><td>22/25</td><td>0.80</td><td>6/49/1</td><td>0.19</td><td>212</td></tr>
-    <tr><td>Decision only, kev 4B</td><td>20/25</td><td>0.80</td><td>4/76/3</td><td>0.09</td><td>71</td></tr>
-    <tr><td>Decision only, Jev (hosted, closed fields)</td><td>20/25</td><td></td><td></td><td></td><td>1</td></tr>
-    <tr><td>Decision only, Jev (hosted, span mode)</td><td>20/25</td><td>0.80</td><td>6/48/1</td><td>0.20</td><td>4</td></tr>
-    <tr><td>LLM only, Qwen 27B</td><td>20/25</td><td>1.00</td><td>7/0/0</td><td>1.00</td><td>234</td></tr>
-    <tr><td>LLM only, Nemotron 30B</td><td>21/25</td><td>1.00</td><td>0/1/7</td><td>0.00</td><td>29</td></tr>
-    <tr><td><b>Hybrid pplx-decider + Qwen</b></td><td><b>23/25</b></td><td><b>1.00</b></td><td><b>6/0/1</b></td><td><b>0.92</b></td><td><b>248</b></td></tr>
-    <tr><td>Hybrid kev 27B + Qwen</td><td>21/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>232</td></tr>
-    <tr><td>Hybrid nimble-v3 + Qwen</td><td>22/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>179</td></tr>
-    <tr><td>Hybrid kev 4B + Qwen</td><td>21/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>194</td></tr>
-    <tr><td>Hybrid Jev + Qwen</td><td>20/25</td><td>1.00</td><td>6/0/1</td><td>0.92</td><td>167</td></tr>
-  </tbody>
-</table></div>
-<ul>
-  <li><b>Best candidate:</b> the pplx-decider + Qwen hybrid, with the best closed score, precise tests, about 4 minutes
-      per paper and no API cost. Jev + Qwen gives the same tests in under 3 minutes for about $0.001 per paper.</li>
-  <li><b>Decision models alone</b> get the simple open fields right without any chance of hallucinating, but accept
-      47–76 passages that are not tests, so their test precision is about 0.1.</li>
-  <li><b>Nemotron</b> is the fastest model (29 s) but found no test at all.</li>
-  <li>One paper cannot rank models: one closed field is 4 points. That is what the 20- and 54-paper runs are for.</li>
-</ul>
 
-<h2>Error analysis</h2>
-<p>Decision models give probabilities, never reasons, so I built an occlusion probe: cut the paper into 73 windows,
-ask each window alone, refine to about 400-character passages, then remove the triggering passages and ask again.
-On the five closed fields Jev got wrong this took 145 requests for about $0.008.</p>
-<ul>
-  <li>Three were model errors: the related-work section and quotes included for colour pushed research type and
-      qualitative analysis the wrong way, and recording a remote task was read as observation.</li>
-  <li>Two were definition mismatches in the schema, not the model: 13 and 14 of 15 set-ups disagreed with the gold on
-      logging and artefact analysis because my field definitions are broader than the original codebook.</li>
-  <li>Taking the maximum over paper parts favours yes when one half says no.</li>
-</ul>
+<h2>Progress: where we started, where we are, what comes next</h2>
+<ol class="prog">
+  <li><span class="prog-when">Starting point</span><b class="prog-num">hours</b>
+    <p>Experts code every paper by hand. Ortloff et al.'s coding of 54 papers and 467 tests is the gold standard we measure against.</p></li>
+  <li><span class="prog-when">First benchmark, 54 papers</span><b class="prog-num">90%</b>
+    <p>Best fully local hybrid (nimble-v3 + Qwen): 90% agreement on closed fields, kappa 0.70, test F1 0.66, about 3 minutes per paper.</p></li>
+  <li class="prog-now"><span class="prog-when">Now</span><b class="prog-num">93%</b>
+    <p>Best open-weight hybrid: 93% agreement, kappa 0.77, on par with GPT (92%). Test F1 about 0.70, p-values matching in over 90%
+    of cases, 1 to 3 minutes per paper. The gain came from clearer question wording and coding rules written out explicitly.</p></li>
+  <li class="prog-next"><span class="prog-when">Next: the full corpus</span><b class="prog-num">≈1,075 papers</b>
+    <p>All suitable papers from the five usable-security venues, 2022–2026. At 1 to 3 minutes per paper that is about
+    <b>18 to 54 hours</b> of server time, roughly <b>1 to 2.5 days</b> on the lab server. Before that, a check on new, unseen
+    papers, including psychology and medical journals.</p></li>
+</ol>
 
-<h2>Scaling to the full corpus</h2>
-<p>Run time on one lab server. CHI 2025/26 is counted from DBLP; the other counts are estimates, with each journal assumed at about 250 papers a year.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Venue</th><th>Papers</th><th>nimble-v3 + Qwen</th><th>nimble-v3 + Nemotron</th></tr></thead>
-  <tbody>
-    <tr><td>CHI</td><td>5,530</td><td>11.5 d</td><td>2.8 d</td></tr>
-    <tr><td>USENIX Security</td><td>1,990</td><td>4.1 d</td><td>1.0 d</td></tr>
-    <tr><td>ACM CCS</td><td>1,430</td><td>3.0 d</td><td>0.7 d</td></tr>
-    <tr><td>IEEE S&amp;P</td><td>1,110</td><td>2.3 d</td><td>0.6 d</td></tr>
-    <tr><td>SOUPS</td><td>150</td><td>0.3 d</td><td>0.1 d</td></tr>
-    <tr><td>Psychology journal</td><td>≈1,250</td><td>2.6 d</td><td>0.6 d</td></tr>
-    <tr><td>Medicine journal</td><td>≈1,250</td><td>2.6 d</td><td>0.6 d</td></tr>
-    <tr><td><b>Total</b></td><td><b>≈12,700</b></td><td><b>26.5 d (6.6 d on 4 servers)</b></td><td><b>6.4 d (1.6 d on 4)</b></td></tr>
-  </tbody>
-</table></div>
-<ul>
-  <li><b>Cost:</b> the local set-ups cost only server time. Jev through its API would cost about $45 for the whole corpus,
-      for the closed fields only, and its confidences can't be used for auto-accept.</li>
-  <li><b>Review effort:</b> with 80% of closed answers auto-accepted, about 20% of closed answers and all tests need a
-      human check. A human audit of about 150 items gives the corpus-level accuracy within 6–8 points.</li>
-  <li><b>Screening:</b> a quick question on the abstract drops papers without an empirical study before the full extraction.</li>
-</ul>
-
-<h2>How it is scored</h2>
-<ul>
-  <li><b>Closed fields:</b> accuracy, Cohen's κ per field (linearly weighted for ordered scores) and 95% confidence
-      intervals from a bootstrap over papers with 2,000 resamples.</li>
-  <li><b>Open fields:</b> exact match for numbers, word-level F1 for text and item F1 for lists, with items matched at 85% string similarity.</li>
-  <li><b>Hypothesis tests:</b> one-to-one greedy matching within the same test family by sample size and p-value, then
-      precision, recall and F1, and a check of every coded detail on the matched pairs.</li>
-  <li><b>Does it change the conclusion?</b> Test power is recomputed from the gold and from the extracted values with the
-      same formulas, to see whether automatic extraction would change what the meta-study concludes.</li>
-</ul>
+<h2>What I learned</h2>
+<p>How the questions are worded mattered more than which model answered them. A frontier model did not beat a
+well-designed local pipeline. Careful evaluation also mattered: cross-validation and in-sample caveats kept the results
+honest.</p>
 
 <h2>Next steps</h2>
-<p>About 5–7 weeks before the corpus run:</p>
 <ul>
-  <li>Revise the schema wording and candidate rules (artefact analysis, logging, observation, and keeping related work
-      out of method questions), then re-check on the 54 papers.</li>
-  <li>Choose the two journals and annotate 30 recent papers as a second gold set.</li>
-  <li>Download and screen the corpus.</li>
-  <li>Confirm the set-up on the new gold set, then run the full corpus (1–4 weeks of server time).</li>
+  <li>Validate on new, unseen papers, including psychology and medical journals.</li>
+  <li>Run the full five-venue corpus to build an open, searchable database of methods and results in usable security.</li>
+  <li>Release the pipeline so other fields can automate their own reviews.</li>
 </ul>
 """,
         "shots_title": "Pipeline",
         "shots_two": False,
-        "shots": [("assets/img/metaex/results.svg", "Results on 54 papers", "Closed-field accuracy with 95% intervals, and how many answers can skip human review.")],
+        "shots": [("assets/img/metaex/results.svg", "An earlier benchmark round", "Closed-field accuracy with 95% intervals on the 54 papers, from a round before the final results above.")],
     },
     {
         "slug": "unbound-games",
@@ -608,6 +526,30 @@ GAME = False
 GAME_TAG = '<script src="assets/js/game.js" defer></script>\n' if GAME else ""
 GAME_BTN = '\n    <button class="play-btn" type="button" hidden>Play the curve</button>' if GAME else ""
 
+# ---------------------------------------------------------------- story pictures
+# One finished picture per chapter of "How I got into data". They scroll in and out with their chapter (no dots here).
+# games/bi are drawn by hand, globe.svg is made from Natural Earth (world-atlas 110m) by an orthographic projection script.
+def story_svg(name):
+    return (ROOT / "assets" / "img" / "story" / f"{name}.svg").read_text(encoding="utf-8")
+
+# Master's word cloud: topics from the module handbook entries of the courses I passed (transcript, Oct 2026).
+# size 1-5; group d = data analysis, i = intelligent systems, s = security and human-AI interaction
+CLOUD = [
+    ("Machine learning", 5, "d"), ("Statistics", 4, "d"), ("Threat modeling", 4, "s"), ("Reinforcement learning", 3, "i"),
+    ("Spatio-temporal data", 4, "d"), ("Privacy", 4, "s"), ("Clustering", 3, "d"), ("AI safety", 3, "i"),
+    ("Side channels", 3, "s"), ("Data mining", 3, "d"), ("User studies", 3, "s"), ("Hypothesis testing", 2, "d"),
+    ("Imitation learning", 2, "i"), ("Secure coding", 2, "s"), ("PCA", 2, "d"), ("Spectre", 2, "s"),
+    ("High-dimensional data", 2, "d"), ("Policy gradients", 1, "i"), ("Supply-chain attacks", 2, "s"),
+    ("Bayesian inference", 1, "d"), ("Adversarial ML", 1, "s"), ("SVD", 1, "d"), ("Cryptography", 1, "s"),
+    ("Markov decision processes", 1, "i"), ("Hidden Markov models", 1, "d"), ("Predictive models", 1, "d"),
+]
+def word_cloud():
+    words = "".join(f'<span class="wc-{g} wc{n}">{escape(w)}</span> ' for w, n, g in CLOUD)
+    return ('<div class="wcloud" role="img" aria-label="Topics from my master\'s courses">' + words + '</div>'
+            '<p class="wc-key"><span class="wc-d">data analysis</span> <span class="wc-i">intelligent systems</span> '
+            '<span class="wc-s">security and human–AI</span></p>')
+ART_GAMES, ART_STUDY, ART_BI, ART_NOW = story_svg("games"), word_cloud(), story_svg("bi"), story_svg("globe")
+
 JOB_SKILLS = {
     "Solo Game Developer (side project)": ["Godot", "Game design", "Prototyping"],
     "Working Student, Service (20 h/week)": ["Sales reporting", "Cash and stock reconciliation"],
@@ -707,10 +649,11 @@ CASES = {
     },
     "metaex-lab": {
         "shape": "review",
-        "num": '90%',
-        "num_note": "of closed fields coded right by a fully local set-up, tested against 54 hand-coded papers; 80% of its answers need no human review",
-        "did": ["24 model set-ups benchmarked in three stages", "Calibration and bootstrap confidence intervals, not just accuracy",
-                "A plan to scale from 54 to about 12,700 papers"],
+        "num": '93%',
+        "num_note": "agreement with expert coders on closed fields (kappa 0.77) for the best open-weight set-up, on par with GPT (92%) at almost no running cost",
+        "did": ["8+ set-ups benchmarked against expert coding of 54 papers and 467 tests",
+                "Hypothesis tests extracted with F1 of about 0.70, p-values matching in over 90% of cases",
+                "1 to 3 minutes per paper instead of hours, on the lab's own server"],
     },
 }
 
@@ -756,9 +699,8 @@ def demo():
 METHODS = {
     "metaex-lab": ["Data science", "NLP", "Information extraction", "LLM evaluation", "Benchmarking", "Gold-standard dataset",
                    "Data annotation / coding scheme", "Structured LLM output", "Local LLMs", "Model comparison",
-                   "Confidence calibration", "Bootstrap confidence intervals", "F1, precision, recall", "Accuracy metrics",
-                   "Human-in-the-loop review", "Hypothesis-test extraction", "Data pipeline", "PDF text processing",
-                   "Experiment design", "Research reporting", "Meta-research"],
+                   "Cohen's kappa", "F1, precision, recall", "Accuracy metrics", "Cross-validation", "Error analysis",
+                   "Hypothesis-test extraction", "Data pipeline", "PDF text processing", "Experiment design", "Meta-research"],
     "gras-dashboard": ["Data engineering", "ETL pipeline", "Geospatial analysis", "Remote sensing data", "Data cleaning",
                        "Data validation", "Statistics", "Bootstrap confidence intervals", "K-means clustering",
                        "Data visualization", "Dashboard design", "LLM assistant", "LLM grounding / fact checks",
@@ -853,10 +795,10 @@ def index_page():
   </div>
 </div></section>
 
-<section class="story-sec" id="story" data-shape="growth"><div class="wrap story-grid">
+<section class="story-sec" id="story" data-nodots><div class="wrap story-grid">
   <div class="story-head"><h2>How I got into data</h2>{GAME_BTN}</div>
   <ol class="story">
-    <li><span class="story-when">2018–22</span><div>
+    <li><figure class="story-art">{ART_GAMES}</figure><span class="story-when">2018–22</span><div>
       <h3>Games taught me to read data</h3>
       <p>As project lead and game designer, I tracked our games in Google Analytics: cost per install, session length and
       the rest. We ran A/B tests, read player feedback and shipped small tweaks, and the tweaks brought in more players.</p>
@@ -865,7 +807,7 @@ def index_page():
         <img src="assets/img/repolarity/murder-in-shelter.webp" alt="Murder in Shelter, Repolarity Studio" loading="lazy">
         <img src="assets/img/unbound/zero-one.webp" alt="Zero One, Unbound Game Studio" loading="lazy">
       </div></div></li>
-    <li><span class="story-when">2023–</span><div>
+    <li><figure class="story-art">{ART_STUDY}</figure><span class="story-when">2023–</span><div>
       <h3>A master's built around it</h3>
       <p>At the University of Bonn I followed that thread three ways.</p>
       <dl class="courses">
@@ -873,14 +815,23 @@ def index_page():
         <div><dt>Intelligent systems</dt><dd>Robot Learning, Seminar AI Ethics</dd></div>
         <div><dt>Security and human–AI interaction</dt><dd>Human Factors of Security and Privacy, Secure Software Engineering, Security in Digital Supply Chains, Side Channel Attacks</dd></div>
       </dl></div></li>
-    <li><span class="story-when">2024–26</span><div>
+    <li><figure class="story-art">{ART_BI}</figure><span class="story-when">2024–26</span><div>
       <h3>Business intelligence at Toyota</h3>
       <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
       five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></div></li>
-    <li><span class="story-when">Now</span><div>
-      <h3>Putting it together</h3>
-      <p>Two projects pull all of it into one place: a dashboard that tests global forest maps against field evidence, and a
-      lab pipeline where LLMs code research papers and I measure exactly how far to trust them.</p></div></li>
+    <li><figure class="story-art">{ART_NOW}</figure><span class="story-when">Now</span><div>
+      <h3>From skills to finished products</h3>
+      <p>In my two latest projects I combined what each step taught me and took it all the way to something people can use.</p>
+      <dl class="courses">
+        <div><dt><a href="projects/gras-dashboard.html">Forest-map comparison dashboard</a></dt><dd>The ETL and validation habits from
+        Toyota built the pipeline from Earth Engine into PostGIS. Spatio-temporal analysis from my master's gave the statistics:
+        bootstrap intervals and k-means clusters per region. The dashboard work turned it into one screen with an AI assistant
+        that answers only from the data and checks its own numbers.</dd></div>
+        <div><dt><a href="projects/metaex-lab.html">Automating systematic reviews with open-weight LLMs</a></dt><dd>Data
+        science courses shaped the benchmark: 8+ set-ups scored against expert coding of 54 papers and 467 tests. Security
+        and human–AI work shaped the design: everything runs on the lab's own server, so papers never leave the university.
+        Pipeline experience built the corpus pipeline that found about 1,075 suitable papers in five venues.</dd></div>
+      </dl></div></li>
   </ol>
 </div></section>
 

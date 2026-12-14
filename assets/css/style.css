@@ -599,3 +599,54 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
   transition: transform .6s var(--ease-move); will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .btn:active, .play-btn:active, .icon-btn:active { transform: none; } .ml-pc { transition: none; } }
 .anim .hero-name span > i { animation-duration: .7s; animation-timing-function: var(--ease-out); }
+
+/* Project page: progress steps (metaex) */
+.prog { list-style: none; padding: 0 !important; margin: 16px 0 8px; border-left: 2px solid var(--rule); }
+.prog > li { position: relative; padding: 0 0 22px 22px; margin: 0; }
+.prog > li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink-2); }
+.prog > li.prog-now::before { background: var(--signal); border-color: var(--signal); }
+.prog > li.prog-next::before { border-style: dashed; border-color: var(--signal); }
+.prog-when { display: block; font-size: .85rem; color: var(--ink-2); }
+.prog-num { display: block; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -.03em; color: var(--ink); margin: 2px 0 4px; }
+.prog-now .prog-num, .prog-next .prog-num { color: var(--signal); }
+.prog p { margin: 0; }
+
+/* Story pictures: one finished picture per chapter, scrolling with it (build.py story_svg / word_cloud) */
+.story-art { margin: 0; color: var(--ink); max-width: 340px; }
+.story-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (min-width: 960px) {
+  .story-grid { grid-template-columns: 1fr; gap: 36px; }
+  .story-head { position: static; }
+  .story-head h2 { max-width: none; }
+  .story > li { grid-template-columns: 300px 112px 1fr; column-gap: 28px; }
+  .story-art { grid-row: 1 / span 2; position: sticky; top: 96px; align-self: start; }
+}
+@media (max-width: 959px) {
+  .story > li { grid-template-columns: 1fr; }
+  .story-art { order: 1; margin: 6px 0 14px; } .story > li > div { order: 2; }
+}
+.sa-box rect, .sa-box path, .sa-box ellipse { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.sa-bi .sa-box ellipse, .sa-bi .sa-box path { stroke: var(--ink-2); }
+.sa-ln { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sa-ln2 { fill: none; stroke: var(--ink-3, #888); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sa-acl { fill: none; stroke: var(--signal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sa-axis { stroke: var(--ink-3, #888); stroke-width: 1; }
+.sa-dot { fill: var(--signal); }
+.sa-bar { fill: var(--ink-2); } .sa-bar2 { fill: var(--rule); } .sa-hot { fill: var(--signal); }
+.sa-t { font: 500 11.5px/1 var(--sans, system-ui), sans-serif; fill: var(--ink-2); }
+.sa-s { font-size: 10.5px; } .sa-c { text-anchor: middle; } .sa-hott { fill: var(--signal); font-weight: 700; } .sa-inv { fill: #111; font-weight: 600; }
+.sa-star { font-size: 12px; fill: var(--signal); letter-spacing: 1px; }
+.sa-land { fill: var(--ink-2); } .sa-sea { fill: var(--rule); }
+.sa-rim { fill: none; stroke: var(--ink-3, #888); stroke-width: 1; }
+.sa-lead { fill: none; stroke: var(--signal); stroke-width: 1.2; }
+.sa-lbl { font: 600 12px/1 var(--sans, system-ui), sans-serif; fill: var(--signal); }
+.wcloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 10px; line-height: 1.05; text-align: center; padding: 6px 0; }
+.wcloud span { letter-spacing: -.01em; }
+.wc1 { font-size: .78rem; font-weight: 500; } .wc2 { font-size: .95rem; font-weight: 500; } .wc3 { font-size: 1.15rem; font-weight: 600; }
+.wc4 { font-size: 1.4rem; font-weight: 650; } .wc5 { font-size: 1.75rem; font-weight: 700; letter-spacing: -.03em; }
+.wc-d { color: var(--ink); } .wc-i { color: var(--ink-3, #888); } .wc-s { color: var(--signal); }
+.wc-key { margin: 8px 0 0 !important; font-size: .78rem; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.wc-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: currentColor; margin-right: 5px; }
+/* pictures fade in as their chapter arrives (signal.js adds .in); without JS or with reduced motion they just show */
+.js-art .story-art { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease-out, ease-out), transform .5s var(--ease-out, ease-out); }
+.js-art .story-art.in { opacity: 1; transform: none; }

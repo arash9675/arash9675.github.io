@@ -1,0 +1,20 @@
+<svg class="sa-bi" viewBox="0 0 320 272" role="img" aria-label="Snowflake and Informix feed an ETL step into Finance and Operations dashboards">
+  <g class="sa-box">
+    <ellipse cx="46" cy="28" rx="38" ry="10"/><path d="M8 28 V92 A38 10 0 0 0 84 92 V28"/>
+    <ellipse cx="46" cy="148" rx="38" ry="10"/><path d="M8 148 V212 A38 10 0 0 0 84 212 V148"/>
+  </g>
+  <text class="sa-t sa-c" x="46" y="68">Snowflake</text><text class="sa-t sa-c" x="46" y="188">Informix</text>
+  <path class="sa-acl" d="M88 64 C110 64 110 118 124 120 M88 184 C110 184 110 122 124 120 M124 120 H142"/><path class="sa-acl" d="M136 114 L144 120 L136 126"/>
+  <text class="sa-t sa-c sa-hott" x="134" y="108">ETL</text>
+  <g class="sa-box"><rect x="150" y="14" width="166" height="234" rx="5"/></g>
+  <rect class="sa-hot" x="158" y="22" width="56" height="16" rx="2"/><text class="sa-t sa-inv" x="163" y="34">Finance</text>
+  <text class="sa-t" x="222" y="34">Operations</text>
+  <line class="sa-axis" x1="158" y1="46" x2="308" y2="46"/>
+  <polyline class="sa-ln" points="160,112 180,100 198,104 216,86 236,90 256,72 276,76 300,58"/><circle class="sa-dot" cx="300" cy="58" r="3"/>
+  <line class="sa-axis" x1="158" y1="120" x2="308" y2="120"/>
+  <g><rect class="sa-bar" x="166" y="180" width="18" height="52"/><rect class="sa-bar" x="194" y="164" width="18" height="68"/>
+  <rect class="sa-bar" x="222" y="190" width="18" height="42"/><rect class="sa-bar" x="250" y="150" width="18" height="82"/>
+  <rect class="sa-hot" x="278" y="136" width="18" height="96"/></g>
+  <line class="sa-axis" x1="158" y1="232" x2="308" y2="232"/>
+  <text class="sa-t sa-s" x="4" y="250">European branches migrated</text><text class="sa-t sa-s" x="4" y="264">and checked ✓</text>
+</svg>

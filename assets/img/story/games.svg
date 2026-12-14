@@ -1,0 +1,20 @@
+<svg class="sa-games" viewBox="0 0 320 272" role="img" aria-label="KPI tiles, an A/B test where B wins, and player feedback feeding the next tweak">
+  <g class="sa-box"><rect x="4" y="6" width="98" height="72" rx="4"/><rect x="111" y="6" width="98" height="72" rx="4"/><rect x="218" y="6" width="98" height="72" rx="4"/></g>
+  <text class="sa-t" x="12" y="24">Installs</text><text class="sa-t" x="119" y="24">Retention</text><text class="sa-t" x="226" y="24">Session length</text>
+  <polyline class="sa-ln" points="12,66 26,62 38,64 52,55 66,57 80,46 94,40"/><circle class="sa-dot" cx="94" cy="40" r="3"/>
+  <polyline class="sa-ln" points="119,62 133,63 147,58 161,60 175,52 189,50 201,44"/><circle class="sa-dot" cx="201" cy="44" r="3"/>
+  <polyline class="sa-ln" points="226,64 240,60 254,61 268,54 282,55 296,48 308,42"/><circle class="sa-dot" cx="308" cy="42" r="3"/>
+  <text class="sa-t" x="4" y="106">A/B test</text>
+  <line class="sa-axis" x1="4" y1="198" x2="150" y2="198"/>
+  <rect class="sa-bar" x="22" y="150" width="40" height="48"/><rect class="sa-hot" x="88" y="124" width="40" height="74"/>
+  <text class="sa-t sa-c" x="42" y="214">A</text><text class="sa-t sa-c sa-hott" x="108" y="214">B</text>
+  <text class="sa-t" x="170" y="106">Player feedback</text>
+  <g class="sa-box"><path d="M170 116 h136 a4 4 0 0 1 4 4 v30 a4 4 0 0 1 -4 4 h-112 l-10 10 v-10 h-14 a4 4 0 0 1 -4 -4 v-30 a4 4 0 0 1 4 -4z"/>
+  <path d="M170 174 h136 a4 4 0 0 1 4 4 v30 a4 4 0 0 1 -4 4 h-112 l-10 10 v-10 h-14 a4 4 0 0 1 -4 -4 v-30 a4 4 0 0 1 4 -4z"/></g>
+  <text class="sa-star" x="178" y="133">★★★★☆</text><line class="sa-ln2" x1="178" y1="144" x2="290" y2="144"/>
+  <text class="sa-star" x="178" y="191">★★☆☆☆</text><line class="sa-ln2" x1="178" y1="202" x2="270" y2="202"/>
+  <rect class="sa-hot" x="170" y="236" width="80" height="10"/><rect class="sa-bar" x="250" y="236" width="34" height="10"/><rect class="sa-bar2" x="284" y="236" width="26" height="10"/>
+  <text class="sa-t sa-s" x="170" y="262">sorted by theme</text>
+  <text class="sa-t sa-s" x="4" y="244">read feedback → tweak → test</text>
+  <path class="sa-ln2" d="M6 252 C40 268 110 268 146 252"/><path class="sa-ln2" d="M138 248 L146 252 L140 259"/>
+</svg>
