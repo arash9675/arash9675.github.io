@@ -26,14 +26,14 @@
       el.addEventListener('focus', () => set(true)); el.addEventListener('blur', () => set(false));
     });
     if (calm) return;
-    // Hovering a CV line or an Arash IRL entry: nearby loose dots drift to its outline and light up
+    // Hovering a CV line, an Arash IRL entry or an Everything else row: nearby loose dots drift to its outline and light up
     let lure = null, lureA = 0;
-    document.querySelectorAll('.cv-list > li, .outside-item').forEach(el => {
+    document.querySelectorAll('.cv-list > li, .outside-item, .ix-row').forEach(el => {
       const on = () => { lure = el; }, off = () => { if (lure === el) lure = null; };
       el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
       el.addEventListener('focusin', on); el.addEventListener('focusout', off);
     });
-    let lureEl = null, lureR = null;
+    let lureEl = null, lureR = null, lureRad = 240;
 
     // Story pictures fade in as their chapter scrolls in (style.css .js-art)
     const arts = document.querySelectorAll('.story-art');
@@ -324,7 +324,7 @@
         rng.selectNodeContents(el);
         for (const lr of rng.getClientRects()) if (lr.width > 2) boxes.push([lr.left - 3, lr.top - 2, lr.right + 3, lr.bottom + 2]);
       }
-      if (lure) lureEl = lure;
+      if (lure) { lureEl = lure; lureRad = lure.classList.contains('ix-row') ? 460 : 240; }  // wide, short rows reach further
       lureA += ((lure ? 1 : 0) - lureA) * Math.min(1, dt / 220);
       if (lureEl && lureA > 0.01) { const r = lureEl.getBoundingClientRect(); lureR = [r.left - 14, r.top - 10, r.right + 14, r.bottom + 10]; } else lureR = null;
       const k = 1 - Math.pow(0.001, dt / 1000);  // frame-rate independent easing towards the target
@@ -342,7 +342,7 @@
             if (m === e[0]) cx = lureR[0]; else if (m === e[1]) cx = lureR[2]; else if (m === e[2]) cy = lureR[1]; else cy = lureR[3];
           }
           const dd = Math.hypot(cx - tx, cy - ty);
-          if (dd < 240) { const w = (1 - dd / 240) ** 2 * lureA; tx += (cx - tx) * w; ty += (cy - ty) * w; lit = w; }
+          if (dd < lureRad) { const w = (1 - dd / lureRad) ** (lureRad > 300 ? 1.4 : 2) * lureA; tx += (cx - tx) * w; ty += (cy - ty) * w; lit = w; }
         }
         if (used) {
           tx += (b[0] + q[0] * b[2] - tx) * f;

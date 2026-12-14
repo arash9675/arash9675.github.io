@@ -716,3 +716,7 @@ a[data-pair].pair-on { background: color-mix(in srgb, var(--signal) 14%, transpa
 @media (hover: hover) { .oi-img:hover { transform: translateY(-3px); } }
 
 .sa-fl rect { fill: var(--ink-3); opacity: .55; }
+/* the filled table flips away with its paper, and a fresh empty one drops in */
+.sa-card { transform-box: fill-box; transform-origin: 70% 100%; animation-name: sa-card; }
+@keyframes sa-card { 0%, 68% { transform: none; opacity: 1; } 78% { transform: translate(30px, -14px) rotate(10deg); opacity: 0; }
+  79% { transform: translateY(-10px); opacity: 0; } 88%, 100% { transform: none; opacity: 1; } }
