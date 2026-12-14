@@ -650,3 +650,8 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 /* pictures fade in as their chapter arrives (signal.js adds .in); without JS or with reduced motion they just show */
 .js-art .story-art { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease-out, ease-out), transform .5s var(--ease-out, ease-out); }
 .js-art .story-art.in { opacity: 1; transform: none; }
+.outside-intro { margin: -8px 0 20px; max-width: 56ch; color: var(--ink-2); font-size: 1.05rem; }
+/* hint under a case whose dot picture can be played with (signal.js data-play); hidden without the dot field */
+.dots-hint { display: none; margin: 14px 0 0; font-size: .85rem; color: var(--ink-3); max-width: 48ch; }
+.js-play .dots-hint { display: block; }
+.dots-hint::before { content: "● "; color: var(--signal); }

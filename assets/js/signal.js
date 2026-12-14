@@ -206,6 +206,32 @@
       return [(W - w) / 2, (H - bh) / 2 + 24, w, bh];
     };
 
+    // Fidget mode for sections marked data-play: hover pushes the dots aside, a click flips the nearest dot
+    // (pop) and sends a water-like ripple through its neighbours.
+    const ptr = { x: -1e4, y: -1e4 }, ripples = [], flips = {}, pops = new Map();
+    let playSec = null, playF = 0, playBox = null;
+    const inBox = (x, y) => playBox && x > playBox[0] - 30 && x < playBox[0] + playBox[2] + 30 && y > playBox[1] - 30 && y < playBox[1] + playBox[3] + 30;
+    if (document.querySelector('[data-play]')) document.documentElement.classList.add('js-play');
+    addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', () => { ptr.x = ptr.y = -1e4; });
+    addEventListener('pointerdown', e => {
+      if (!playSec || playF < 0.85 || !inBox(e.clientX, e.clientY) || e.target.closest('a, button, input, select, textarea')) return;
+      ripples.push({ x: e.clientX, y: e.clientY, t0: t });
+      if (ripples.length > 6) ripples.shift();
+      let best = -1, bd = 26 * 26;  // the dot under the pointer flips and pops
+      const sh = shapes[playSec.dataset.shape];
+      for (let i = 0; i < N; i++) {
+        if (!sh.pts[i] || sh.pts[i][2] === -1) continue;
+        const dx = dots[i].x - e.clientX, dy = dots[i].y - e.clientY, dd = dx * dx + dy * dy;
+        if (dd < bd) { bd = dd; best = i; }
+      }
+      if (best >= 0) {
+        const set = flips[playSec.dataset.shape] ||= new Set();
+        set.has(best) ? set.delete(best) : set.add(best);
+        pops.set(best, t);
+      }
+    });
+
     let t = 0, last = performance.now(), visible = true;
     document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); requestAnimationFrame(frame); } });
     function frame(now) {
@@ -217,6 +243,11 @@
       const b = sh ? box(sec, sh) : null;
       const lock = !!(sec && sec.querySelector('.ml-board')) && f > 0.97;
       ctx.clearRect(0, 0, W, H);
+      const play = !!(sh && 'play' in sec.dataset);
+      playSec = play ? sec : null; playF = f; playBox = play ? b : null;
+      if (play) sec.style.cursor = f > 0.85 && inBox(ptr.x, ptr.y) ? 'pointer' : '';
+      while (ripples.length && t - ripples[0].t0 > 1.8) ripples.shift();
+      const flipSet = play && flips[sec.dataset.shape];
       const hush = quiet.some(q => { const r = q.getBoundingClientRect(); return r.top < H * 0.5 && r.bottom > H * 0.5; });
       if (hush !== hushed) { hushed = hush; cv.style.opacity = hush ? '0' : ''; }
       // Text on screen: dots that fall on a line of text are drawn much fainter, so the text stays readable.
@@ -240,15 +271,30 @@
         }
         // once a board is fully formed it is locked to its squares, so it never trails behind while the page scrolls
         if (lock && used) { d.x = tx; d.y = ty; } else { d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; }
-        const sig = f > 0.5 && q ? q[2] === 1 : d.sig;
+        let sig = f > 0.5 && q ? q[2] === 1 : d.sig;
+        let ox = 0, oy = 0, grow = 0, glow = 0;
+        if (play && used) {
+          if (flipSet && flipSet.has(i)) sig = !sig;
+          const px = d.x - ptr.x, py = d.y - ptr.y, pd = Math.hypot(px, py) || 1;
+          if (pd < 90) { const u = 1 - pd / 90, push = u * u * 18; ox += px / pd * push; oy += py / pd * push; grow += u * 1.4; glow += u * 0.5; }
+          for (const r of ripples) {
+            const age = t - r.t0, rx = d.x - r.x, ry = d.y - r.y, rd = Math.hypot(rx, ry) || 1;
+            const front = age * 420, w = Math.exp(-(((rd - front) / 18) ** 2)) * Math.exp(-age * 1.8);
+            if (w > 0.01) { ox += rx / rd * w * 10; oy += ry / rd * w * 10; grow += w * 2.6; glow += w; }
+          }
+          const p0 = pops.get(i);
+          if (p0 !== undefined) { const a = t - p0; if (a > 0.9) pops.delete(i); else { grow += 7 * Math.exp(-a * 6) * (1 + Math.sin(a * 28) * 0.25); glow += 1 - a; } }
+          ox *= f; oy *= f; grow *= f; glow = Math.min(1, glow * f);
+        }
         let fade = q && !used ? 1 - 0.8 * f : 1;
         for (const bx of boxes) if (d.x > bx[0] && d.x < bx[2] && d.y > bx[1] && d.y < bx[3]) { fade *= 0.15; break; }
         // Floating dots and formed patterns both stand out from the page; formed ones a bit more.
         const on = used ? f : 0, big = used && sh.sz && !('top' in sec.dataset);
+        if (glow) fade = Math.min(1, fade + glow * 0.8);  // stirred dots surface above text fades
         if (sig) ctx.fillStyle = `rgba(${sigRGB},${(big ? 0.55 : 0.6 + 0.4 * f) * fade})`;
-        else ctx.fillStyle = `rgba(${dotRGB},${(baseA * 0.6 + (0.78 - baseA * 0.6) * on) * fade})`;
-        const s = (used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : (sig ? 2.4 : 1.8) + (used ? 0.4 * f : 0);
-        ctx.fillRect(d.x - s / 2, d.y - s / 2, s, s);
+        else ctx.fillStyle = `rgba(${dotRGB},${Math.min(1, (baseA * 0.6 + (0.78 - baseA * 0.6) * on) * fade + glow * 0.2)})`;
+        const s = ((used && sh.sz) ? 1.8 + (sh.sz - 1.8) * f : (sig ? 2.4 : 1.8) + (used ? 0.4 * f : 0)) + grow;
+        ctx.fillRect(d.x + ox - s / 2, d.y + oy - s / 2, s, s);
       }
       requestAnimationFrame(frame);
     }

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabu Wash: laundry app for my dormitory, Arash Astanboos</title>
+<meta name="description" content="A web app with an Android wrapper that shows which washers and dryers in my dormitory are free, times your cycle and alerts you when your laundry is done.">
+<meta property="og:title" content="Tabu Wash: laundry app for my dormitory, Arash Astanboos">
+<meta property="og:description" content="A web app with an Android wrapper that shows which washers and dryers in my dormitory are free, times your cycle and alerts you when your laundry is done.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/signal.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../index.html">Arash Astanboos</a>
+  <div class="header-right">
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#story">My story</a>
+      <a href="../index.html#volunteering">Arash IRL</a>
+      <a href="../index.html#cv">CV</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<div class="scroll-line" aria-hidden="true"></div>
+<main id="main">
+
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">All projects</a></p>
+  <section class="p-hero" data-shape="ticks" data-top>
+    
+    <p class="p-meta"><span class="p-year">07–08/2026</span> Web app, Android, Volunteer project</p>
+    <h1>Tabu Wash: laundry app for my dormitory</h1>
+    <p class="lead">A web app with an Android wrapper that shows which washers and dryers in my dormitory are free, times your cycle and alerts you when your laundry is done.</p>
+    <dl class="facts"><div><dt>Type</dt><dd>Volunteer project</dd></div><div><dt>Users</dt><dd>Residents of 4 buildings</dd></div><div><dt>Machines</dt><dd>13 washers and dryers</dd></div><div><dt>Runs on</dt><dd>My own server</dd></div></dl>
+    <p class="skills-used"><span>Skills</span> Python, FastAPI, Google Sheets API, Web Push (VAPID), PWA, Capacitor (Android), GitHub Actions, nginx, systemd</p>
+  </section>
+  
+  <div class="p-layout">
+    <article class="p-main">
+      
+<h2>The problem</h2>
+<p>Our dormitory has 13 washers and dryers spread over four buildings. You could not see which were free, so people
+walked down for nothing, and finished laundry sat in machines because nobody knew the cycle was over.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><b>Live board:</b> pick your building and see every washer and dryer, free or in use, and when each one finishes.</li>
+  <li><b>Start a machine:</b> choose the program, and the app runs the timer for everyone to see.</li>
+  <li><b>Alarm when done:</b> web push notifications on phones and desktops, with countdown reminders before the end.</li>
+  <li><b>Self-healing status:</b> when a cycle's time is up, the machine is released automatically, so the board stays right
+      even when someone forgets.</li>
+  <li><b>Report a problem:</b> residents can flag a broken machine; reports clear once the cycle time has passed, and are
+      rate-limited per person.</li>
+  <li><b>Android app:</b> a Capacitor wrapper, built as an APK by GitHub Actions. On Android it schedules native local
+      notifications, because web push is unreliable in a backgrounded WebView.</li>
+</ul>
+
+<h2>How it is built</h2>
+<ul>
+  <li>A FastAPI backend with a Google Sheet as the database, so the machine list can be edited without code.</li>
+  <li>An installable web app (PWA) with a service worker for notifications.</li>
+  <li>Hosted on my own server behind nginx with HTTPS, as an always-on service that restarts by itself.</li>
+</ul>
+
+      
+      <h2>Screenshots</h2><div class="gallery two"><figure class="shot"><button aria-label="Enlarge: Choose your building"><img src="../assets/img/laundry/buildings.webp" alt="Choose your building: Free and busy washers and dryers per building." loading="lazy"></button><figcaption><b>Choose your building.</b> Free and busy washers and dryers per building.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: One machine"><img src="../assets/img/laundry/machine.webp" alt="One machine: Pick a program, turn on the alarm and start the timer." loading="lazy"></button><figcaption><b>One machine.</b> Pick a program, turn on the alarm and start the timer.</figcaption></figure></div>
+    </article>
+    <aside class="p-side">
+      <div class="role"><h3>My role</h3><p>Built and run by me, in my free time, for the residents of my dormitory.</p></div>
+      <div><h3>Tools</h3><ul class="tool-list"><li>Python</li><li>FastAPI</li><li>Google Sheets API</li><li>Web Push (VAPID)</li><li>PWA</li><li>Capacitor (Android)</li><li>GitHub Actions</li><li>nginx</li><li>systemd</li></ul></div>
+      <div><h3>Links</h3><a class="btn btn-solid" href="https://github.com/arash9675/laundry-project">View code on GitHub</a><p class="repo-url">github.com/arash9675/laundry-project</p><a class="btn btn-line" href="https://laundry.qd.je">Open the app</a></div>
+    </aside>
+  </div>
+  <nav class="next-prev" aria-label="More projects">
+    <a href="termincheck.html"><small>Newer</small>TerminCheck</a>
+    <a href="n8n-automation.html"><small>Older</small>Self-hosted AI automation with n8n</a>
+  </nav>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> Arash Astanboos, Bonn, Germany</span>
+  <span><a href="https://github.com/arash9675">GitHub</a> <a href="https://linkedin.com/in/arash-astanboos">LinkedIn</a></span>
+  <p class="ai-note">Designed and built with help from Claude, an AI assistant. All projects, numbers and experience are my own, and you can check them through the linked code and documents.</p>
+</div></footer>
+<script data-goatcounter="https://arash9675.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

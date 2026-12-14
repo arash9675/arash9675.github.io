@@ -389,6 +389,51 @@ short horizons.</p>
         "shots": [(None, "Telegram alert", "An alert with the calendar screenshot.")],
     },
     {
+        "slug": "tabu-wash",
+        "start": "2026-07",
+        "title": "Tabu Wash: laundry app for my dormitory",
+        "kicker": "Web app · Android · Volunteer project",
+        "tags": "automation",
+        "year": "07–08/2026",
+        "summary": "A web app with an Android wrapper that shows which washers and dryers in my dormitory are free, "
+                   "times your cycle and alerts you when your laundry is done.",
+        "cover": "assets/img/laundry/cover.webp",
+        "facts": [("Type", "Volunteer project"), ("Users", "Residents of 4 buildings"), ("Machines", "13 washers and dryers"),
+                  ("Runs on", "My own server")],
+        "stack": ["Python", "FastAPI", "Google Sheets API", "Web Push (VAPID)", "PWA", "Capacitor (Android)", "GitHub Actions", "nginx", "systemd"],
+        "repo": "https://github.com/arash9675/laundry-project",
+        "live": "https://laundry.qd.je",
+        "role": "Built and run by me, in my free time, for the residents of my dormitory.",
+        "body": """
+<h2>The problem</h2>
+<p>Our dormitory has 13 washers and dryers spread over four buildings. You could not see which were free, so people
+walked down for nothing, and finished laundry sat in machines because nobody knew the cycle was over.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><b>Live board:</b> pick your building and see every washer and dryer, free or in use, and when each one finishes.</li>
+  <li><b>Start a machine:</b> choose the program, and the app runs the timer for everyone to see.</li>
+  <li><b>Alarm when done:</b> web push notifications on phones and desktops, with countdown reminders before the end.</li>
+  <li><b>Self-healing status:</b> when a cycle's time is up, the machine is released automatically, so the board stays right
+      even when someone forgets.</li>
+  <li><b>Report a problem:</b> residents can flag a broken machine; reports clear once the cycle time has passed, and are
+      rate-limited per person.</li>
+  <li><b>Android app:</b> a Capacitor wrapper, built as an APK by GitHub Actions. On Android it schedules native local
+      notifications, because web push is unreliable in a backgrounded WebView.</li>
+</ul>
+
+<h2>How it is built</h2>
+<ul>
+  <li>A FastAPI backend with a Google Sheet as the database, so the machine list can be edited without code.</li>
+  <li>An installable web app (PWA) with a service worker for notifications.</li>
+  <li>Hosted on my own server behind nginx with HTTPS, as an always-on service that restarts by itself.</li>
+</ul>
+""",
+        "shots_title": "Screenshots",
+        "shots": [("assets/img/laundry/buildings.webp", "Choose your building", "Free and busy washers and dryers per building."),
+                  ("assets/img/laundry/machine.webp", "One machine", "Pick a program, turn on the alarm and start the timer.")],
+    },
+    {
         "slug": "repolarity-studio",
         "start": "2020-01",
         "title": "Murder in Shelter at Repolarity Studio",
@@ -609,9 +654,9 @@ def head(title, desc, base):
   <a class="brand" href="{base}index.html">{escape(PERSON['name'])}</a>
   <div class="header-right">
     <nav class="nav" aria-label="Main">
-      <a href="{base}index.html#work">Work</a>
-      <a href="{base}index.html#story">Story</a>
-      <a href="{base}index.html#volunteering">Outside work</a>
+      <a href="{base}index.html#work">Projects</a>
+      <a href="{base}index.html#story">My story</a>
+      <a href="{base}index.html#volunteering">Arash IRL</a>
       <a href="{base}index.html#cv">CV</a>
       <a href="{base}index.html#contact">Contact</a>
     </nav>
@@ -649,6 +694,7 @@ CASES = {
     },
     "metaex-lab": {
         "shape": "review",
+        "play": "Each dot is one answer: grey ones are accepted, orange ones go to a person. Hover to stir them, click to flip one.",
         "num": '93%',
         "num_note": "agreement with expert coders on closed fields (kappa 0.77) for the best open-weight set-up, on par with GPT (92%) at almost no running cost",
         "did": ["8+ set-ups benchmarked against expert coding of 54 papers and 467 tests",
@@ -733,7 +779,9 @@ def case(p):
     media = f'<img src="{p["cover"]}" alt="{escape(p["title"])}" loading="lazy">'
     did = "".join(f"<li>{escape(d)}</li>" for d in c["did"])
     status = f' <span class="case-status">{escape(p["badge"])}</span>' if p.get("badge") else ""
-    return f"""<article class="case" data-shape="{CASES[p['slug']]['shape']}">
+    play = c.get("play")  # the dot picture behind this case reacts to hover and click (signal.js)
+    hint = f'\n    <p class="dots-hint">{escape(play)}</p>' if play else ""
+    return f"""<article class="case" data-shape="{CASES[p['slug']]['shape']}"{' data-play' if play else ''}>
   <div class="case-text">
     <p class="case-meta">{escape(p['year'])}{status}</p>
     <h3><a href="projects/{p['slug']}.html">{escape(p['title'])}</a></h3>
@@ -741,7 +789,7 @@ def case(p):
     <p class="case-note">{escape(c['num_note'])}</p>
     <ul class="case-did">{did}</ul>
     {skills_line(all_skills(p))}
-    <a class="case-link" href="projects/{p['slug']}.html">Read the case</a>
+    <a class="case-link" href="projects/{p['slug']}.html">Read the case</a>{hint}
   </div>
   <a class="case-media" href="projects/{p['slug']}.html" tabindex="-1" aria-hidden="true">{media}</a>
 </article>"""
@@ -836,7 +884,7 @@ def index_page():
 </div></section>
 
 {GAME_TAG}<section class="work" id="work"><div class="wrap">
-  <h2 class="work-h">Selected work</h2>
+  <h2 class="work-h">Projects</h2>
 {chr(10).join(case(p) for p in cases)}
   <h2 class="ix-h" id="projects">Everything else</h2>
   <div class="ix-wrap" data-shape="forecast">
@@ -850,7 +898,16 @@ def index_page():
 <section class="outside" id="volunteering" data-shape="crowd"><div class="wrap outside-grid">
   <a class="outside-poster" href="projects/poster-design.html"><img src="assets/img/design/gamejam-poster-final.webp" alt="FUM Online Game Jam poster that I designed" loading="lazy"></a>
   <div>
-    <h2>Outside work</h2>
+    <h2>Arash IRL</h2>
+    <p class="outside-intro">I like helping people solve their problems, and a lot of what I do outside work is voluntary.</p>
+    <div class="outside-item">
+      <p class="outside-big">13 machines</p>
+      <h3>Tabu Wash, a laundry app for my dormitory</h3>
+      <p class="outside-org">Bonn, 2026, built in my free time</p>
+      <p>Residents kept walking down to find every machine busy. I wrote a web app, plus an Android wrapper, that shows which of the
+      13 washers and dryers in four buildings are free, runs a timer for your cycle and rings an alarm when your laundry is done.</p>
+      <a href="projects/tabu-wash.html">See the project</a>
+    </div>
     <div class="outside-item">
       <p class="outside-big">140+</p>
       <h3>Head of the university's video game society</h3>
@@ -898,7 +955,7 @@ def index_page():
 # The dot field behind each project header forms a small piece of data from that project (see GEN in signal.js).
 SHAPE = {"gras-dashboard": "clusters", "metaex-lab": "review", "traffic-forecasting": "forecast",
          "n8n-automation": "funnel", "termincheck": "ticks", "unbound-games": "growth",
-         "repolarity-studio": "suspect", "diplomatic-chess": "board", "skydive": "descent", "poster-design": "crowd"}
+         "repolarity-studio": "suspect", "tabu-wash": "ticks", "diplomatic-chess": "board", "skydive": "descent", "poster-design": "crowd"}
 
 
 def embed_html(p, base):
@@ -937,6 +994,8 @@ def project_page(i, p):
     if p.get("repo"):
         links += f'<a class="btn btn-solid" href="{p["repo"]}">View code on GitHub</a>'
         links += f'<p class="repo-url">{escape(p["repo"].replace("https://", ""))}</p>'
+    if p.get("live"):
+        links += f'<a class="btn btn-line" href="{p["live"]}">Open the app</a>'
     if p.get("store"):
         links += f'<a class="btn btn-line" href="{p["store"]}">Store page</a>'
     if not links:
