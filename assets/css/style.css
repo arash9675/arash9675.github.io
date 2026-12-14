@@ -696,7 +696,7 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .sa-st { stroke: var(--ink-3); }
 .sa-doc { transform-box: fill-box; transform-origin: 30% 100%; animation-name: sa-doc; }
 @keyframes sa-doc { 0%, 68% { transform: none; opacity: 1; } 78% { transform: translate(-30px, -14px) rotate(-14deg); opacity: 0; }
-  79% { transform: translate(12px, 12px); opacity: 0; } 81% { transform: translate(12px, 12px); opacity: 1; } 87%, 100% { transform: none; opacity: 1; } }
+  79% { transform: translate(2px, 2px); opacity: 0; } 84% { transform: translate(2px, 2px); opacity: 1; } 90%, 100% { transform: none; opacity: 1; } }
 /* no motion wanted: show the finished table with the unsure value in review, no beam, no phase 2 */
 @media (prefers-reduced-motion: reduce) {
   .sa-scan * { animation: none !important; } .sa-beamg { display: none; } .sa-hl { opacity: .35; }
