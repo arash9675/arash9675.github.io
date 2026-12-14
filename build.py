@@ -593,7 +593,10 @@ def word_cloud():
     return ('<div class="wcloud" role="img" aria-label="Topics from my master\'s courses">' + words + '</div>'
             '<p class="wc-key"><span class="wc-d">data analysis</span> <span class="wc-i">intelligent systems</span> '
             '<span class="wc-s">security and human–AI</span></p>')
-ART_GAMES, ART_STUDY, ART_BI, ART_NOW = story_svg("games"), word_cloud(), story_svg("bi"), story_svg("globe")
+ART_NOW = ('<div class="sa-pair" data-pair="gras">' + story_svg("globe") + '<p class="sa-cap">Forest-map dashboard: Brazil and Uganda</p></div>'
+           + '<div class="sa-pair" data-pair="metaex">' + story_svg("scan")
+           + '<p class="sa-cap">Systematic reviews: one paper read and checked, then the whole corpus (example values)</p></div>')
+ART_GAMES, ART_STUDY, ART_BI = story_svg("games"), word_cloud(), story_svg("bi")
 
 JOB_SKILLS = {
     "Solo Game Developer (side project)": ["Godot", "Game design", "Prototyping"],
@@ -686,7 +689,7 @@ def foot():
 PROJECTS.sort(key=lambda p: (p["start"], bool(p.get("featured"))), reverse=True)
 CASES = {
     "gras-dashboard": {
-        "shape": "clusters",
+        "shape": "globe",
         "num": '89.8% <small>vs</small> 37.5%',
         "num_note": "tree cover that two global maps see inside the same 198 polygons, all of them forest before 2020",
         "did": ["Earth Engine to PostGIS pipeline on a 10 m grid", "Bootstrap intervals and k-means clusters per region",
@@ -871,11 +874,11 @@ def index_page():
       <h3>From skills to finished products</h3>
       <p>In my two latest projects I combined what each step taught me and took it all the way to something people can use.</p>
       <dl class="courses">
-        <div><dt><a href="projects/gras-dashboard.html">Forest-map comparison dashboard</a></dt><dd>The ETL and validation habits from
+        <div><dt><a href="projects/gras-dashboard.html" data-pair="gras">Forest-map comparison dashboard</a></dt><dd>The ETL and validation habits from
         Toyota built the pipeline from Earth Engine into PostGIS. Spatio-temporal analysis from my master's gave the statistics:
         bootstrap intervals and k-means clusters per region. The dashboard work turned it into one screen with an AI assistant
         that answers only from the data and checks its own numbers.</dd></div>
-        <div><dt><a href="projects/metaex-lab.html">Automating systematic reviews with open-weight LLMs</a></dt><dd>Data
+        <div><dt><a href="projects/metaex-lab.html" data-pair="metaex">Automating systematic reviews with open-weight LLMs</a></dt><dd>Data
         science courses shaped the benchmark: 8+ set-ups scored against expert coding of 54 papers and 467 tests. Security
         and human–AI work shaped the design: everything runs on the lab's own server, so papers never leave the university.
         Pipeline experience built the corpus pipeline that found about 1,075 suitable papers in five venues.</dd></div>
@@ -901,27 +904,33 @@ def index_page():
     <h2>Arash IRL</h2>
     <p class="outside-intro">I like helping people solve their problems, and a lot of what I do outside work is voluntary.</p>
     <div class="outside-item">
-      <p class="outside-big">13 machines</p>
-      <h3>Tabu Wash, a laundry app for my dormitory</h3>
-      <p class="outside-org">Bonn, 2026, built in my free time</p>
-      <p>Residents kept walking down to find every machine busy. I wrote a web app, plus an Android wrapper, that shows which of the
-      13 washers and dryers in four buildings are free, runs a timer for your cycle and rings an alarm when your laundry is done.</p>
-      <a href="projects/tabu-wash.html">See the project</a>
-    </div>
-    <div class="outside-item">
-      <p class="outside-big">140+</p>
-      <h3>Head of the university's video game society</h3>
-      <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
-      <p>We ran the FUM Online Game Jam, 48 hours with more than 140 participants, finalists and sponsors, and held
-      Unity and game design workshops. I designed every poster and social media visual myself, including the one on the left.</p>
-      <a href="projects/poster-design.html">See the posters</a>
-    </div>
-    <div class="outside-item">
-      <p class="outside-big">Since 09/2026</p>
       <h3>Network mentor in my student dormitory</h3>
-      <p class="outside-org">Bonn, voluntary</p>
+      <p class="outside-org">Bonn, voluntary, since 09/2026</p>
       <p>When a resident's Internet stops working, I'm the person they knock on. I fix their connections and set up
       access for everyone who moves in, so new arrivals are online from their first day.</p>
+      <p>Talking to residents, I kept hearing the same complaint about the laundry room: people carried their basket down to the
+      basement only to find every machine busy, and a broken machine could sit unnoticed for days. As my first initiative in the role I launched
+      <a href="projects/tabu-wash.html">Tabu Wash</a>, a web app with an Android wrapper. It shows which washers and dryers in our
+      four buildings are free, rings when your cycle is done, and lets neighbours report a faulty machine. Residents make fewer
+      wasted trips downstairs, and problems reach the people who can fix them.</p>
+      <a href="projects/tabu-wash.html">See the app</a>
+    </div>
+    <div class="outside-item">
+      <h3>Ashianeh, a guide for Iranians in North Rhine-Westphalia</h3>
+      <p class="outside-org">Bonn, voluntary, 2026</p>
+      <p>Newcomers from Iran keep asking the same questions about residence permits, jobs, housing and paperwork, and the
+      answers are scattered across offices and group chats. I built <a href="https://ashianeh.de">ashianeh.de</a> to collect them
+      in one place, in Persian, English and German: the official answer next to what Iranians in Bonn and Cologne actually
+      experienced, plus offices, doctors and Iranian businesses across the region with their current status. I host and run it
+      myself on my own server.</p>
+      <a href="https://ashianeh.de">Visit ashianeh.de</a>
+    </div>
+    <div class="outside-item">
+      <h3>Head of the university's video game society</h3>
+      <p class="outside-org">Ferdowsi University of Mashhad, 2020–2021</p>
+      <p>I led the society's team and we ran the FUM Online Game Jam: 48 hours, more than 140 participants, finalists and sponsors.
+      We also held Unity and game design workshops, and I designed every poster and social media visual myself, including the one on the left.</p>
+      <a href="projects/poster-design.html">See the posters</a>
     </div>
   </div>
 </div></section>
@@ -953,7 +962,7 @@ def index_page():
 
 
 # The dot field behind each project header forms a small piece of data from that project (see GEN in signal.js).
-SHAPE = {"gras-dashboard": "clusters", "metaex-lab": "review", "traffic-forecasting": "forecast",
+SHAPE = {"gras-dashboard": "globe", "metaex-lab": "review", "traffic-forecasting": "forecast",
          "n8n-automation": "funnel", "termincheck": "ticks", "unbound-games": "growth",
          "repolarity-studio": "suspect", "tabu-wash": "ticks", "diplomatic-chess": "board", "skydive": "descent", "poster-design": "crowd"}
 

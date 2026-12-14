@@ -18,6 +18,13 @@
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
     onScroll();
+    // Story "Now": a picture and its project link light up together on hover or focus (style.css .pair-on)
+    const pairEls = [...document.querySelectorAll('[data-pair]')];
+    pairEls.forEach(el => {
+      const set = on => pairEls.forEach(o => { if (o.dataset.pair === el.dataset.pair) o.classList.toggle('pair-on', on); });
+      el.addEventListener('pointerenter', () => set(true)); el.addEventListener('pointerleave', () => set(false));
+      el.addEventListener('focus', () => set(true)); el.addEventListener('blur', () => set(false));
+    });
     if (calm) return;
 
     // Story pictures fade in as their chapter scrolls in (style.css .js-art)
@@ -48,7 +55,7 @@
       sp: 0.4 + Math.random() * 0.8, sig: i % 9 === 0
     }));
     // Each section's formation is a small piece of data behaviour, not a picture:
-    // growth = players rising after small tweaks, clusters = k-means groups in the forest polygons,
+    // growth = players rising after small tweaks, globe = the forest dashboard's two countries on a sliced world disk,
     // review = 80% of answers auto-accepted and 20% sent to a human, forecast = a series with its prediction band,
     // crowd = 140 people at the game jam, histogram = a distribution settling into shape.
     // Each returns, per dot, [x, y, kind] in a 0..1 box; kind 0 = grey, 1 = signal, -1 = not used (fades out).
@@ -95,6 +102,22 @@
         const cnt = new Array(bins).fill(0); bin.forEach(b => cnt[b]++);
         const top = Math.max(...cnt), h = new Array(bins).fill(0);
         return { ar: 0.45, pts: bin.map(b => [b / (bins - 1), 1 - (h[b]++) / top, Math.abs(b - mid) < 2 ? 1 : 0]) };
+      },
+      globe: () => {  // forest-map dashboard: the world as a sliced disk (same view as the story globe), Brazil and Uganda in signal
+        // rows from globe.py's projection, rasterised: '.' sea, 'l' land, 'h' study country; 96 x 48 cells
+        const G = ["                                      ..lllllll...........                                      ","                               lll..llll.......l..........lll.lll                               ","                           .lll......................l....l.lll.l.lll                           ","                       ..lllll......................ll.ll..llllllllllllll                       ","                    lllllll.l..........................lllllllllllllllllllll                    ","                 lllllllll................................lllllll.lllllllllllll                 ","               lllll..................................llllll....l.ll.llll....ll.l               ","             lllll....................................lllll............l..lllllll.l             ","           lllll........................................lllllllllll.........l.lllll.l           ","          llll........................................llllllllllllllll...ll.....llllll          ","        llll.........................................lllllllllllllllllllllllllllllllllll        ","       l..l.......................................llllllllllllllllllllllllllllllllllll.ll       ","      ...l.......................................llllllllllllllllllllllllllllllllll.llll.l      ","     ............................................lllllllllllllllllllllllllllllllllll.lllll.     ","    .....ll......................................llllllllllllllllllllllllllllllllllll.lllll.    ","   l............................................llllllllllllllllllllllllllllllllllllll..llll.   ","  llll...........................................llllllllllllllllllllllllllllllllllllll.lll...  ","  .lll.............................................lllllllllllllllllllllllllllllllllllllll....  "," ...l...llllllll.....................................lllllllllllllllllllllllllllllllllllllll... "," ....l.lllllllllll.....................................lll..ll.....lllllllllllllllllllllllll... "," ......llllllllhlllllh................................................llllllllllllllllllllll... ",".......llllllhhhlhhhhhh...............................................llllllllllllllhhlllll.....","......llllhhhhhhhhhhhhhhhhh...........................................lllllllllllllhhhllll......",".....llllllhhhhhhhhhhhhhhhhhhhhh.......................................llllllllllllllllll.......",".....llllhhhhhhhhhhhhhhhhhhhhhhhhh......................................llllllllllllllll........","......lllhhhhhhhhhhhhhhhhhhhhhhhhh......................................llllllllllllllll........",".......llhlhlhhhhhhhhhhhhhhhhhhh.........................................lllllllllllllll........"," ......llllllllhhhhhhhhhhhhhhhh.........................................llllllllllllllll....... "," .......lllllllllhhhhhhhhhhhhhhh.......................................lllllllllllllllll....... "," ..........llllllllhhhhhhhhhhhh........................................llllllllllllllll..ll.... ","  ..........lllllllhhhhhhhhhhhh........................................lllllllllllll....ll....  ","  ...........llllllllhhhhhhh............................................llllllllllll...ll.....  ","   ..........lllllllllhhhh.............................................llllllllllll....l.....   ","    ..........llllllllhhhh..............................................lllllllll...........    ","     .........llllllllhhhh..............................................lllllll............     ","      .........llllllllll...............................................lllll.............      ","       .........llllllll.................................................................       ","        .........llllll.................................................................        ","          ........llll................................................................          ","           .........lll..............................................................           ","             ........lll...........................................................             ","               .......ll....l....................................................               ","                 ........lll...................................................                 ","                    ........................................................                    ","                       ...........l......................................                       ","                           .......l...............................l..                           ","                               ......ll.........lllllllllllllllll                               ","                                      llllllllllllllllllll                                      "];
+        const land = [], rim = [];
+        G.forEach((row, j) => [...row].forEach((ch, i) => {
+          if (ch === 'l' || ch === 'h') land.push([(i + .5) / 96, (j + .5) / 48, ch === 'h' ? 1 : 0]);
+        }));
+        const nr = Math.min(220, Math.max(0, N - land.length));
+        for (let k = 0; k < nr; k++) { const a = k / nr * 6.283; rim.push([.5 + Math.cos(a) * .505, .5 + Math.sin(a) * .505, 0]); }
+        // fewer dots than land cells (small screens): keep an even subset, every study-country cell first
+        let use = land;
+        if (land.length > N) { const hot = land.filter(p => p[2]), rest = land.filter(p => !p[2]), k = rest.length / (N - hot.length);
+          use = hot.concat(Array.from({ length: N - hot.length }, (_, i) => rest[Math.floor(i * k)])); }
+        const pts = use.concat(rim);
+        return { ar: 1, under: true, pts: Array.from({ length: N }, (_, i) => i < pts.length ? pts[i] : [R(), R(), -1]) };
       },
       // Project pages
       board: () => {  // Diplomatic Chess: the floating dots settle into the board under the looping mate (mate-loop.js)
@@ -198,6 +221,13 @@
         let w = x1 - x0, h = Math.min(y1 - y0, w * sh.ar * (sh.sz ? 0.8 : 1));
         w = Math.min(w, h / sh.ar);
         return [x1 - w, y0 + (y1 - y0 - h) / 2, w, h];
+      }
+      // The globe is a picture, not a texture: on wide screens it sits whole in the free space under the screenshot.
+      const md = sh.under && !small && s.querySelector('.case-media');
+      if (md) {
+        const m = md.getBoundingClientRect(), a = s.getBoundingClientRect();
+        const y0 = m.bottom + 32, y1 = a.bottom, h = Math.min(y1 - y0, m.width * 0.6);
+        if (h > 160) return [m.left + (m.width - h / sh.ar) / 2, y0 + (y1 - y0 - h) / 2, h / sh.ar, h];
       }
       // The shape fills most of the screen behind the content, faint enough that text stays readable.
       const bw = W * (small ? 0.94 : 0.86);
