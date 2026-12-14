@@ -870,19 +870,21 @@ def index_page():
       <h3>Business intelligence at Toyota</h3>
       <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
       five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></div></li>
-    <li><figure class="story-art">{ART_NOW}</figure><span class="story-when">Now</span><div>
+    <li class="story-now"><span class="story-when">Now</span><div>
       <h3>From skills to finished products</h3>
-      <p>In my two latest projects I combined what each step taught me and took it all the way to something people can use.</p>
-      <dl class="courses">
-        <div><dt><a href="projects/gras-dashboard.html" data-pair="gras">Forest-map comparison dashboard</a></dt><dd>The ETL and validation habits from
-        Toyota built the pipeline from Earth Engine into PostGIS. Spatio-temporal analysis from my master's gave the statistics:
-        bootstrap intervals and k-means clusters per region. The dashboard work turned it into one screen with an AI assistant
-        that answers only from the data and checks its own numbers.</dd></div>
-        <div><dt><a href="projects/metaex-lab.html" data-pair="metaex">Automating systematic reviews with open-weight LLMs</a></dt><dd>Data
-        science courses shaped the benchmark: 8+ set-ups scored against expert coding of 54 papers and 467 tests. Security
-        and human–AI work shaped the design: everything runs on the lab's own server, so papers never leave the university.
-        Pipeline experience built the corpus pipeline that found about 1,075 suitable papers in five venues.</dd></div>
-      </dl></div></li>
+      <p>In my two latest projects I combined what each step taught me and took it all the way to something people can use.</p></div>
+      <div class="now-cards">
+        <article class="now-card sa-pair" data-pair="gras"><figure class="story-art">{story_svg("globe")}</figure>
+        <h4><a href="projects/gras-dashboard.html" data-pair="gras">Forest-map comparison dashboard</a></h4>
+        <p>The ETL and validation habits from Toyota built the pipeline from Earth Engine into PostGIS. Spatio-temporal analysis
+        from my master's gave the statistics: bootstrap intervals and k-means clusters per region. The dashboard work turned it
+        into one screen with an AI assistant that answers only from the data and checks its own numbers.</p></article>
+        <article class="now-card sa-pair" data-pair="metaex"><figure class="story-art">{story_svg("scan")}</figure>
+        <h4><a href="projects/metaex-lab.html" data-pair="metaex">Automating systematic reviews with open-weight LLMs</a></h4>
+        <p>Data science courses shaped the benchmark: 8+ set-ups scored against expert coding of 54 papers and 467 tests.
+        Security and human–AI work shaped the design: everything runs on the lab's own server, so papers never leave the
+        university. Pipeline experience built the corpus pipeline that found about 1,075 suitable papers in five venues.</p></article>
+      </div></li>
   </ol>
 </div></section>
 
