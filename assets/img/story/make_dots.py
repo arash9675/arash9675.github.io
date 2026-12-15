@@ -75,60 +75,65 @@ def games():
     return p
 
 
-# Passed master's courses (Transcript of Records, Uni Bonn, 15 Oct 2026) with their credits, grouped by area;
-# topics are taken from each course's "Contents" in the module handbook (MSc Computer Science, March 2026).
+# Master's courses (Transcript of Records, Uni Bonn, 15 Oct 2026; topics from the module handbook, March 2026), drawn as
+# three dot clusters with no names or numbers. Each course is a patch of dots (more credits, more dots). A course that spans
+# two areas has weights in both, so its dots spread over both clusters and the gap between them: the clusters tangle.
+# Areas: D data analysis, I intelligent systems, S security and human-AI interaction.
+# (credits, {area: weight}, passed?)   Technical Neural Nets left out (not passed, no longer attempted).
 COURSES = [
-    ("Data analysis", "k", [
-        ("Foundations of Data Science", 9, "high-dimensional data, SVD, learning"),
-        ("Lab Data Science in Practice", 9, "ML on real-world datasets"),
-        ("Spatio-Temporal Data Analytics", 6, "spatio-temporal data, predictive models"),
-        ("Biomedical Data Science and AI", 6, "Bayesian inference, tests, PCA, HMMs"),
-        ("Seminar Data Mining & Learning", 4, "data-mining and learning papers"),
-    ]),
-    ("Intelligent systems", "k", [
-        ("Robot Learning", 6, "reinforcement learning, MDPs, imitation"),
-        ("Seminar AI Ethics", 4, "AI safety and alignment research"),
-    ]),
-    ("Security and human–AI interaction", "h", [
-        ("Secure Software Engineering", 6, "threat modeling, secure coding"),
-        ("Side Channel Attacks", 6, "timing, cache attacks, Spectre"),
-        ("Human Factors of Security & Privacy", 6, "user studies"),
-        ("Security in Digital Supply Chains", 6, "supply-chain attacks, adversarial ML"),
-    ]),
+    (9, {"D": 1}, True),                    # Foundations of Data Science
+    (9, {"D": .85, "I": .15}, True),        # Lab Data Science in Practice
+    (6, {"D": 1}, True),                    # Spatio-Temporal Data Analytics
+    (6, {"D": .55, "I": .45}, True),        # Biomedical Data Science and AI (Bayesian inference, HMMs)
+    (4, {"D": .7, "I": .3}, True),          # Seminar Data Mining & Learning
+    (6, {"I": 1}, True),                    # Robot Learning
+    (4, {"I": .5, "S": .5}, True),          # Seminar AI Ethics (AI safety and alignment)
+    (6, {"S": 1}, True),                    # Secure Software Engineering
+    (6, {"S": 1}, True),                    # Side Channel Attacks
+    (6, {"S": .6, "D": .4}, True),          # Human Factors of Security & Privacy (user studies)
+    (6, {"S": .55, "I": .45}, True),        # Security in Digital Supply Chains (adversarial ML)
+    (6, {"D": .5, "I": .5}, False),         # Principles of ML
+    (6, {"D": 1}, False),                   # Algorithms for Data Science
+    (6, {"D": .8, "S": .2}, False),         # Visual Data Analysis
+    (6, {"I": 1}, False),                   # Artificial Life
+    (6, {"I": 1}, False),                   # Humanoid Robotics
+    (6, {"I": .6, "D": .4}, False),         # Geometric Deep Learning
+    (6, {"D": .5, "I": .5}, False),         # Sensor Data Fusion
+    (6, {"D": 1}, False),                   # Audio Signal Processing
 ]
-# Courses attended (lectures or exercises done) whose exam is not passed yet; Technical Neural Nets left out.
-ATTENDED = "Principles of ML, Algorithms for Data Science, Visual Data Analysis, Artificial Life, Humanoid Robotics, Geometric Deep Learning, Sensor Data Fusion, Audio Signal Processing"
+AREAS = {"D": (72, 92), "I": (250, 96), "S": (162, 200)}
 
 
 def study():
-    # One row per passed course: name and topics on the left, one column of three dots per credit on the right.
-    total = sum(c for _, _, cs in COURSES for _, c, _ in cs)
-    p = Pic("sa-study", 320, 380, f"Passed master's courses by area, one dot column per credit, {total} credits in all")
-    y, x0 = 10, 228
-    for area, tone, courses in COURSES:
-        credits = sum(c for _, c, _ in courses)
-        p.text(0, y + 4, area, "sa-t sa-hott" if tone == "h" else "sa-t sa-strong")
-        p.text(316, y + 4, f"{credits} credits", "sa-t sa-s", "end")
-        y += 18
-        for name, cred, topics in courses:
-            p.text(0, y + 4, name, "sa-t sa-s sa-strong2")
-            p.text(0, y + 16, topics, "sa-t sa-xs")
-            for c in range(cred):
-                for j in range(3):
-                    p.dot(x0 + c * 9.5, y + j * 5, tone)
-            y += 26
-        y += 6
-    p.text(0, y + 6, f"{total} of 120 credits passed, transcript of October 2026", "sa-t sa-s")
-    # attended courses: wrapped small text
-    words, line, lines = ATTENDED.split(", "), "Also attended: ", []
-    for w in words:
-        if len(line) + len(w) > 66:
-            lines.append(line.rstrip()); line = ""
-        line += w + ", "
-    lines.append(line.rstrip(", "))
-    for i, l in enumerate(lines):
-        p.text(0, y + 24 + i * 13, l, "sa-t sa-xs")
-    p.h = int(y + 24 + len(lines) * 13)
+    p, r = Pic("sa-study", 320, 290, "Master's courses as three tangled dot clusters: data analysis, intelligent systems, "
+               "and security with human–AI interaction. Solid dots are passed courses, faint dots attended ones."), random.Random(5)
+    G = 5.2  # dots sit on a grid like the dot field; a taken cell is skipped, so cores are dense and edges thin out
+    taken = set()
+
+    def place(x, y, tone):
+        c = (round(x / G), round(y / G))
+        if c in taken or not (3 < c[0] * G < 317 and 24 < c[1] * G < 268):
+            return False
+        taken.add(c); p.dot(c[0] * G, c[1] * G, tone); return True
+
+    for cred, w, passed in sorted(COURSES, key=lambda c: not c[2]):  # passed first: they take the cores
+        areas, weights = list(w), list(w.values())
+        centre = [sum(AREAS[a][i] * w[a] for a in areas) for i in (0, 1)]
+        n = cred * (6 if passed else 3)
+        while n > 0:
+            for _ in range(8):  # a few tries before giving up on a dot
+                a = r.choices(areas, weights)[0]
+                cx, cy = AREAS[a]
+                # a mixed course spreads along the line between its areas, so its dots cross the gap
+                t = r.uniform(0, .9) if len(areas) > 1 else 0
+                x = cx + (centre[0] - cx) * t + gauss(r) * 17
+                y = cy + (centre[1] - cy) * t + gauss(r) * 14
+                if place(x, y, "g" if not passed else ("h" if a == "S" else "k")):
+                    break
+            n -= 1
+    p.text(4, 14, "Data analysis", "sa-t sa-strong")
+    p.text(316, 14, "Intelligent systems", "sa-t sa-strong", "end")
+    p.text(160, 284, "Security and human–AI interaction", "sa-t sa-hott", "middle")
     return p
 
 
