@@ -398,7 +398,7 @@ short horizons.</p>
         "summary": "A web app with an Android wrapper that shows which washers and dryers in my dormitory are free, "
                    "times your cycle and alerts you when your laundry is done.",
         "cover": "assets/img/laundry/cover.webp",
-        "facts": [("Type", "Volunteer project"), ("Users", "Residents of 4 buildings"), ("Machines", "13 washers and dryers"),
+        "facts": [("Type", "Volunteer project"), ("Users", "400–700 residents in 4 buildings"), ("Machines", "13 washers and dryers"),
                   ("Runs on", "My own server")],
         "stack": ["Python", "FastAPI", "Google Sheets API", "Web Push (VAPID)", "PWA", "Capacitor (Android)", "GitHub Actions", "nginx", "systemd"],
         "repo": "https://github.com/arash9675/laundry-project",
@@ -406,8 +406,12 @@ short horizons.</p>
         "role": "Built and run by me, in my free time, for the residents of my dormitory.",
         "body": """
 <h2>The problem</h2>
-<p>Our dormitory has 13 washers and dryers spread over four buildings. You could not see which were free, so people
-walked down for nothing, and finished laundry sat in machines because nobody knew the cycle was over.</p>
+<p>Our dormitory has four buildings, each with five to seven floors and 20 to 25 residents per floor: somewhere between
+400 and 700 people sharing 13 washers and dryers. The machines are busy almost all the time. You could not see which were
+free, so people carried their basket down for nothing, and finished laundry sat in machines because nobody knew the cycle was over.</p>
+<p>Broken machines hurt most. When a washer stops on an error mid-cycle, nobody notices until its owner comes back and finds
+the clothes still dirty. They have lost the whole cycle and have to queue again, and the next person often loads the
+same faulty machine.</p>
 
 <h2>What it does</h2>
 <ul>
