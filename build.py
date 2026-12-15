@@ -573,30 +573,14 @@ GAME_BTN = '\n    <button class="play-btn" type="button" hidden>Play the curve</
 
 # ---------------------------------------------------------------- story pictures
 # One finished picture per chapter of "How I got into data". They scroll in and out with their chapter (no dots here).
-# games/bi are drawn by hand, globe.svg is made from Natural Earth (world-atlas 110m) by an orthographic projection script.
+# games/study/bi/globe are drawn in dots by assets/img/story/make_dots.py (same look as the dot field); scan.svg is hand-drawn.
 def story_svg(name):
     return (ROOT / "assets" / "img" / "story" / f"{name}.svg").read_text(encoding="utf-8")
 
-# Master's word cloud: topics from the module handbook entries of the courses I passed (transcript, Oct 2026).
-# size 1-5; group d = data analysis, i = intelligent systems, s = security and human-AI interaction
-CLOUD = [
-    ("Machine learning", 5, "d"), ("Statistics", 4, "d"), ("Threat modeling", 4, "s"), ("Reinforcement learning", 3, "i"),
-    ("Spatio-temporal data", 4, "d"), ("Privacy", 4, "s"), ("Clustering", 3, "d"), ("AI safety", 3, "i"),
-    ("Side channels", 3, "s"), ("Data mining", 3, "d"), ("User studies", 3, "s"), ("Hypothesis testing", 2, "d"),
-    ("Imitation learning", 2, "i"), ("Secure coding", 2, "s"), ("PCA", 2, "d"), ("Spectre", 2, "s"),
-    ("High-dimensional data", 2, "d"), ("Policy gradients", 1, "i"), ("Supply-chain attacks", 2, "s"),
-    ("Bayesian inference", 1, "d"), ("Adversarial ML", 1, "s"), ("SVD", 1, "d"), ("Cryptography", 1, "s"),
-    ("Markov decision processes", 1, "i"), ("Hidden Markov models", 1, "d"), ("Predictive models", 1, "d"),
-]
-def word_cloud():
-    words = "".join(f'<span class="wc-{g} wc{n}">{escape(w)}</span> ' for w, n, g in CLOUD)
-    return ('<div class="wcloud" role="img" aria-label="Topics from my master\'s courses">' + words + '</div>'
-            '<p class="wc-key"><span class="wc-d">data analysis</span> <span class="wc-i">intelligent systems</span> '
-            '<span class="wc-s">security and human–AI</span></p>')
 ART_NOW = ('<div class="sa-pair" data-pair="gras">' + story_svg("globe") + '<p class="sa-cap">Forest-map dashboard: Brazil and Uganda</p></div>'
            + '<div class="sa-pair" data-pair="metaex">' + story_svg("scan")
            + '<p class="sa-cap">Systematic reviews: paper after paper read and checked (example values)</p></div>')
-ART_GAMES, ART_STUDY, ART_BI = story_svg("games"), word_cloud(), story_svg("bi")
+ART_GAMES, ART_STUDY, ART_BI = story_svg("games"), story_svg("study"), story_svg("bi")
 
 JOB_SKILLS = {
     "Solo Game Developer (side project)": ["Godot", "Game design", "Prototyping"],
