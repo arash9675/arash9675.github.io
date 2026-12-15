@@ -33,7 +33,7 @@
       el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
       el.addEventListener('focusin', on); el.addEventListener('focusout', off);
     });
-    let lureEl = null, lureR = null, lureRad = 240;
+    let lureEl = null, lureR = null, lureRad = 240, lureLast = null, lureDX = 0, lureDY = 0, lure0 = null, lureOX = 0, lureOY = 0;
 
     // Story pictures fade in as their chapter scrolls in (style.css .js-art)
     const arts = document.querySelectorAll('.story-art');
@@ -331,7 +331,15 @@
       }
       if (lure) { lureEl = lure; lureRad = lure.classList.contains('ix-row') ? 460 : 240; }  // wide, short rows reach further
       lureA += ((lure ? 1 : 0) - lureA) * Math.min(1, dt / 220);
-      if (lureEl && lureA > 0.01) { const r = lureEl.getBoundingClientRect(); lureR = [r.left - 14, r.top - 10, r.right + 14, r.bottom + 10]; } else lureR = null;
+      if (lureEl && lureA > 0.01) {
+        const r = lureEl.getBoundingClientRect(); lureR = [r.left - 14, r.top - 10, r.right + 14, r.bottom + 10];
+        // how far the entry moved since the last frame (scrolling), so the dots holding on to it move with it
+        lureDX = lureLast && lureLast[0] === lureEl ? r.left - lureLast[1] : 0; lureDY = lureLast && lureLast[0] === lureEl ? r.top - lureLast[2] : 0;
+        lureLast = [lureEl, r.left, r.top];
+        // where the entry was when it was picked: dots choose it from there, so the same group stays with it as it scrolls
+        if (!lure0 || lure0[0] !== lureEl) lure0 = [lureEl, r.left, r.top];
+        lureOX = r.left - lure0[1]; lureOY = r.top - lure0[2];
+      } else { lureR = null; lureLast = lure0 = null; lureDX = lureDY = lureOX = lureOY = 0; }
       const k = 1 - Math.pow(0.001, dt / 1000);  // frame-rate independent easing towards the target
       const baseA = small ? 0.4 : 0.45;  // loose floating dots: visible, but text keeps a paper halo (see style.css)
       for (let i = 0; i < N; i++) {
@@ -341,12 +349,13 @@
         let tx = d.hx * W + jx, ty = d.hy * H + jy, lit = 0;
         if (lureR && !used) {
           // nearest point on the entry's outline (dots inside are pushed out to the closest edge)
-          let cx = Math.min(Math.max(tx, lureR[0]), lureR[2]), cy = Math.min(Math.max(ty, lureR[1]), lureR[3]);
-          if (cx === tx && cy === ty) {
-            const e = [tx - lureR[0], lureR[2] - tx, ty - lureR[1], lureR[3] - ty], m = Math.min(...e);
+          const ex = tx + lureOX, ey = ty + lureOY;  // the dot's home, carried along by however far the entry has scrolled
+          let cx = Math.min(Math.max(ex, lureR[0]), lureR[2]), cy = Math.min(Math.max(ey, lureR[1]), lureR[3]);
+          if (cx === ex && cy === ey) {
+            const e = [ex - lureR[0], lureR[2] - ex, ey - lureR[1], lureR[3] - ey], m = Math.min(...e);
             if (m === e[0]) cx = lureR[0]; else if (m === e[1]) cx = lureR[2]; else if (m === e[2]) cy = lureR[1]; else cy = lureR[3];
           }
-          const dd = Math.hypot(cx - tx, cy - ty);
+          const dd = Math.hypot(cx - ex, cy - ey);
           if (dd < lureRad) { const w = (1 - dd / lureRad) ** (lureRad > 300 ? 1.4 : 2) * lureA; tx += (cx - tx) * w; ty += (cy - ty) * w; lit = w; }
         }
         if (used) {
@@ -354,6 +363,7 @@
           ty += (b[1] + q[1] * b[3] - ty) * f;
         }
         // once a board is fully formed it is locked to its squares, so it never trails behind while the page scrolls
+        if (lit) { const c = Math.min(1, lit * 4); d.x += lureDX * c; d.y += lureDY * c; }  // gathered dots ride along with the entry
         if (lock && used) { d.x = tx; d.y = ty; } else { d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; }
         let sig = (f > 0.5 && q && (used || !sh.free) ? q[2] === 1 : d.sig) || lit > 0.35;
         let ox = 0, oy = 0, grow = 0, glow = 0;
