@@ -403,8 +403,6 @@ short horizons.</p>
                   ("Languages", "Persian, English, German"), ("Runs on", "My own server")],
         "stack": ["Python", "BeautifulSoup", "lxml", "Regular expressions", "HTML", "CSS", "JavaScript"],
         "live": "https://ashianeh.de",
-        "role": "I started the project, exported the group chats, decided what may be published and run the site. The processing "
-                "scripts and the website were built with Claude, an AI assistant, and I reviewed every published entry.",
         "body": """
 <h2>The problem</h2>
 <p>Iranians who move to North Rhine-Westphalia ask the same questions again and again: how to renew a residence permit,
@@ -1136,7 +1134,7 @@ def project_page(i, p):
       {shots}
     </article>
     <aside class="p-side">
-      <div class="role"><h3>My role</h3><p>{escape(p['role'])}</p></div>
+      {f'<div class="role"><h3>My role</h3><p>{escape(p["role"])}</p></div>' if p.get('role') else ''}
       <div><h3>Tools</h3><ul class="tool-list">{tools}</ul></div>
       <div><h3>Links</h3>{links}</div>
     </aside>
