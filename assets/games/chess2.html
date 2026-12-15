@@ -1,9 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Diplomatic Chess</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
+/* Fonts ship inside the app (SIL Open Font License), so the game works offline. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
 /* Layout: an embassy desk at night. Board on the left framed like a document on blotter, the dossier panel on the right
    (status, move record, controls); stacks under 900px. One bold moment: the wax-seal verdict card when the game ends. */
 :root{
@@ -26,7 +28,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--ink);color:var(--paper)}
-body{font-family:var(--font);font-size:14px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);font-size:14px;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button{font:inherit;color:inherit}
 button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass);outline-offset:2px}
 .app{max-width:1240px;margin:0 auto;padding-block:12px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -123,7 +125,7 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
 .mv.cur{background:var(--brass-soft);box-shadow:inset 0 -2px 0 var(--brass)}
 .mv .fg{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin-right:1px}.mv .fg svg{width:100%;height:100%;display:block}
 .mv .s{color:var(--brass)}
-.empty{padding:18px;color:var(--muted);font-weight:500;line-height:1.55;max-width:40ch}
+.empty{font-variant-numeric:normal;padding:18px;color:var(--muted);font-weight:500;line-height:1.55;max-width:40ch}
 .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px 8px;border-top:1px solid var(--line)}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 12px}
 .btn{border:0;background:var(--desk-2);border-radius:4px;padding:10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
@@ -159,16 +161,104 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
 .rules .pcrow{display:flex;gap:14px;align-items:center;background:var(--ink);border-radius:4px;padding:12px 14px}
 .rules .pcrow svg{width:56px;height:56px;flex:none}
 .kbd{font-size:12px;color:var(--faint);padding:0 16px 12px;font-weight:500;line-height:1.4}
+.rules .credit{color:var(--muted);font-size:13px;margin-top:-4px}
+
+/* opponents: portrait medallions in each bot's wax colour, credentials on paper */
+.avatar.bot{background:none;box-shadow:none}.avatar.bot svg{width:100%;height:100%}
+.pbar{position:relative}
+.pname .rt{font-weight:600;font-size:13px;color:var(--muted)}
+.say{position:absolute;left:46px;bottom:-1px;z-index:25;max-width:calc(100% - 58px);padding:3px 10px 4px;background:var(--paper);color:var(--ink);border-radius:9px 9px 9px 2px;font-family:var(--display);font-style:italic;font-weight:500;font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.pbar.timed .say{max-width:calc(100% - 160px)}.pbar.mine.timed .say{max-width:calc(100% - 205px)}.pbar.mine .say{max-width:calc(100% - 104px)}
+.say.fresh{animation:sayin .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sayin{from{opacity:0;transform:translateY(5px) scale(.96)}}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.roster label{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.roster input{position:absolute;opacity:0;pointer-events:none}
+.roster .med{position:relative;width:100%;max-width:66px;aspect-ratio:1;border-radius:50%;transition:transform .12s}
+.roster .med svg{width:100%;height:100%;display:block}
+.roster .rt{font-size:13px;font-weight:700;color:var(--muted)}
+.roster input:checked + .med{box-shadow:0 0 0 2.5px var(--desk),0 0 0 4.5px var(--brass);transform:scale(1.04)}
+.roster input:checked ~ .rt{color:var(--brass)}
+.roster input:focus-visible + .med{outline:2px solid var(--paper);outline-offset:6px}
+.roster .won{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 2px var(--desk);display:grid;place-items:center}
+.roster .won svg{width:13px;height:13px}
+.dossier{background:var(--paper);color:var(--ink);border-radius:4px;padding:14px 16px 15px;display:grid;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.dossier h3{margin:0;font-family:var(--display);font-weight:650;font-size:23px;letter-spacing:-.015em;line-height:1.1;font-variation-settings:"opsz" 72}
+.dossier .role{font-weight:700;font-size:13px;color:#5a6274}
+.dossier .role b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dossier .bio{margin:0;font-size:14px;line-height:1.5;color:#3d4556;font-weight:500}
+.dossier q{font-family:var(--display);font-style:italic;font-size:16px;line-height:1.35;color:var(--seal-d)}
+.dossier .rec{font-size:12px;font-weight:600;color:#6f7686}
+.endcard .line{font-family:var(--display);font-style:italic;color:var(--seal-d);font-size:16px;margin-top:8px}
+@media (hover:none){.btn:not(.warn):not(.primary):not(.ghost):hover:not(:disabled){background:var(--desk-2)}.btn.ghost:hover:not(:disabled){background:transparent}.btn.primary:hover{background:var(--brass)}.mv:not(.cur):hover{background:none}.endcard .btn:not(.primary):hover{background:#ddd4bf}.endcard .btn.ghost:hover{background:transparent}}
+/* your portrait button and editor */
+.me{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.me svg{width:100%;height:100%;display:block}
+.dialog.mk{width:min(520px,100%)}
+.mkhead{display:flex;align-items:center;gap:18px}
+.mkprev{width:132px;height:132px;flex:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))}
+.mkprev svg{width:100%;height:100%;display:block}
+.mkside{display:grid;gap:8px;flex:1;max-width:170px}
+.mkside .btn{font-size:14px}
+.mktabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:2px 22px 4px}
+.mktabs::-webkit-scrollbar{display:none}
+.mktabs button{flex:none;border:0;border-radius:999px;padding:8px 13px;background:var(--desk-2);font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.mktabs button[aria-selected=true]{background:var(--brass-soft);color:var(--brass);box-shadow:inset 0 0 0 1.5px var(--brass)}
+.mkpanel{display:grid;gap:14px;min-height:150px}
+.mkrow > span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.mkrow > span b{color:var(--paper);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.tile{aspect-ratio:1;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--desk-2)}
+.tile{position:relative}.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:3px 0 4px;background:rgba(14,20,31,.78);font-size:12px;font-weight:700;color:var(--paper)}
+.tile svg{width:100%;height:100%;display:block}
+.tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--desk),0 0 0 4px var(--brass)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--desk),0 0 0 4px var(--brass)}
+/* time control picker */
+.tcbtn{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:4px;padding:11px 14px;background:var(--desk-2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);cursor:pointer;text-align:left}
+.tcbtn svg,.tccat svg{width:20px;height:20px;flex:none;color:var(--brass)}
+.tcbtn b{font-size:16px;font-weight:800}
+.tcbtn small{color:var(--muted);font-weight:600;font-size:13px}
+.tcbtn .chev{margin-left:auto;color:var(--muted);transition:transform .15s}
+.tcbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.tcpanel{display:grid;gap:12px;padding:12px;border-radius:4px;background:var(--ink)}
+.tcrow{display:grid;gap:7px}
+.tccat{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)}
+.tcopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tcopts button,.tcnone{border:0;border-radius:4px;padding:10px 4px;background:var(--desk-2);font-weight:700;font-size:14px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.tcopts button[aria-pressed=true],.tcnone[aria-pressed=true],.tccustom[data-on=true]{background:var(--brass-soft);color:var(--brass);box-shadow:inset 0 0 0 1.5px var(--brass)}
+.tccustom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-radius:4px;padding:8px 10px;background:var(--desk-2)}
+.step{display:flex;align-items:center;gap:6px;font-weight:700}
+.step button{width:30px;height:30px;border:0;border-radius:50%;background:var(--desk-3);font-weight:800;font-size:16px;cursor:pointer}
+.step output{min-width:28px;text-align:center;font-size:15px}
+.step small{color:var(--muted);font-weight:600}
+/* phrase chat */
+.chatbtn{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:var(--desk-2);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.chatbtn svg{width:19px;height:19px}
+.chatbtn:disabled{opacity:.45}
+.pbar.mine .say{background:var(--brass);border-radius:9px 9px 9px 2px}
+.overlay.sheet{align-items:flex-end;padding:0}
+.overlay.sheet .dialog{width:min(560px,100%);border-radius:10px 10px 0 0;max-height:78vh;animation:sheetin .2s ease-out}
+@keyframes sheetin{from{transform:translateY(30px);opacity:0}}
+.phrases{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phrases button{border:0;border-radius:18px 18px 18px 4px;padding:10px 12px;background:var(--paper);color:var(--ink);font-family:var(--display);font-style:italic;font-weight:500;font-size:15px;line-height:1.25;text-align:left;cursor:pointer}
+.phrases button:active{background:var(--brass)}
+.mute{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.mute input{width:18px;height:18px;accent-color:var(--brass)}
+@media (max-width:420px){.brand .mark{display:none}.top-actions{gap:6px}.top-actions .btn{padding:9px}.phrases{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:520px){.brand small{display:none}.top-actions .btn span{display:none}.clock{min-width:92px;font-size:20px}}
+@media (max-width:520px){.brand{font-size:21px;gap:8px}.brand .mark{width:32px;height:32px}.top-actions .btn span{display:none}.top-actions .btn{padding:9px 11px}.clock{min-width:88px;font-size:20px}}
 </style>
 
 <div class="app">
   <div class="top">
     <div class="brand"><div class="mark" id="brandMark"></div>Diplomatic Chess</div>
     <div class="top-actions">
+      <button class="btn ghost" id="soundBtn" type="button" aria-label="Sound"></button>
       <button class="btn ghost" id="rulesBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg><span>Rules</span></button>
       <button class="btn" id="newBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>New game</span></button>
+      <button class="me" id="meBtn" type="button" aria-label="Edit your portrait"></button>
     </div>
   </div>
 
@@ -190,17 +280,17 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
       <div class="status" id="status"></div>
       <div class="moves" id="moves"></div>
       <div class="nav">
-        <button class="btn" id="navFirst" type="button" aria-label="First move">|&#x25C0;&#xFE0E;</button>
+        <button class="btn" id="navFirst" type="button" aria-label="First move">&#x23EE;&#xFE0E;</button>
         <button class="btn" id="navPrev" type="button" aria-label="Previous move">&#x25C0;&#xFE0E;</button>
         <button class="btn" id="navNext" type="button" aria-label="Next move">&#x25B6;&#xFE0E;</button>
-        <button class="btn" id="navLast" type="button" aria-label="Latest move">&#x25B6;&#xFE0E;|</button>
+        <button class="btn" id="navLast" type="button" aria-label="Latest move">&#x23ED;&#xFE0E;</button>
       </div>
       <div class="actions">
         <button class="btn" id="undoBtn" type="button">Takeback</button>
         <button class="btn" id="flipBtn" type="button">Flip</button>
         <button class="btn" id="resignBtn" type="button">Resign</button>
       </div>
-      <div class="kbd">Drag or click to move. Arrow keys step through the game. Press S to turn sound <span id="sndState">off</span>.</div>
+      <div class="kbd">Tap a piece, then a square. Or drag it.</div>
     </aside>
   </div>
 </div>
@@ -215,6 +305,10 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
           <label><input type="radio" name="mode" id="m-local" value="local"><span>Pass and play</span></label>
         </div>
       </div>
+      <div class="field" id="f-level"><span>Opponent</span>
+        <div class="roster" id="roster" role="radiogroup" aria-label="Opponent"></div>
+        <div class="dossier" id="dossier" aria-live="polite"></div>
+      </div>
       <div class="field" id="f-color"><span>Your pieces</span>
         <div class="seg">
           <label><input type="radio" name="color" id="c-w" value="w" checked><span>White</span></label>
@@ -222,20 +316,10 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
           <label><input type="radio" name="color" id="c-b" value="b"><span>Black</span></label>
         </div>
       </div>
-      <div class="field" id="f-level"><span>Computer strength</span>
-        <div class="seg">
-          <label><input type="radio" name="level" id="l-easy" value="easy"><span>Easy</span></label>
-          <label><input type="radio" name="level" id="l-medium" value="medium" checked><span>Medium</span></label>
-          <label><input type="radio" name="level" id="l-hard" value="hard"><span>Hard</span></label>
-        </div>
-      </div>
       <div class="field"><span>Time control</span>
-        <div class="seg">
-          <label><input type="radio" name="tc" id="t-none" value="none" checked><span>No clock</span></label>
-          <label><input type="radio" name="tc" id="t-3" value="3+2"><span>3 + 2</span></label>
-          <label><input type="radio" name="tc" id="t-10" value="10+0"><span>10 min</span></label>
-          <label><input type="radio" name="tc" id="t-15" value="15+10"><span>15 + 10</span></label>
-        </div>
+        <button type="button" class="tcbtn" id="tcBtn" aria-expanded="false" aria-controls="tcPanel"></button>
+        <div class="tcpanel" id="tcPanel" hidden></div>
+        <input type="hidden" name="tc" id="tcInput" value="none">
       </div>
       <button class="btn primary" type="submit">Start game</button>
     </form>
@@ -246,7 +330,7 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
     <header><h2 id="rulesTitle">How Diplomatic Chess works</h2><button class="close" data-close type="button" aria-label="Close">&times;</button></header>
     <div class="body rules">
-      <div class="pcrow"><span id="rulesPc"></span><div>Diplomatic Chess is normal chess plus one piece per side: the <b>Diplomat</b>. Every normal rule stays; the Diplomat only adds new interactions.</div></div>
+      <div class="pcrow"><span id="rulesPc"></span><div>Diplomatic Chess is standard chess with one extra piece per side: the <b>Diplomat</b>.</div></div>
       <div><h3>Where the diplomats start</h3><p>White's diplomat starts on <b>a4</b> and Black's on <b>a5</b>, facing each other on the a-file, out of the way of the centre.</p></div>
       <div><h3>How the diplomat moves</h3><ul>
         <li>It moves like a queen, but only to empty squares.</li>
@@ -256,6 +340,36 @@ button:focus-visible,.seg label:focus-within span{outline:2px solid var(--brass)
         <li>A diplomat move uses your whole turn, and it can be used to escape zugzwang.</li>
       </ul></div>
       <div><h3>Everything else</h3><ul><li>Checkmate, stalemate, castling, en passant, promotion, the 50-move rule and threefold repetition work as in normal chess. A diplomat standing between king and rook blocks castling.</li><li>If your only legal piece is a resting diplomat and you are not in check, it is stalemate.</li><li>In notation the diplomat is <b>D</b>, for example <b>Df6</b>.</li></ul></div>
+      <p class="credit">Diplomatic Chess was designed by Arash Astanboos.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="mkDlg" hidden>
+  <div class="dialog mk" role="dialog" aria-modal="true" aria-labelledby="mkTitle">
+    <header><h2 id="mkTitle">Your portrait</h2><button class="close" data-close type="button" aria-label="Close">&times;</button></header>
+    <div class="body">
+      <div class="mkhead">
+        <div class="mkprev" id="mkPrev"></div>
+        <div class="mkside">
+          <button class="btn" id="mkRandom" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Random</button>
+          <button class="btn ghost" id="mkUndo" type="button" disabled>Undo</button>
+        </div>
+      </div>
+      <div class="mktabs" id="mkTabs" role="tablist" aria-label="Portrait parts"></div>
+      <div class="mkpanel" id="mkPanel" role="tabpanel"></div>
+      <button class="btn primary" id="mkSave" type="button">Save portrait</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay sheet" id="chatDlg" hidden>
+  <div class="dialog chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <header><h2 id="chatTitle">Say something</h2><button class="close" data-close type="button" aria-label="Close">&times;</button></header>
+    <div class="body">
+      <div class="mktabs" id="chatTabs" role="tablist" aria-label="Phrase categories"></div>
+      <div class="phrases" id="phrases"></div>
+      <label class="mute"><input type="checkbox" id="muteBox"><span>Hide your opponent’s messages</span></label>
     </div>
   </div>
 </div>
@@ -363,14 +477,30 @@ KE:[-50,-40,-30,-20,-20,-30,-40,-50,-30,-20,-10,0,0,-10,-20,-30,-30,-10,20,30,30
 };
 const cdist=s=>{const f=s&7,r=s>>3;return Math.max(3-f,f-4)+Math.max(3-r,r-4)};
 const mdist=(a,b)=>Math.abs((a&7)-(b&7))+Math.abs((a>>3)-(b>>3));
+const cheb=(a,b)=>Math.max(Math.abs((a&7)-(b&7)),Math.abs((a>>3)-(b>>3)));
+/* Personality: ST holds the bot's style weights, ME its colour. The bot judges positions through its own taste
+   (asymmetric evaluation), so a bot that loves attacking values its own pieces near your king, and so on. */
+let ST=null,ME=null;
 function evaluate(pos){
-  const b=pos.b;let s=0,npm=0,kw=-1,kb=-1,sw=-1,sb=-1;
+  const b=pos.b;let s=0,npm=0,kw=-1,kb=-1,sw=-1,sb=-1;const mat=ST&&ST.mat||1;
   for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const t=p[1];
     if(t==='K'){if(p[0]==='w')kw=i;else kb=i}else if(t==='S'){if(p[0]==='w')sw=i;else sb=i}else if(t!=='P')npm+=PV[t];}
   const endg=npm<=2600;
   for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const t=p[1];if(t==='S')continue;
     const w=p[0]==='w',idx=w?(7-(i>>3))*8+(i&7):i;
-    const v=PV[t]+(t==='K'?(endg?PST.KE:PST.K)[idx]:PST[t][idx]);s+=w?v:-v;}
+    const v=PV[t]*mat+(t==='K'?(endg?PST.KE:PST.K)[idx]:PST[t][idx]);s+=w?v:-v;}
+  if(ST&&ME){
+    const ek=ME==='w'?kb:kw,mk=ME==='w'?kw:kb;let x=0,cnt=0;
+    for(let i=0;i<64;i++){const p=b[i];if(!p)continue;cnt++;const t=p[1];
+      if(p[0]===ME){
+        if(ST.aggr&&ek>=0&&t!=='K'&&t!=='S'&&t!=='P')x+=ST.aggr*(7-cheb(i,ek));
+        if(ST.pawn&&t==='P')x+=ST.pawn*(ME==='w'?(i>>3)-1:6-(i>>3));
+        if(ST.king&&endg&&t==='K')x+=ST.king*(6-cdist(i));
+      }else if(ST.caution&&mk>=0&&t!=='K'&&t!=='S'&&t!=='P')x-=ST.caution*(7-cheb(i,mk));
+    }
+    if(ST.trade)x+=ST.trade*(34-cnt);
+    s+=ME==='w'?x:-x;
+  }
   if(endg&&kw>=0&&kb>=0&&Math.abs(s)>150){
     const strong=s>0?'w':'b',ek=strong==='w'?kb:kw,mk=strong==='w'?kw:kb,ms=strong==='w'?sw:sb;
     let bonus=12*cdist(ek)+4*(14-mdist(mk,ek));if(ms>=0)bonus+=3*(14-mdist(ms,ek));
@@ -382,6 +512,12 @@ function search(pos,opts){
   const deadline=Date.now()+(opts.time||1000),MATE=100000;let nodes=0,stop=false,canStop=false;
   const order=ms=>{for(const m of ms){let o=0;if(m.cap)o=10000+PV[m.cap[1]]*10-PV[pos.b[m.from][1]]/10;if(m.promo)o+=8000+PV[m.promo];if(m.castle)o+=50;m.o=o}ms.sort((a,b)=>b.o-a.o)};
   const tick=()=>{if(canStop&&(++nodes&1023)===0&&Date.now()>deadline)stop=true};
+  /* quiet-move ordering: killer moves (refuted a sibling at this ply) and history (often good anywhere) */
+  const KIL=[],HIST=new Int32Array(4096);
+  const same=(a,m)=>a&&a.from===m.from&&a.to===m.to;
+  const orderQ=(ms,ply)=>{const k=KIL[ply]||[];for(const m of ms){let o;
+      if(m.cap)o=10000+PV[m.cap[1]]*10-PV[pos.b[m.from][1]]/10;else if(same(k[0],m))o=9000;else if(same(k[1],m))o=8500;else o=Math.min(8000,HIST[m.from*64+m.to]);
+      if(m.promo)o+=8000+PV[m.promo];if(m.castle)o+=50;m.o=o}ms.sort((a,b)=>b.o-a.o)};
   function q(alpha,beta,ply){tick();if(stop)return 0;
     const stand=evaluate(pos);if(stand>=beta)return stand;if(stand>alpha)alpha=stand;if(ply>14)return stand;
     const c=pos.turn,ms=pos.pseudo(true);order(ms);
@@ -391,22 +527,41 @@ function search(pos,opts){
     const c=pos.turn,chk=pos.inCheck(c);if(chk&&ply<10)d++;
     if(d<=0)return q(alpha,beta,ply);
     if(pos.half>=100)return 0;
-    const ms=pos.pseudo(false);order(ms);let legal=0,best=-Infinity;
+    const ms=pos.pseudo(false);orderQ(ms,ply);let legal=0,best=-Infinity;
     for(const m of ms){pos.make(m);if(pos.inCheck(c)){pos.unmake();continue}legal++;
-      const s=-nm(d-1,-beta,-alpha,ply+1);pos.unmake();if(stop)return 0;
-      if(s>best)best=s;if(s>alpha)alpha=s;if(alpha>=beta)break}
+      let s;
+      /* late quiet moves get a cheaper, shallower look first; searched fully only if they surprise */
+      if(legal>4&&d>=3&&!chk&&!m.cap&&!m.promo&&!pos.inCheck(pos.turn)){s=-nm(d-2,-alpha-1,-alpha,ply+1);if(s>alpha&&!stop)s=-nm(d-1,-beta,-alpha,ply+1)}
+      else s=-nm(d-1,-beta,-alpha,ply+1);
+      pos.unmake();if(stop)return 0;
+      if(s>best)best=s;if(s>alpha)alpha=s;
+      if(alpha>=beta){if(!m.cap){const k=KIL[ply]||(KIL[ply]=[]);if(!same(k[0],m)){k[1]=k[0];k[0]={from:m.from,to:m.to}}HIST[m.from*64+m.to]+=d*d}break}}
     if(!legal)return chk?-MATE+ply:0;
     return best}
+  ST=opts.style||null;ME=pos.turn;
   const root=pos.legal();if(!root.length)return null;order(root);
+  /* root tastes: how much a bot likes diplomat moves, captures and giving check, whatever the search says */
+  for(const m of root){let t=0;if(ST){if(pos.b[m.from][1]==='S')t+=ST.dip||0;if(m.cap)t+=(ST.greed||0)*PV[m.cap[1]]/100;
+    if(ST.chk){pos.make(m);if(pos.inCheck(pos.turn))t+=ST.chk;pos.unmake()}}m.taste=t}
+  /* Moves within this margin of the best get exact scores, so noise, tastes and slips only choose among
+     moves the bot has really judged (otherwise a hanging-piece move could win on a lucky random number). */
+  const margin=Math.max(2*(opts.noise||0),opts.slip||0)+Math.max(0,...root.map(m=>m.taste));
   let bestMove=root[0];
   for(let d=1;d<=(opts.depth||4);d++){
     canStop=d>1;let alpha=-Infinity,best=null,bestS=-Infinity;
-    for(const m of root){pos.make(m);let s=-nm(d-1,-Infinity,-alpha,1);pos.unmake();if(stop)break;
+    for(const m of root){pos.make(m);let s=-nm(d-1,-Infinity,-(alpha-margin),1);pos.unmake();if(stop)break;
+      if(Math.abs(s)<MATE-200)s+=m.taste;
       if(opts.noise)s+=(Math.random()*2-1)*opts.noise;m.sc=s;if(s>bestS){bestS=s;best=m}if(s>alpha)alpha=s}
     if(stop)break;
     bestMove=best;root.sort((a,b)=>b.sc-a.sc);
     if(bestS>MATE-200||Date.now()>deadline)break;
   }
+  /* human-style slips: weaker bots sometimes play a plausible but worse move */
+  if(opts.blunder&&Math.random()<opts.blunder){
+    const top=bestMove.sc,pool=root.filter(m=>m!==bestMove&&m.sc>=top-opts.slip&&m.sc>-MATE+200);
+    if(pool.length)bestMove=pool[Math.floor(Math.random()*pool.length)];
+  }
+  ST=null;ME=null;
   return{from:bestMove.from,to:bestMove.to,promo:bestMove.promo||null};
 }
 </script>
@@ -420,8 +575,13 @@ const FILES='abcdefgh';
 const sqName=s=>FILES[s&7]+((s>>3)+1);
 const GF={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
 const GO={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
-const LEVELS={easy:{depth:1,time:500,noise:140,label:'Easy'},medium:{depth:3,time:900,noise:14,label:'Medium'},hard:{depth:9,time:2200,noise:0,label:'Hard'}};
-const TCS={'none':null,'3+2':[180,2],'10+0':[600,0],'15+10':[900,10]};
+/* Time controls, chess.com style: 'M+I' = M minutes each plus I seconds added per move; 'none' = no clock.
+   Category follows the usual rule on base + 40 x increment: under 3 min bullet, under 10 blitz, otherwise rapid. */
+const TC_PRESETS=[{cat:'Bullet',list:['1+0','1+1','2+1']},{cat:'Blitz',list:['3+0','3+2','5+0']},{cat:'Rapid',list:['10+0','15+10','30+0']}];
+function parseTC(tc){if(!tc||tc==='none')return null;const[m,i]=tc.split('+').map(Number);return[Math.round(m*60),i||0]}
+function tcCat(tc){const t=parseTC(tc);if(!t)return'Casual';const est=t[0]+40*t[1];return est<180?'Bullet':est<600?'Blitz':'Rapid'}
+function tcLabel(tc){const t=parseTC(tc);if(!t)return'No clock';const m=t[0]/60;return t[1]?`${m} | ${t[1]}`:`${m} min`}
+function tcText(tc){const t=parseTC(tc);if(!t)return'no clock';const m=t[0]/60,mm=`${m} minute${m===1?'':'s'}`;return t[1]?`${mm} plus ${t[1]} second${t[1]===1?'':'s'} a move`:`${mm} each`}
 const DIP_START={w:24,b:32}; // a4, a5
 const VS='︎';
 
@@ -458,6 +618,209 @@ function diplomatSVG(c,mono){
 }
 $('#brandMark').innerHTML=diplomatSVG('w');$('#rulesPc').innerHTML=diplomatSVG('w');
 
+/* Bot portraits: one construction for all (seal ground, coat, neck, head, hair, signature accessory). viewBox 0 0 64 64. */
+const INK='#172030',PAPER='#ece5d4',BRASS='#c9a259';
+
+const eyes=(y=29,sp=4.6,c=INK)=>`<circle cx="${32-sp}" cy="${y}" r="1.35" fill="${c}"/><circle cx="${32+sp}" cy="${y}" r="1.35" fill="${c}"/>`;
+const head=(skin)=>`<rect x="28.5" y="36" width="7" height="8" fill="${skin}"/><ellipse cx="32" cy="28.5" rx="9.6" ry="11" fill="${skin}"/>`;
+const coat=(c,extra='')=>`<path d="M9 66c1-13 10-20 23-20s22 7 23 20z" fill="${c}"/>${extra}`;
+const AV={
+pip:{bg:'#c98a3a',draw:()=>coat('#2b3a55','<path d="M26 46l6 7 6-7z" fill="'+PAPER+'"/><path d="M40 47l6 19h-5l-4-16z" fill="#7a4a1c"/>')
+  +head('#f0c9a4')+eyes(30)+'<path d="M29.5 35c1.6 1.2 3.4 1.2 5 0" stroke="'+INK+'" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="25.5" cy="32.5" r=".7" fill="#c47a52"/><circle cx="27.3" cy="33.6" r=".7" fill="#c47a52"/><circle cx="38.5" cy="32.5" r=".7" fill="#c47a52"/><circle cx="36.7" cy="33.6" r=".7" fill="#c47a52"/>'
+  +'<path d="M22.2 25.5c0-8 4.4-12.2 9.8-12.2s9.8 4.2 9.8 12.2z" fill="#2b3a55"/><path d="M22 25h22.5c2.2 0 3 2.2.8 2.6l-23.3.1z" fill="#1d2840"/><rect x="29" y="15.5" width="6" height="3" rx="1" fill="'+BRASS+'"/>'
+  +'<path d="M23 26c-1.5 2-1.6 4-1 6M41 26c1.5 2 1.6 4 1 6" stroke="#8a4f22" stroke-width="2.6" stroke-linecap="round"/>'},
+nell:{bg:'#5e7b5c',draw:()=>coat('#a9876a','<path d="M24 47l8 19 8-19c-2.5-1-5.2-1.5-8-1.5s-5.5.5-8 1.5z" fill="'+PAPER+'"/><circle cx="32" cy="56" r="1.2" fill="'+INK+'"/><circle cx="32" cy="61" r="1.2" fill="'+INK+'"/>')
+  +head('#f3d6bd')+'<circle cx="32" cy="13" r="5.4" fill="#8b6f5a"/><path d="M22.4 29c-1-10 3.4-15.4 9.6-15.4s10.6 5.4 9.6 15.4c-1.6-5-4.6-8.2-9.6-8.6-5 .4-8 3.6-9.6 8.6z" fill="#8b6f5a"/>'
+  +'<circle cx="27.4" cy="29.3" r="3.4" fill="none" stroke="'+BRASS+'" stroke-width="1.2"/><circle cx="36.6" cy="29.3" r="3.4" fill="none" stroke="'+BRASS+'" stroke-width="1.2"/><path d="M30.8 29.3h2.4" stroke="'+BRASS+'" stroke-width="1.2"/>'
+  +eyes(29.4)+'<path d="M30 35.2h4" stroke="#a5674c" stroke-width="1.2" stroke-linecap="round"/>'},
+holt:{bg:'#8e3b2f',draw:()=>coat('#3d4b36','<rect x="11" y="49" width="11" height="4" rx="1.5" fill="'+BRASS+'"/><rect x="42" y="49" width="11" height="4" rx="1.5" fill="'+BRASS+'"/><path d="M27 46h10l-5 6z" fill="#2c3727"/><circle cx="32" cy="57" r="1.3" fill="'+BRASS+'"/><circle cx="32" cy="62" r="1.3" fill="'+BRASS+'"/>')
+  +head('#eab79a')+eyes(29.5)+'<path d="M26.6 26.6l3.6.8M37.4 26.6l-3.6.8" stroke="'+INK+'" stroke-width="1.3" stroke-linecap="round"/>'
+  +'<path d="M24.5 34.6c2.6-2.4 5.2-2.4 7.5-.6 2.3-1.8 4.9-1.8 7.5.6-2 1.9-4.6 2.2-7.5.8-2.9 1.4-5.5 1.1-7.5-.8z" fill="#e9e3d6"/>'
+  +'<path d="M20.5 22.5c0-6 5-10 11.5-10s11.5 4 11.5 10z" fill="#3d4b36"/><path d="M19 22h26c1.4 0 1.4 3-.4 3.2-4 .7-8.6 1-12.6 1s-8.6-.3-12.6-1c-1.8-.2-1.8-3.2-.4-3.2z" fill="#1f2a1c"/><path d="M28.5 18.5h7" stroke="'+BRASS+'" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="15.8" r="1.6" fill="'+BRASS+'"/>'},
+odile:{bg:'#47698c',draw:()=>coat('#1f2b3e','<path d="M22 47c3 5 6.5 7 10 7s7-2 10-7c-3-1-6.5-1.4-10-1.4s-7 .4-10 1.4z" fill="#d9b56c"/><path d="M30 53l-3 13h4l2-12z" fill="#c29a50"/>')
+  +head('#d9a37f')+'<path d="M21 37c-1.2-14 2.8-21.6 11-21.6s12.2 7.6 11 21.6l-3.2.2c.6-6-.4-10-2.2-12.6-2.6 1.2-6.6 1.6-11.8.6-1.6 2.6-2.4 6.6-1.8 12z" fill="#2b2220"/>'
+  +'<path d="M22.2 25.4c3.4-6 13.6-7 19.6 0" stroke="#2b2220" stroke-width="3" fill="none"/>'
+  +eyes(29.4)+'<path d="M29.6 34.8c1.6.9 3.2.9 4.8 0" stroke="#8c3d3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+  +'<path d="M41.6 27.4a3 3 0 0 1 0 6" stroke="'+PAPER+'" stroke-width="1.6" fill="none"/><path d="M42.6 33.4c-.4 3.6-3 5.6-6.4 5.8" stroke="'+PAPER+'" stroke-width="1.2" fill="none"/><circle cx="36" cy="39.2" r="1.3" fill="'+PAPER+'"/>'},
+varga:{bg:'#6c3a69',draw:()=>coat('#191c26','<path d="M24.5 46.5l7.5 3 7.5-3 1.5 4-9 1-9-1z" fill="'+PAPER+'"/><path d="M26.5 50.5l5.5 2.4 5.5-2.4v4.4l-5.5-2-5.5 2z" fill="#9c2f42"/>')
+  +head('#efcfb2')+'<path d="M22.2 27c-.8-9.4 3.4-13.8 9.8-13.8s10.6 4.4 9.8 13.8c-.8-3.6-2.2-5.8-4-7-3.4 1.6-9.8 1.2-13.8-1-1 1.6-1.6 4.4-1.8 8z" fill="#1b1a22"/>'
+  +'<path d="M26.6 26.2l3.4-.6M37.4 26.2l-3.4-.6" stroke="'+INK+'" stroke-width="1.2" stroke-linecap="round"/>'+eyes(29.4)
+  +'<circle cx="36.6" cy="29.4" r="3.2" fill="rgba(255,255,255,.12)" stroke="'+BRASS+'" stroke-width="1.2"/><path d="M39.4 31c1 3 .6 7-1 10" stroke="'+BRASS+'" stroke-width=".8" fill="none"/>'
+  +'<path d="M28 34.2c1.4.4 2.8.4 4 0 1.2.4 2.6.4 4 0" stroke="#1b1a22" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M29.6 36.6c1.6.8 3.2.8 4.8 0" stroke="#8a4b4b" stroke-width="1.1" fill="none" stroke-linecap="round"/>'},
+amara:{bg:'#2e6e69',draw:()=>coat('#e6dfcf','<path d="M23.5 47l8.5 9 8.5-9c-2.5-1-5.4-1.4-8.5-1.4s-6 .4-8.5 1.4z" fill="#c9a259"/><path d="M28 46.5l4 7 4-7" stroke="#172030" stroke-width="1" fill="none"/>')
+  +head('#7a4b30')+'<path d="M21.6 27.2c-1.6-9.6 3.4-15.2 10.4-15.2s12 5.6 10.4 15.2c-1.2-4.4-3.8-6.6-6.2-7.4-2.6.8-6.2.8-8.4 0-2.4.8-5 3-6.2 7.4z" fill="#1d1716"/>'
+  +'<circle cx="22.4" cy="33.4" r="1.9" fill="'+BRASS+'"/><circle cx="41.6" cy="33.4" r="1.9" fill="'+BRASS+'"/>'
+  +eyes(29.4,4.6,'#120e0d')+'<path d="M29.4 34.8c1.7 1 3.5 1 5.2 0" stroke="#3a1f18" stroke-width="1.3" fill="none" stroke-linecap="round"/>'},
+agathe:{bg:'#555b69',draw:()=>coat('#6d2f3a','<path d="M25 47c2 3 4.5 4.5 7 4.5s5-1.5 7-4.5" stroke="'+PAPER+'" stroke-width="2.6" stroke-dasharray=".1 3.2" stroke-linecap="round" fill="none"/>')
+  +head('#efd2bf')+'<path d="M21 31c-2.6-12 2.6-18.4 11-18.4S45.6 19 43 31c-1.2-6-3.2-9.8-6.6-11.2-2.6 1.6-6.6 1.8-9.6.2-3.2 1.4-5 5-5.8 11z" fill="#cfd2d8"/><circle cx="24" cy="21.5" r="4.2" fill="#cfd2d8"/><circle cx="40" cy="21.5" r="4.2" fill="#cfd2d8"/>'
+  +'<path d="M24.4 30.4h5.6c0 2-1.2 2.8-2.8 2.8s-2.8-.8-2.8-2.8zM34 30.4h5.6c0 2-1.2 2.8-2.8 2.8S34 32.4 34 30.4z" fill="rgba(255,255,255,.18)" stroke="'+BRASS+'" stroke-width="1"/>'
+  +eyes(29.6)+'<path d="M30 35.6c1.4.6 2.6.6 4 0" stroke="#a5674c" stroke-width="1.2" fill="none" stroke-linecap="round"/>'},
+ilse:{bg:'#262b38',ring:'#c9a259',draw:()=>coat('#3a4357','<path d="M13 55l30-9 3 5-30 13z" fill="#7b2621"/><path d="M26 46l6 6 6-6" fill="'+PAPER+'"/><circle cx="23" cy="57" r="3.4" fill="'+BRASS+'"/><path d="M23 54.6l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" fill="#8d6c2c"/>')
+  +head('#ebcbb3')+'<path d="M21.8 30c-1.6-11 3.4-16.4 10.6-16.4 6.6 0 11 4.6 9.8 13.4-2.2-3.4-5.2-5.8-9.4-6.2-3.6 1.6-7.2 4.2-11 9.2z" fill="#d8d6d0"/>'
+  +'<path d="M26.4 26.8l3.8.4M37.6 26.8l-3.8.4" stroke="'+INK+'" stroke-width="1.3" stroke-linecap="round"/>'+eyes(29.6)+'<path d="M29.8 35.4h4.4" stroke="#8a4b4b" stroke-width="1.3" stroke-linecap="round"/>'}
+};
+let avN=0;
+function avatarSVG(id,ring){const a=AV[id],k='av'+(++avN);return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${k}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${k})"><rect width="64" height="64" fill="${a.bg}"/><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/>${a.draw()}</g><circle cx="32" cy="32" r="31.2" fill="none" stroke="${ring||a.ring||'rgba(0,0,0,.25)'}" stroke-width="1.6"/></svg>`}
+
+/* ---------- the opponents ----------
+   Eight members of embassy staff, weakest to strongest. Strength comes from search depth, thinking time, noise and
+   slips (blunder chance); personality comes from style weights the engine applies (see evaluate and search):
+   aggr = pieces near your king, caution = keep yours away from mine, pawn = push pawns, trade = swap pieces,
+   king = active king in endgames, mat = how much material matters, dip/greed/chk = love of diplomat moves,
+   captures, and giving check. Ratings are the character's rating, a rough guide to relative strength. */
+const BOTS=[
+ {id:'pip',name:'Pip Calloway',short:'Pip',title:'Courier',rating:400,tempo:250,
+  bio:'Runs every errand at a sprint. He grabs whatever is loose and forgets what he left behind.',
+  opts:{depth:1,time:300,noise:120,blunder:.3,slip:400,style:{greed:60,pawn:6,dip:-40}},
+  lines:{hello:'Special delivery! Let’s go, let’s go.',check:'Check! Did I do that right?',take:'Ooh, mine now.',lost:'Wait, I needed that one.',dip:'Uh, the diplomat goes… here?',win:'I won? I’m telling everyone!',lose:'Fair enough. Rematch? I’m fast.',draw:'A draw counts as half a win, right?'}},
+ {id:'nell',name:'Nell Ashdown',short:'Nell',title:'Archivist',rating:650,tempo:650,
+  bio:'Files everything twice. She trades pieces whenever she can and would be quite happy with a draw.',
+  opts:{depth:2,time:500,noise:40,blunder:.12,slip:220,style:{trade:9,caution:4}},
+  lines:{hello:'Let’s keep things tidy, shall we?',check:'Check. Just for the record.',take:'I’ll file that away.',lost:'A fair exchange, I suppose.',dip:'The diplomat can mind that square.',win:'Signed, sealed and archived.',lose:'Well played. I’ll make a note of it.',draw:'A draw. Lovely, nobody’s upset.'}},
+ {id:'holt',name:'Brigadier Holt',short:'Holt',title:'Military attaché',rating:900,tempo:350,
+  bio:'Believes every problem is solved by marching on the enemy king, preferably with the queen in front.',
+  opts:{depth:2,time:700,noise:30,blunder:.08,slip:160,style:{aggr:7,chk:30,greed:10,dip:-45}},
+  lines:{hello:'Forward! No retreat!',check:'Check! Surrender your king!',take:'Another prisoner taken!',lost:'A minor setback. Charge!',dip:'Bah. Diplomacy.',win:'Victory! Exactly as planned.',lose:'Hmph. The terrain favoured you.',draw:'A ceasefire. For now.'}},
+ {id:'odile',name:'Odile Marchand',short:'Odile',title:'Interpreter',rating:1150,tempo:700,
+  bio:'Speaks seven languages and lets her diplomat do the talking. Expect blocked lines and slow squeezes.',
+  opts:{depth:3,time:900,noise:20,blunder:.05,slip:120,style:{dip:35,caution:2}},
+  lines:{hello:'Bonjour. Shall we negotiate?',check:'Check, as they say everywhere.',take:'Lost in translation, I’m afraid.',lost:'Ah. That was not in my notes.',dip:'My diplomat will speak for me.',win:'Agreement reached, on my terms.',lose:'Bien joué. You read me well.',draw:'A compromise. Very diplomatic.'}},
+ {id:'varga',name:'Count Varga',short:'Varga',title:'Cultural attaché',rating:1400,tempo:500,
+  bio:'A gambler at heart. He will give up a piece for the faintest smell of an attack.',
+  opts:{depth:4,time:1300,noise:18,blunder:.03,slip:100,style:{mat:.88,aggr:6,chk:20}},
+  lines:{hello:'Shall we make this interesting?',check:'Check, darling.',take:'How generous of you.',lost:'A sacrifice. Entirely intentional.',dip:'Even the diplomat likes a gamble.',win:'The house always wins.',lose:'Bravo. The cards were yours tonight.',draw:'No winner? How dull.'}},
+ {id:'amara',name:'Amara Osei',short:'Amara',title:'Consul',rating:1650,tempo:800,
+  bio:'Calm, correct and quick to spot a loose piece. Balanced play with very few gifts.',
+  opts:{depth:4,time:1400,noise:8,blunder:.015,slip:60,style:{caution:2,aggr:2}},
+  lines:{hello:'Good to meet you. Play well.',check:'Check.',take:'That piece was loose.',lost:'Good move. Noted.',dip:'Let’s adjust the arrangement.',win:'A clear result. Thank you for the game.',lose:'Well earned. Congratulations.',draw:'An even result. Well defended.'}},
+ {id:'agathe',name:'Agathe Lind',short:'Agathe',title:'Chief of protocol',rating:1900,tempo:900,
+  bio:'Has outlasted four ambassadors. She steers toward the endgame and wins it slowly.',
+  opts:{depth:5,time:2500,noise:3,style:{trade:2,king:8,pawn:3}},
+  lines:{hello:'Take your time. I have plenty.',check:'Check, dear.',take:'One fewer to worry about.',lost:'Patience. It’s a long evening.',dip:'Protocol requires a small adjustment.',win:'The endgame always comes.',lose:'Remarkable. Not many manage that.',draw:'A draw. Protocol is satisfied.'}},
+ {id:'ilse',name:'Ilse Brandt',short:'Ilse',title:'Ambassador',rating:2150,tempo:900,
+  bio:'Head of mission. She calculates deeply, plays the strongest move she finds and says very little.',
+  opts:{depth:7,time:4000,noise:0},
+  lines:{hello:'Begin.',check:'Check.',take:'Thank you.',lost:'Interesting.',dip:'Hm.',win:'That will be all.',lose:'Well played. Truly.',draw:'Acceptable.'}}
+];
+const BOT=Object.fromEntries(BOTS.map(b=>[b.id,b]));
+const OLD_LEVEL={easy:'pip',medium:'odile',hard:'ilse'};
+const curBot=()=>BOT[G.settings.bot]||BOT.odile;
+
+/* ---------- your portrait (avatar maker) ----------
+   Same construction as the bot portraits: seal ground, coat, neck, head, face, hair, then what you wear.
+   Every part works with both frames; the frames differ only in shoulders, neck and jaw. */
+const MK={
+  frames:[{id:'m',label:'Man',coat:'M8 66c1-13 10.5-20 24-20s23 7 24 20z',nx:28.4,nw:7.2,rx:9.8,ry:11},
+          {id:'f',label:'Woman',coat:'M12 66c1-12.5 8.6-19.4 20-19.4S51 53.5 52 66z',nx:28.9,nw:6.2,rx:9.2,ry:10.8}],
+  skins:['#f6dcc8','#efc9a8','#e0ae88','#c98e66','#a96e48','#8a5636','#6b3f26','#4a2c1d'],
+  hairCols:['#1b1a22','#3b2a22','#7a4a2a','#b0562e','#d8b26a','#8f8a83','#dcdad4','#f1ead9','#3d5bd9','#d77a9a','#2f8f6a'],
+  outCols:['#1f2b3e','#2e3544','#e6dfcf','#a9876a','#3d4b36','#6d2f3a','#2f4fa8','#5a3566','#c08a2c','#d9a3a0'],
+  seals:['#47698c','#8e3b2f','#5e7b5c','#6c3a69','#2e6e69','#c98a3a','#555b69','#262b38','#9c4a6a','#3b5a3a'],
+  /* hair: [back layer, front layer]; drawn in the hair colour */
+  hair:[
+    {id:'none',label:'None',b:'',f:''},
+    {id:'buzz',label:'Buzz',b:'',f:'<path d="M22.4 26.4c-.7-8.8 3.8-13.8 9.6-13.8s10.3 5 9.6 13.8c-1.7-5.2-5.1-7.6-9.6-7.6s-7.9 2.4-9.6 7.6z" opacity=".8"/>'},
+    {id:'part',label:'Side part',b:'',f:'<path d="M22.2 27c-.8-9.4 3.4-13.8 9.8-13.8s10.6 4.4 9.8 13.8c-.8-3.6-2.2-5.8-4-7-3.4 1.6-9.8 1.2-13.8-1-1 1.6-1.6 4.4-1.8 8z"/>'},
+    {id:'pomp',label:'Pompadour',b:'',f:'<path d="M22.4 26.6c-1.4-8 .6-13.8 5.6-15.8 5.4-2.2 11.8-.4 13.8 4 .9 2 .8 4.2.2 6 .5 1.9.5 3.8.2 5.8-1.1-3.2-3.1-5.2-6-6-3.7.6-7.8.3-11.2-1.4-1.5 2.1-2.3 4.5-2.6 7.4z"/>'},
+    {id:'curls',label:'Curls',b:'',f:'<circle cx="23.2" cy="22.4" r="4.2"/><circle cx="26.4" cy="16.8" r="4.4"/><circle cx="32" cy="14.4" r="4.6"/><circle cx="37.6" cy="16.8" r="4.4"/><circle cx="40.8" cy="22.4" r="4.2"/><circle cx="22.4" cy="27.6" r="3.1"/><circle cx="41.6" cy="27.6" r="3.1"/><circle cx="29" cy="19.4" r="3"/><circle cx="35" cy="19.4" r="3"/>'},
+    {id:'cloud',label:'Cloud',b:'<circle cx="32" cy="23" r="15.4"/>',f:'<path d="M22.4 25.4c1.6-4.6 5.1-7.2 9.6-7.2s8 2.6 9.6 7.2c-2.1-1.6-5.7-2.6-9.6-2.6s-7.5 1-9.6 2.6z"/>'},
+    {id:'long',label:'Long',b:'<path d="M20.2 30c-1-11.4 3.6-17.8 11.8-17.8S44.8 18.6 43.8 30l1.6 19H18.6z"/>',f:'<path d="M22 28.4c-.6-8.6 3.6-13.6 10-13.6s10.6 5 10 13.6c-2.6-5-7-7.8-12.4-7.2-2.6.8-5.4 3.2-7.6 7.2z"/>'},
+    {id:'bob',label:'Bob',b:'',f:'<path d="M21 37c-1.2-14 2.8-21.6 11-21.6s12.2 7.6 11 21.6l-3.2.2c.6-6-.4-10-2.2-12.6-2.6 1.2-6.6 1.6-11.8.6-1.6 2.6-2.4 6.6-1.8 12z"/><path d="M22.2 25.4c3.4-6 13.6-7 19.6 0" stroke="currentColor" stroke-width="3" fill="none"/>'},
+    {id:'bun',label:'High bun',b:'<circle cx="32" cy="12.4" r="5.6"/>',f:'<path d="M22.4 29c-1-10 3.4-15.4 9.6-15.4s10.6 5.4 9.6 15.4c-1.6-5-4.6-8.2-9.6-8.6-5 .4-8 3.6-9.6 8.6z"/>'},
+    {id:'waves',label:'Finger waves',b:'',f:'<path d="M22 28c-.9-9.6 3.4-14.6 10-14.6s10.9 5 10 14.6c-.6-2.6-1.6-4.4-3-5.6-1.8 1.2-3.6 1-5-.2-1.6 1.2-3.4 1.2-5 0-1.6 1.2-3.4 1.4-5 .4-1 1.2-1.6 3-2 5.4z"/><path d="M24.6 18.4c1.6 1.4 3.2 1.4 4.8 0s3.2-1.4 4.8 0 3.2 1.4 4.8 0" stroke="rgba(0,0,0,.28)" stroke-width="1.1" fill="none" stroke-linecap="round"/>'},
+    {id:'crest',label:'Crest',b:'',f:'<path d="M22.6 26.4c-.7-8.8 3.8-13.8 9.4-13.8s10.1 5 9.4 13.8c-1.7-5.2-5-7.6-9.4-7.6s-7.7 2.4-9.4 7.6z" opacity=".32"/><path d="M29.2 20.6c-.6-6.6.4-12.6 2.8-16.4 2.4 3.8 3.4 9.8 2.8 16.4z"/>'},
+    {id:'sweep',label:'Asymmetric',b:'',f:'<path d="M22.6 26.4c-.7-8.8 3.8-13.8 9.4-13.8" opacity=".32" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M24.4 23.4c1.2-6.8 5.6-10.6 11.2-10.2 5.8.4 8.6 5.4 7.8 12.6-.6 5-2.8 9.4-5.8 12.6.8-4.4.4-8.8-1.4-12.4-3.8.8-8.4.2-11.8-2.6z"/>'}
+  ],
+  eyes:[
+    {id:'calm',label:'Calm',d:c=>`<circle cx="27.4" cy="29.4" r="1.35" fill="${c}"/><circle cx="36.6" cy="29.4" r="1.35" fill="${c}"/>`},
+    {id:'sharp',label:'Sharp',d:c=>`<circle cx="27.4" cy="29.6" r="1.35" fill="${c}"/><circle cx="36.6" cy="29.6" r="1.35" fill="${c}"/><path d="M25.4 26.4l3.8.9M38.6 26.4l-3.8.9" stroke="${c}" stroke-width="1.3" stroke-linecap="round"/>`},
+    {id:'smile',label:'Smiling',d:c=>`<path d="M25.6 30c1.2-1.6 2.6-1.6 3.8 0M34.6 30c1.2-1.6 2.6-1.6 3.8 0" stroke="${c}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`},
+    {id:'lidded',label:'Heavy lids',d:c=>`<circle cx="27.4" cy="29.8" r="1.3" fill="${c}"/><circle cx="36.6" cy="29.8" r="1.3" fill="${c}"/><path d="M25.6 28.8h3.6M34.8 28.8h3.6" stroke="${c}" stroke-width="1.2" stroke-linecap="round"/>`}
+  ],
+  mouths:[
+    {id:'line',label:'Composed',d:'<path d="M29.8 35.3h4.4" stroke="#7a3b35" stroke-width="1.3" stroke-linecap="round"/>'},
+    {id:'smile',label:'Smile',d:'<path d="M29.4 34.6c1.7 1.2 3.5 1.2 5.2 0" stroke="#7a3b35" stroke-width="1.3" fill="none" stroke-linecap="round"/>'},
+    {id:'smirk',label:'Smirk',d:'<path d="M29.6 35.4c1.6.3 3.4 0 4.8-1.2" stroke="#7a3b35" stroke-width="1.3" fill="none" stroke-linecap="round"/>'},
+    {id:'grin',label:'Grin',d:'<path d="M29 34.2h6c-.4 2.2-1.6 3.2-3 3.2s-2.6-1-3-3.2z" fill="#7a3b35"/><path d="M29.6 34.4h4.8v.9h-4.8z" fill="#fff"/>'}
+  ],
+  fhair:[
+    {id:'none',label:'None',d:''},
+    {id:'stubble',label:'Stubble',d:'<path d="M22.8 31.4c.6 5.4 4.2 8.6 9.2 8.6s8.6-3.2 9.2-8.6c-1.4 2.8-2.8 4.2-4.6 4.4-1.4-1.4-3-1.8-4.6-1.8s-3.2.4-4.6 1.8c-1.8-.2-3.2-1.6-4.6-4.4z" opacity=".28"/>'},
+    {id:'moust',label:'Moustache',d:'<path d="M27.4 34.2c1.6-1.6 3.2-1.8 4.6-.8 1.4-1 3-.8 4.6.8-1.6.9-3.2 1-4.6.4-1.4.6-3 .5-4.6-.4z"/>'},
+    {id:'handle',label:'Handlebar',d:'<path d="M24.6 33.2c.4 1.6 1.6 2.2 2.6 1.6 1.6-1.6 3.4-2 4.8-1 1.4-1 3.2-.6 4.8 1 1 .6 2.2 0 2.6-1.6.6 1.8-.4 3.6-2.4 3.6-1.8 0-3.4-.8-5-1.2-1.6.4-3.2 1.2-5 1.2-2 0-3-1.8-2.4-3.6z"/>'},
+    {id:'beard',label:'Full beard',d:'<path d="M22.6 30.6c-.2 6.6 3.8 11.6 9.4 11.6s9.6-5 9.4-11.6c-1 2.8-2.4 4.4-4.4 4.8-1.4-1.6-3.2-2.2-5-2.2s-3.6.6-5 2.2c-2-.4-3.4-2-4.4-4.8z"/><path d="M29.6 35.6c1.6.8 3.2.8 4.8 0" stroke="#7a3b35" stroke-width="1.2" fill="none" stroke-linecap="round"/>'},
+    {id:'goatee',label:'Goatee',d:'<path d="M28.6 36.8c.6 2.6 1.8 3.8 3.4 3.8s2.8-1.2 3.4-3.8c-1 .6-2.2.8-3.4.8s-2.4-.2-3.4-.8zM28.4 34c1.2-1 2.4-1.2 3.6-.6 1.2-.6 2.4-.4 3.6.6-1.2.6-2.4.7-3.6.3-1.2.4-2.4.3-3.6-.3z"/>'}
+  ],
+  eyewear:[
+    {id:'none',label:'None',d:''},
+    {id:'round',label:'Round',d:'<circle cx="27.4" cy="29.3" r="3.4" fill="none" stroke="#c9a259" stroke-width="1.2"/><circle cx="36.6" cy="29.3" r="3.4" fill="none" stroke="#c9a259" stroke-width="1.2"/><path d="M30.8 29.3h2.4" stroke="#c9a259" stroke-width="1.2"/>'},
+    {id:'halfmoon',label:'Half-moon',d:'<path d="M24.2 30.2h6c0 2-1.3 2.9-3 2.9s-3-.9-3-2.9zM33.8 30.2h6c0 2-1.3 2.9-3 2.9s-3-.9-3-2.9z" fill="rgba(255,255,255,.18)" stroke="#c9a259" stroke-width="1"/><path d="M30.2 30.6h3.6" stroke="#c9a259" stroke-width="1"/>'},
+    {id:'monocle',label:'Monocle',d:'<circle cx="36.6" cy="29.4" r="3.2" fill="rgba(255,255,255,.12)" stroke="#c9a259" stroke-width="1.2"/><path d="M39.4 31c1 3 .6 7-1 10" stroke="#c9a259" stroke-width=".8" fill="none"/>'},
+    {id:'visor',label:'Visor',d:'<path d="M22.6 27.2h18.8c.6 0 1 .4 1 1v1.8c0 1.6-1.4 2.6-3 2.6H24.6c-1.6 0-3-1-3-2.6v-1.8c0-.6.4-1 1-1z" fill="#11141b"/><path d="M24 28.6h7" stroke="#c9a259" stroke-width=".9" stroke-linecap="round" opacity=".9"/>'},
+    {id:'cateye',label:'Cat-eye',d:'<path d="M23.4 27.6c2.4-.6 5-.6 7.4.2-.2 2.6-1.6 4-3.6 4s-3.4-1.6-3.8-4.2zM40.6 27.6c-2.4-.6-5-.6-7.4.2.2 2.6 1.6 4 3.6 4s3.4-1.6 3.8-4.2z" fill="rgba(255,255,255,.14)" stroke="#1b1a22" stroke-width="1.3" stroke-linejoin="round"/><path d="M23.4 27.6l-1.6-1.6M40.6 27.6l1.6-1.6" stroke="#1b1a22" stroke-width="1.3" stroke-linecap="round"/>'}
+  ],
+  /* headwear uses the outfit's accent (brass) and a dark felt colour */
+  hats:[
+    {id:'none',label:'None',d:''},
+    {id:'beret',label:'Beret',d:'<path d="M20.4 21.6c-.4-5 5-8.6 11.8-8.6 7.4 0 12.6 3.4 11.6 8.2-.4 1.6-2 2-3.6 1.4-2.4-1-5-1.4-8-1.4s-5.8.4-8.4 1.6c-1.6.6-3.2.2-3.4-1.2z" fill="#6d2f3a"/><circle cx="34" cy="12.4" r="1.4" fill="#6d2f3a"/>'},
+    {id:'cap',label:'Flat cap',d:'<path d="M21.6 23.6c-.2-6 4.4-10 10.6-10s10.6 3.2 11 8.6z" fill="#7b6a58"/><path d="M41.4 21.4c3.4.2 5.4 1.2 5 2.6-.4 1-2.4 1.2-5.4 1.2H22.6c-1 0-1.4-.8-1-1.6z" fill="#5f5142"/>'},
+    {id:'tophat',label:'Top hat',d:'<rect x="24.6" y="2.6" width="14.8" height="16" rx="1.2" fill="#11141b"/><rect x="24.6" y="14.4" width="14.8" height="2.8" fill="#c9a259"/><path d="M19 19.4h26c1.2 0 1.2 2.4-.2 2.6-4.2.6-8.6.9-12.8.9s-8.6-.3-12.8-.9c-1.4-.2-1.4-2.6-.2-2.6z" fill="#11141b"/>'},
+    {id:'widebrim',label:'Wide brim',d:'<path d="M24.2 18.6c.4-5.2 3.6-8 7.8-8s7.4 2.8 7.8 8z" fill="#2e3544"/><path d="M14.4 21.4c4.2-2.6 10.6-3.6 17.6-3.6s13.4 1 17.6 3.6c.8.6.4 1.6-.6 1.6H15c-1 0-1.4-1-.6-1.6z" fill="#2e3544"/><path d="M24.2 17.4h15.6" stroke="#c9a259" stroke-width="1.6"/>'},
+    {id:'fascinator',label:'Fascinator',d:'<ellipse cx="38.4" cy="16.6" rx="5.6" ry="2.6" transform="rotate(-18 38.4 16.6)" fill="#11141b"/><path d="M40.4 15c3.4-4.6 7.6-6.8 11.4-6.4-3.6 1.2-6.8 3.8-9.4 7.6" fill="#c9a259"/><circle cx="37.2" cy="16.4" r="1.4" fill="#c9a259"/>'},
+    {id:'sculpt',label:'Sculptural',d:'<path d="M20.8 21.4L30 4.6l4.6 7.8 3.2-4.4 5.4 13.4z" fill="#e6dfcf"/><path d="M30 4.6l2.4 16.8M37.8 8l-3.2 13.4" stroke="#c9a259" stroke-width="1" fill="none"/><path d="M20.8 21.4h22.4" stroke="#11141b" stroke-width="1.6"/>'}
+  ],
+  /* outfits: details over the coat; o = outfit colour, frame-independent (centre x=32) */
+  outfits:[
+    {id:'suit',label:'Suit and tie',d:o=>`<path d="M25.4 46.8l6.6 9.6 6.6-9.6c-2-.8-4.2-1.2-6.6-1.2s-4.6.4-6.6 1.2z" fill="#f4efe3"/><path d="M30.8 48.4h2.4l.8 2.6-1.4 9.6h-1.2l-1.4-9.6z" fill="#8e3b2f"/><path d="M25.4 46.8l6.6 9.6-4 3.8-4.6-11zM38.6 46.8L32 56.4l4 3.8 4.6-11z" fill="rgba(0,0,0,.22)"/>`},
+    {id:'turtle',label:'Turtleneck',d:o=>`<path d="M27.4 39.6c3 1.2 6.2 1.2 9.2 0l.6 7.8c-3.4 1.4-7 1.4-10.4 0z" fill="${o}"/><path d="M27.6 42.4c2.9 1 5.9 1 8.8 0M27.8 44.8c2.8 1 5.6 1 8.4 0" stroke="rgba(0,0,0,.22)" stroke-width=".9" fill="none"/>`},
+    {id:'double',label:'Double-breasted',d:o=>`<path d="M25.4 46.8l6.6 7.4 6.6-7.4c-2-.8-4.2-1.2-6.6-1.2s-4.6.4-6.6 1.2z" fill="#f4efe3"/><path d="M25.4 46.8l6.6 7.4-3 6.6-5.6-12.2zM38.6 46.8L32 54.2l3 6.6 5.6-12.2z" fill="rgba(0,0,0,.22)"/><circle cx="28.6" cy="59" r="1.1" fill="#c9a259"/><circle cx="35.4" cy="59" r="1.1" fill="#c9a259"/><circle cx="28.6" cy="63.4" r="1.1" fill="#c9a259"/><circle cx="35.4" cy="63.4" r="1.1" fill="#c9a259"/><path d="M14 55.6l29-9.4 2.8 4.6L17 64.6z" fill="#7b2621" opacity=".9"/>`},
+    {id:'highcollar',label:'High collar',d:o=>`<path d="M25.6 47c-1.6-3-1.4-6.2.4-8.4l1.6 1.4c-.4 2 0 4.4 1.2 6.2z" fill="${o}"/><path d="M38.4 47c2.4-4.6 2.8-9.6 1.2-13.6l-2.6 1.2c.4 3.8.2 8.4-1.8 12.4z" fill="${o}"/><path d="M38.4 47c2.4-4.6 2.8-9.6 1.2-13.6" stroke="#c9a259" stroke-width="1" fill="none"/><path d="M32 47.4v18.6" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>`},
+    {id:'shoulders',label:'Sharp shoulders',d:o=>`<path d="M6 54l10-8.2 4.6 4.4zM58 54l-10-8.2-4.6 4.4z" fill="${o}"/><path d="M6 54l10-8.2 4.6 4.4M58 54l-10-8.2-4.6 4.4" stroke="#c9a259" stroke-width="1" fill="none"/><path d="M27 46.6c1.4 2.6 3 3.8 5 3.8s3.6-1.2 5-3.8" stroke="#f4efe3" stroke-width="2.2" fill="none"/>`},
+    {id:'wrap',label:'Wrap',d:o=>`<path d="M24.6 46.8l7.4 12.6 1.6-.6-6-12.8zM39.4 46.8L32.8 59l-1.6-.4 6.4-12.8z" fill="#c9a259"/><path d="M14 60.6h36v2.8H14z" fill="rgba(0,0,0,.25)"/>`},
+    {id:'cardigan',label:'Cardigan',d:o=>`<path d="M24 47l8 19 8-19c-2.5-1-5.2-1.5-8-1.5s-5.5.5-8 1.5z" fill="#f4efe3"/><path d="M27.6 46l4.4 3.4 4.4-3.4" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/><circle cx="32" cy="56" r="1.1" fill="#172030"/><circle cx="32" cy="61" r="1.1" fill="#172030"/>`},
+    {id:'sweater',label:'Sweater',d:o=>`<path d="M26.6 46.4c1.4 2.8 3.2 4.2 5.4 4.2s4-1.4 5.4-4.2" stroke="rgba(0,0,0,.25)" stroke-width="2.4" fill="none"/><path d="M29 47.6l3 2.6 3-2.6" fill="#f4efe3"/>`}
+  ],
+  accs:[
+    {id:'none',label:'None',d:()=>''},
+    {id:'studs',label:'Studs',d:()=>'<circle cx="22.4" cy="33.2" r="1.3" fill="#e9e3d6"/><circle cx="41.6" cy="33.2" r="1.3" fill="#e9e3d6"/>'},
+    {id:'hoops',label:'Hoops',d:()=>'<circle cx="22.2" cy="35.4" r="2.4" fill="none" stroke="#c9a259" stroke-width="1.1"/><circle cx="41.8" cy="35.4" r="2.4" fill="none" stroke="#c9a259" stroke-width="1.1"/>'},
+    {id:'pearls',label:'Pearls',d:()=>'<path d="M26.4 46.8c1.6 2.6 3.4 3.8 5.6 3.8s4-1.2 5.6-3.8" stroke="#f4efe3" stroke-width="2" stroke-dasharray=".1 2.6" stroke-linecap="round" fill="none"/>'},
+    {id:'brooch',label:'Brooch',d:()=>'<circle cx="40.4" cy="53.6" r="2.4" fill="#c9a259"/><circle cx="40.4" cy="53.6" r="1.1" fill="#7b2621"/>'},
+    {id:'medal',label:'Medal',d:()=>'<path d="M21.6 50.4h3.2l-.4 4h-2.4z" fill="#7b2621"/><circle cx="23.2" cy="57" r="2.8" fill="#c9a259"/><path d="M23.2 55.2l.6 1.2 1.3.2-.9.9.2 1.3-1.2-.6-1.2.6.2-1.3-.9-.9 1.3-.2z" fill="#8d6c2c"/>'},
+    {id:'bow',label:'Bow tie',d:()=>'<path d="M26.6 46.2l5.4 2.6 5.4-2.6v4.6l-5.4-2-5.4 2z" fill="#7b2621"/><circle cx="32" cy="48.6" r="1.2" fill="#5c1c19"/>'}
+  ]
+};
+const MK_KEYS=['frame','skin','hair','hairCol','eyes','mouth','fhair','eyewear','hat','outfit','outCol','acc','seal'];
+const MK_DEFAULT={frame:0,skin:2,hair:2,hairCol:1,eyes:0,mouth:1,fhair:0,eyewear:0,hat:0,outfit:0,outCol:0,acc:0,seal:0};
+const rnd=n=>Math.floor(Math.random()*n);
+const pickW=(n,noneP)=>Math.random()<noneP?0:1+rnd(n-1);
+function randomAvatar(){
+  const frame=rnd(2);
+  return{frame,skin:rnd(MK.skins.length),hair:Math.random()<.06?0:1+rnd(MK.hair.length-1),
+    hairCol:Math.random()<.22?8+rnd(3):rnd(8),eyes:rnd(MK.eyes.length),mouth:rnd(MK.mouths.length),
+    fhair:pickW(MK.fhair.length,frame===0?.5:.92),eyewear:pickW(MK.eyewear.length,.55),hat:pickW(MK.hats.length,.62),
+    outfit:rnd(MK.outfits.length),outCol:rnd(MK.outCols.length),acc:pickW(MK.accs.length,.45),seal:rnd(MK.seals.length)};
+}
+let mkN=0;
+function makerSVG(a){
+  a={...MK_DEFAULT,...a};const fr=MK.frames[a.frame],skin=MK.skins[a.skin],hc=MK.hairCols[a.hairCol],oc=MK.outCols[a.outCol],H=MK.hair[a.hair],k='mk'+(++mkN);
+  const dark=['#1f2b3e','#2e3544','#3d4b36','#5a3566','#6d2f3a'].includes(oc);
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${k}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${k})">`
+   +`<rect width="64" height="64" fill="${MK.seals[a.seal]}"/><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/>`
+   +(H.b?`<g fill="${hc}" color="${hc}">${H.b}</g>`:'')
+   +`<path d="${fr.coat}" fill="${oc}"/>${dark?'':`<path d="${fr.coat}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`}`
+   +`<rect x="${fr.nx}" y="35" width="${fr.nw}" height="9" fill="${skin}"/><rect x="${fr.nx}" y="40.5" width="${fr.nw}" height="3.5" fill="rgba(0,0,0,.08)"/>`
+   +`<ellipse cx="32" cy="28.5" rx="${fr.rx}" ry="${fr.ry}" fill="${skin}"/>`
+   +MK.outfits[a.outfit].d(oc)
+   +MK.eyes[a.eyes].d('#172030')+MK.mouths[a.mouth].d
+   +(MK.fhair[a.fhair].d?`<g fill="${hc}">${MK.fhair[a.fhair].d}</g>`:'')
+   +(H.f?`<g fill="${hc}" color="${hc}">${H.f}</g>`:'')
+   +MK.eyewear[a.eyewear].d+MK.hats[a.hat].d+MK.accs[a.acc].d()
+   +`</g><circle cx="32" cy="32" r="31.2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/></svg>`;
+}
+
+
 /* ---------- sound ---------- */
 let AC=null,soundOn=true;
 try{soundOn=localStorage.getItem('chess2.sound')!=='off'}catch(e){}
@@ -485,13 +848,13 @@ makeWorker();
 const G={};
 function newGame(settings,silent){
   if(G.thinking)cancelThink();
-  Object.assign(G,{settings,pos:new Pos(),phase:'play',moves:[],snaps:[],keys:{},view:null,result:null,sel:-1,targets:[],thinking:false,showEnd:false,promo:null,anim:null});
+  Object.assign(G,{settings,pos:new Pos(),phase:'play',moves:[],snaps:[],keys:{},view:null,result:null,sel:-1,targets:[],thinking:false,showEnd:false,promo:null,anim:null,say:null,recorded:false,muted:false,lastChat:0});
   G.pos.b[DIP_START.w]='wS';G.pos.b[DIP_START.b]='bS';snap(null);
   G.human=settings.mode==='cpu'?settings.color:null;
   G.flip=settings.mode==='cpu'&&settings.color==='b';
-  const tc=TCS[settings.tc];
-  G.clock=tc?{w:tc[0]*1000,b:tc[0]*1000,inc:tc[1]*1000,last:0}:null;
-  if(!silent){save();render();maybeCPU()}
+  const tc=parseTC(settings.tc);
+  G.clock=tc?{w:tc[0]*1000,b:tc[0]*1000,inc:tc[1]*1000,last:0,low:Math.min(20000,Math.max(10000,tc[0]*150))}:null;
+  if(!silent){save();render();setTimeout(()=>say('hello',true),350);maybeCPU()}
 }
 const opp=c=>c==='w'?'b':'w';
 const isCpu=c=>G.settings.mode==='cpu'&&c!==G.human;
@@ -517,7 +880,7 @@ function sanOf(m,legal){
 function play(m,opts={}){
   const p=G.pos,legal=p.legal(),mover=p.turn,piece=p.b[m.from];
   let san=sanOf(m,legal);
-  if(G.clock&&G.moves.length>0){const now=performance.now();G.clock[mover]-=now-G.clock.last;G.clock[mover]+=G.clock.inc;G.clock.last=now}
+  if(G.clock&&G.moves.length>1){const now=performance.now();G.clock[mover]-=now-G.clock.last;G.clock[mover]+=G.clock.inc;G.clock.last=now}
   else if(G.clock){G.clock.last=performance.now()}
   p.make(m);
   const chk=p.inCheck(p.turn),noMoves=p.legal().length===0;
@@ -528,6 +891,13 @@ function play(m,opts={}){
   checkEnd();
   if(!opts.silent){
     if(G.result)sfx('end');else if(chk)sfx('check');else if(m.cap)sfx('capture');else if(piece[1]==='S')sfx('diplomat');else sfx('move');
+    haptic(G.result?'end':m.cap||chk?'strong':'move');
+    if(G.result)finishLines();
+    else if(G.settings.mode==='cpu'){
+      const big=m.cap&&'NBRQ'.includes(m.cap[1]);
+      if(isCpu(mover)){if(chk)say('check');else if(big)say('take');else if(piece[1]==='S'&&Math.random()<.6)say('dip')}
+      else if(big&&Math.random()<.75)say('lost');
+    }
     save();render();maybeCPU();
   }
 }
@@ -539,7 +909,27 @@ function checkEnd(){
   else if(p.b.every(x=>!x||x[1]==='K'||x[1]==='S'))r={winner:null,reason:'by insufficient material'};
   if(r)endGame(r,true);
 }
-function endGame(r,silent){G.result=r;G.showEnd=true;G.sel=-1;G.targets=[];if(G.thinking)cancelThink();if(!silent){sfx('end');save();render()}}
+function endGame(r,silent){G.result=r;G.showEnd=true;G.sel=-1;G.targets=[];if(G.thinking)cancelThink();if(!silent){sfx('end');haptic('end');finishLines();save();render()}}
+/* after a finished game: the bot has the last word, and the result goes on your record against it */
+function finishLines(){
+  if(G.settings.mode!=='cpu'||!G.result)return;const w=G.result.winner;
+  say(w==null?'draw':isCpu(w)?'win':'lose',true);
+  if(!G.recorded){G.recorded=true;const rec=loadRec(),id=curBot().id,r=rec[id]||(rec[id]={w:0,d:0,l:0});
+    if(w==null)r.d++;else if(isCpu(w))r.l++;else r.w++;try{localStorage.setItem(REC_KEY,JSON.stringify(rec))}catch(e){}}
+}
+const REC_KEY='chess2.record';
+function loadRec(){try{return JSON.parse(localStorage.getItem(REC_KEY))||{}}catch(e){return{}}}
+/* speech bubbles, one per side: the bot's lines and your phrases */
+const sayTimers={};
+function bubble(c,text,ms){
+  if(!G.say)G.say={};G.say[c]={text,at:performance.now(),fresh:true};clearTimeout(sayTimers[c]);
+  sayTimers[c]=setTimeout(()=>{if(G.say)delete G.say[c];renderBars(viewState())},ms||3600);renderBars(viewState());
+}
+function say(kind,force){
+  if(G.settings.mode!=='cpu'||G.muted)return;const text=curBot().lines[kind];if(!text)return;const c=opp(G.human);
+  if(!force&&G.say&&G.say[c]&&performance.now()-G.say[c].at<1800)return;
+  bubble(c,text,kind==='win'||kind==='lose'||kind==='draw'?6000:3600);
+}
 
 function undo(){
   if(G.phase!=='play'||!G.moves.length)return;
@@ -553,12 +943,16 @@ function undo(){
 }
 
 /* ---------- computer ---------- */
-let thinkId=0,thinkStart=0;
+let thinkId=0,thinkStart=0,cpuTempo=400;
 function maybeCPU(){
   if(G.result)return;
   if(G.phase==='play'&&isCpu(G.pos.turn)){
     const id=++thinkId;G.thinking=true;thinkStart=performance.now();render();
-    const msg={id,pos:G.pos.serial(),opts:LEVELS[G.settings.level]};
+    /* On a clock, bots spend a share of what they have left, like a person would; in bullet they move fast. */
+    let opts=curBot().opts;cpuTempo=curBot().tempo;
+    if(G.clock){const left=clockLeft(G.pos.turn),inc=G.clock.inc;let budget=Math.max(60,Math.min(opts.time,left/30+inc*.7));
+      if(left<15000)budget=Math.min(budget,left/14);opts={...opts,time:budget};cpuTempo=Math.min(cpuTempo,budget*.6)}
+    const msg={id,pos:G.pos.serial(),opts};
     if(worker)worker.postMessage(msg);
     else setTimeout(()=>{const p=new Pos(msg.pos);onCpuMove(id,search(p,msg.opts))},30);
   }
@@ -566,7 +960,7 @@ function maybeCPU(){
 function cancelThink(){thinkId++;G.thinking=false;if(worker){worker.terminate();makeWorker()}}
 function onCpuMove(id,mv){
   if(id!==thinkId||!mv)return;
-  const wait=Math.max(0,380-(performance.now()-thinkStart));
+  const wait=Math.max(0,cpuTempo-(performance.now()-thinkStart));
   setTimeout(()=>{if(id!==thinkId)return;G.thinking=false;
     const m=G.pos.legal().find(x=>x.from===mv.from&&x.to===mv.to&&(x.promo||null)===(mv.promo||null));
     if(m)play(m,{anim:true});else render()},wait);
@@ -576,9 +970,10 @@ function onCpuMove(id,mv){
 const KEY='chess2.game.v2';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({settings:G.settings,moves:G.moves.map(m=>[m.from,m.to,m.promo]),result:G.result,clock:G.clock?{w:G.clock.w,b:G.clock.b}:null,flip:G.flip}))}catch(e){}}
 function restore(data){
+  if(!data.settings.bot)data.settings.bot=OLD_LEVEL[data.settings.level]||'odile';
   newGame(data.settings,true);
   for(const[f,t,pr]of data.moves||[]){const m=G.pos.legal().find(x=>x.from===f&&x.to===t&&(x.promo||null)===(pr||null));if(!m)break;play(m,{silent:true})}
-  if(data.result){G.result=data.result;G.showEnd=false}
+  if(data.result){G.result=data.result;G.showEnd=false;G.recorded=true}
   if(G.clock&&data.clock){G.clock.w=data.clock.w;G.clock.b=data.clock.b;G.clock.last=performance.now()}
   if(typeof data.flip==='boolean')G.flip=data.flip;
   G.anim=null;
@@ -629,8 +1024,8 @@ function renderLayer(){
     h+=`<div class="promo" style="left:${col*12.5}%;${top?'top:0':'bottom:0'}">${top?btns.join('')+x:x+btns.join('')}</div>`}
   if(G.result&&G.showEnd){const r=G.result;
     let title=r.winner?(r.winner==='w'?'White won':'Black won'):'Draw';
-    if(G.settings.mode==='cpu'&&r.winner)title=r.winner===G.human?'You won!':'Computer won';
-    h+=`<div class="endcard" role="dialog" aria-label="Game over"><div class="seal ${r.winner?'':'drawn'}">${diplomatSVG('w',true)}</div><button class="x" type="button" data-act="closeEnd" aria-label="Close">&times;</button><header><h2>${title}</h2><p>${r.reason[0].toUpperCase()+r.reason.slice(1)}</p></header><div class="acts"><button class="btn primary" type="button" data-act="rematch">Rematch</button><button class="btn" type="button" data-act="new">New game</button><button class="btn ghost" type="button" data-act="closeEnd">Review game</button></div></div>`}
+    let line='';if(G.settings.mode==='cpu'){const bt=curBot();if(r.winner)title=r.winner===G.human?`You beat ${bt.short}`:`${bt.short} won`;line=`<p class="line">“${bt.lines[r.winner==null?'draw':r.winner===G.human?'lose':'win']}”</p>`}
+    h+=`<div class="endcard" role="dialog" aria-label="Game over"><div class="seal ${r.winner?'':'drawn'}">${diplomatSVG('w',true)}</div><button class="x" type="button" data-act="closeEnd" aria-label="Close">&times;</button><header><h2>${title}</h2><p>${r.reason[0].toUpperCase()+r.reason.slice(1)}</p>${line}</header><div class="acts"><button class="btn primary" type="button" data-act="rematch">Rematch</button><button class="btn" type="button" data-act="new">New game</button><button class="btn ghost" type="button" data-act="closeEnd">Review game</button></div></div>`}
   layer.innerHTML=h;
 }
 function material(b){const cnt={w:{},b:{}};for(const p of b)if(p)cnt[p[0]][p[1]]=(cnt[p[0]][p[1]]||0)+1;return cnt}
@@ -643,16 +1038,21 @@ function renderBars(vs){
     const o=opp(c);let caps='';
     for(const t of['P','N','B','R','Q']){const miss=Math.max(0,START[t]-(cnt[o][t]||0));for(let k=0;k<miss;k++)caps+=`<span class="g">${pieceSVG(o+t)}</span>`}
     const adv=c==='w'?diff:-diff;if(adv>0)caps+=`<span class="adv">+${adv}</span>`;
-    let name=G.settings.mode==='cpu'?(isCpu(c)?`Computer (${LEVELS[G.settings.level].label.toLowerCase()})`:'You'):(c==='w'?'White':'Black');
-    const avatar=G.settings.mode==='cpu'&&isCpu(c)?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="7" width="14" height="11" rx="2.5"/><path d="M12 3.5V7M9.5 12h.01M14.5 12h.01M9 15.5h6"/></svg>`:(c==='w'?'W':'B');
+    const bot=G.settings.mode==='cpu'&&isCpu(c)?curBot():null;
+    let name=bot?`${bot.name} <span class="rt">${bot.rating}</span>`:G.settings.mode==='cpu'?'You':(c==='w'?'White':'Black');
+    const avatar=bot?avatarSVG(bot.id):G.settings.mode==='cpu'?makerSVG(profile.avatar):(c==='w'?'W':'B');
     let chip='';
     chip=senRestingFor(vs,c)?`<span class="schip"><i></i>Diplomat resting</span>`:`<span class="schip ready"><i></i>Diplomat ready</span>`;
     let clock='';
-    if(G.clock){const t=clockLeft(c),on=G.phase==='play'&&!G.result&&G.pos.turn===c&&G.moves.length>0;clock=`<div class="clock${on?' on':''}${t<20000?' low':''}" data-clock="${c}">${fmt(t)}</div>`}
-    el.innerHTML=`<div class="avatar ${c}">${avatar}</div><div class="pinfo"><div class="pname">${name}${chip}</div><div class="caps">${caps}</div></div>${clock}`;
+    if(G.clock){const t=clockLeft(c),on=G.phase==='play'&&!G.result&&G.pos.turn===c&&G.moves.length>1;clock=`<div class="clock${on?' on':''}${t<G.clock.low?' low':''}" data-clock="${c}">${fmt(t)}</div>`}
+    let bub='';const sp=G.say&&G.say[c];if(sp){bub=`<div class="say${sp.fresh?' fresh':''}">${sp.text}</div>`;sp.fresh=false}
+    const mine=G.settings.mode==='cpu'&&c===G.human;el.classList.toggle('mine',mine);
+    const chat=mine?`<button class="chatbtn" type="button" data-chat aria-label="Send a message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/></svg></button>`:'';
+    el.classList.toggle('timed',!!G.clock);
+    el.innerHTML=`<div class="avatar ${bot||mine?'bot':c}"${mine?' data-me role="button" tabindex="0" aria-label="Edit your portrait"':''}>${avatar}</div><div class="pinfo"><div class="pname">${name}${chip}</div><div class="caps">${caps}</div></div>${chat}${clock}${bub}`;
   }
 }
-function clockLeft(c){if(!G.clock)return 0;let t=G.clock[c];if(G.phase==='play'&&!G.result&&G.moves.length>0&&G.pos.turn===c)t-=performance.now()-G.clock.last;return Math.max(0,t)}
+function clockLeft(c){if(!G.clock)return 0;let t=G.clock[c];if(G.phase==='play'&&!G.result&&G.moves.length>1&&G.pos.turn===c)t-=performance.now()-G.clock.last;return Math.max(0,t)}
 function fmt(ms){const s=ms/1000;if(s<20){return `0:${s.toFixed(1).padStart(4,'0')}`}const m=Math.floor(Math.ceil(s)/60),r=Math.ceil(s)%60;return `${m}:${String(r).padStart(2,'0')}`}
 function figur(san,color){
   const t=san[0];
@@ -662,18 +1062,18 @@ function figur(san,color){
 }
 function renderPanel(){
   const s=G.settings;
-  $('#modeTitle').innerHTML=s.mode==='cpu'?'Against the computer':'Pass and play';
-  const tcTxt={'none':'no clock','3+2':'3 minutes plus 2 seconds a move','10+0':'10 minutes each','15+10':'15 minutes plus 10 seconds a move'}[s.tc];
-  $('#modeMeta').textContent=s.mode==='cpu'?`You play ${G.human==='w'?'White':'Black'} against the ${LEVELS[s.level].label.toLowerCase()} computer, ${tcTxt}.`:`Two players on one device, ${tcTxt}.`;
+  $('#modeTitle').textContent=s.mode==='cpu'?`Against ${curBot().name}`:'Pass and play';
+  const tcTxt=tcText(s.tc);
+  $('#modeMeta').textContent=s.mode==='cpu'?`You play ${G.human==='w'?'White':'Black'} against the ${curBot().title.toLowerCase()}, rated ${curBot().rating}, ${tcTxt}.`:`Two players on one device, ${tcTxt}.`;
   const st=$('#status');let h='';
   if(G.result){const r=G.result;h=`<span class="dot ${r.winner||'gold'}"></span><span>${r.winner?(r.winner==='w'?'White':'Black')+' won':'Draw'} <span class="sub">${r.reason}</span></span>`}
   else{const t=G.pos.turn,chk=G.pos.inCheck(t);
-    if(G.thinking)h=`<span class="spin"></span><span>Computer is thinking…</span>`;
-    else h=`<span class="dot ${t}"></span><span>${s.mode==='cpu'?(t===G.human?'Your move':'Computer to move'):(t==='w'?'White':'Black')+' to move'}${chk?' <span class="sub">· Check</span>':''}</span>`;
+    if(G.thinking)h=`<span class="spin"></span><span>${curBot().short} is thinking…</span>`;
+    else h=`<span class="dot ${t}"></span><span>${s.mode==='cpu'?(t===G.human?'Your move':`${curBot().short} to move`):(t==='w'?'White':'Black')+' to move'}${chk?' <span class="sub">· Check</span>':''}</span>`;
     if(G.view!=null)h+=`<span class="sub" style="margin-left:auto">Reviewing</span>`}
   st.innerHTML=h;
   const mv=$('#moves');
-  if(!G.moves.length){mv.innerHTML=`<div class="empty">The diplomats stand on a4 and a5. ${s.mode==='cpu'&&G.human==='b'?'The computer opens as White.':'White moves first.'}</div>`}
+  if(!G.moves.length){mv.innerHTML=`<div class="empty">The diplomats stand on a4 and a5. ${s.mode==='cpu'&&G.human==='b'?`${curBot().short} opens as White.`:'White moves first.'}</div>`}
   else{const cur=G.view==null?G.moves.length:G.view;let rows='';
     for(let i=0;i<G.moves.length;i+=2){const a=G.moves[i],b=G.moves[i+1];
       rows+=`<div class="mrow"><span class="n">${i/2+1}.</span><button type="button" class="mv${cur===i+1?' cur':''}" data-ply="${i+1}">${figur(a.san)}</button>${b?`<button type="button" class="mv${cur===i+2?' cur':''}" data-ply="${i+2}">${figur(b.san)}</button>`:'<span></span>'}</div>`}
@@ -706,7 +1106,7 @@ boardEl.addEventListener('pointerdown',e=>{
   const p=G.pos.b[sq];
   if(G.sel>=0&&G.sel!==sq&&G.targets.includes(sq)){tryMove(G.sel,sq,true);return}
   if(p&&p[0]===G.pos.turn){
-    const wasSel=G.sel===sq;select(sq);render();
+    const wasSel=G.sel===sq;select(sq);render();if(!wasSel)haptic('tick');
     const el=sqEls[sqToDisp(sq)].querySelector('.pc');
     const size=boardEl.getBoundingClientRect().width/8;
     const ghost=document.createElement('div');ghost.className='dragghost';ghost.style.width=ghost.style.height=size+'px';ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';ghost.innerHTML=pieceSVG(p);
@@ -752,34 +1152,158 @@ $('#resignBtn').onclick=()=>{
   endGame({winner:opp(loser),reason:`${loser==='w'?'White':'Black'} resigned`});
 };
 document.addEventListener('keydown',e=>{
-  if(!$('#newDlg').hidden||!$('#rulesDlg').hidden){if(e.key==='Escape')closeDlgs();return}
+  if(anyDlg()){if(e.key==='Escape')closeDlgs();return}
   if(e.key==='ArrowLeft'){setView(curV()-1);e.preventDefault()}
   else if(e.key==='ArrowRight'){setView(curV()+1);e.preventDefault()}
   else if(e.key==='ArrowUp'){setView(0);e.preventDefault()}
   else if(e.key==='ArrowDown'){setView(1e9);e.preventDefault()}
   else if(e.key==='f')$('#flipBtn').click();
-  else if(e.key==='s'){soundOn=!soundOn;$('#sndState').textContent=soundOn?'off':'on';try{localStorage.setItem('chess2.sound',soundOn?'on':'off')}catch(err){}}
+  else if(e.key==='s')toggleSound();
 });
-$('#sndState').textContent=soundOn?'off':'on';
+const SND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.2 6.4a8.3 8.3 0 0 1 0 11.2"/></svg>';
+const SND_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+function paintSound(){const b=$('#soundBtn');b.innerHTML=soundOn?SND_ON:SND_OFF;b.setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on');b.setAttribute('aria-pressed',String(soundOn))}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('chess2.sound',soundOn?'on':'off')}catch(err){}paintSound();if(soundOn){ac();sfx('move')}}
+$('#soundBtn').onclick=toggleSound;paintSound();
 
 /* dialogs */
 function openDlg(id){const d=$(id);d.hidden=false;if(id==='#newDlg'){const s=G.settings;
-  $('#m-'+s.mode).checked=true;$('#c-'+(s.colorChoice||s.color||'w')).checked=true;$('#l-'+s.level).checked=true;$('#t-'+{'none':'none','3+2':'3','10+0':'10','15+10':'15'}[s.tc]).checked=true;syncForm()}
-  const f=d.querySelector('input:checked,button');if(f)f.focus()}
-function closeDlgs(){$('#newDlg').hidden=true;$('#rulesDlg').hidden=true}
+  $('#m-'+s.mode).checked=true;$('#c-'+(s.colorChoice||s.color||'w')).checked=true;buildRoster(s.bot||'odile');setTC(s.tc||'none');buildTC();syncForm()}
+  const f=d.querySelector('input:checked,button');if(f)f.focus({preventScroll:true})}
+const DLGS=['#newDlg','#rulesDlg','#mkDlg','#chatDlg'];
+const anyDlg=()=>DLGS.some(d=>!$(d).hidden);
+function closeDlgs(){DLGS.forEach(d=>$(d).hidden=true)}
 document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeDlgs()}));
 $('#newBtn').onclick=()=>openDlg('#newDlg');$('#rulesBtn').onclick=()=>openDlg('#rulesDlg');
-function syncForm(){const cpu=$('#m-cpu').checked;$('#f-color').hidden=!cpu;$('#f-level').hidden=!cpu}
+function syncForm(){const cpu=$('#m-cpu').checked;$('#f-color').hidden=!cpu;$('#f-level').hidden=!cpu;const b=document.querySelector('input[name=bot]:checked');if(b)renderDossier(b.value)}
+const TICK='<svg viewBox="0 0 16 16" fill="none" stroke="#172030" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+function buildRoster(sel){
+  const rec=loadRec();
+  $('#roster').innerHTML=BOTS.map(b=>`<label><input type="radio" name="bot" value="${b.id}"${b.id===sel?' checked':''} aria-label="${b.name}, ${b.title}, rated ${b.rating}"><span class="med">${avatarSVG(b.id)}${rec[b.id]&&rec[b.id].w?`<span class="won" title="Beaten">${TICK}</span>`:''}</span><span class="rt">${b.rating}</span></label>`).join('');
+  renderDossier(sel);
+}
+function renderDossier(id){
+  const b=BOT[id],r=loadRec()[id];
+  const plural=(n,w)=>`${n} ${w}${n===1?'':w==='loss'?'es':'s'}`;
+  const rec=r&&(r.w+r.d+r.l)?`Your record: ${plural(r.w,'win')}, ${plural(r.d,'draw')}, ${plural(r.l,'loss')}`:'You have not played '+b.short+' yet.';
+  $('#dossier').innerHTML=`<h3>${b.name}</h3><div class="role">${b.title}, rated <b>${b.rating}</b></div><q>${b.lines.hello}</q><p class="bio">${b.bio}</p><div class="rec">${rec}</div>`;
+}
 $('#newForm').addEventListener('change',syncForm);
 $('#newForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
-  const cc=f.get('color');const s={mode:f.get('mode'),colorChoice:cc,color:cc==='r'?(Math.random()<.5?'w':'b'):cc,level:f.get('level'),tc:f.get('tc')};
+  const cc=f.get('color');const s={mode:f.get('mode'),colorChoice:cc,color:cc==='r'?(Math.random()<.5?'w':'b'):cc,bot:f.get('bot')||(G.settings&&G.settings.bot)||'odile',tc:f.get('tc')};
   closeDlgs();newGame(s)});
+
+
+/* ---------- your profile ---------- */
+const PROFILE_KEY='chess2.profile';
+let profile=(()=>{try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY));if(p&&p.avatar)return p}catch(e){}
+  const p={avatar:randomAvatar()};try{localStorage.setItem(PROFILE_KEY,JSON.stringify(p))}catch(e){}return p})();
+function paintMe(){$('#meBtn').innerHTML=makerSVG(profile.avatar)}
+
+/* ---------- portrait editor ---------- */
+const MK_TABS=[
+  {id:'body',label:'Body',rows:[{key:'frame',list:MK.frames,zoom:false},{key:'skin',colors:MK.skins,label:'Skin tone'}]},
+  {id:'hair',label:'Hair',rows:[{key:'hair',list:MK.hair,zoom:true},{key:'hairCol',colors:MK.hairCols,label:'Hair colour'}]},
+  {id:'face',label:'Face',rows:[{key:'eyes',list:MK.eyes,zoom:true,label:'Eyes'},{key:'mouth',list:MK.mouths,zoom:true,label:'Mouth'}]},
+  {id:'fhair',label:'Facial hair',rows:[{key:'fhair',list:MK.fhair,zoom:true}]},
+  {id:'eyewear',label:'Eyewear',rows:[{key:'eyewear',list:MK.eyewear,zoom:true}]},
+  {id:'hat',label:'Headwear',rows:[{key:'hat',list:MK.hats,zoom:true}]},
+  {id:'outfit',label:'Outfit',rows:[{key:'outfit',list:MK.outfits,zoom:false},{key:'outCol',colors:MK.outCols,label:'Outfit colour'}]},
+  {id:'acc',label:'Accessory',rows:[{key:'acc',list:MK.accs,zoom:false}]},
+  {id:'seal',label:'Background',rows:[{key:'seal',colors:MK.seals,label:'Seal colour'}]}
+];
+const ROW_LABEL={frame:'Body',hair:'Style',fhair:'Style',eyewear:'Style',hat:'Style',outfit:'Style',acc:'Style'};
+let mk={draft:null,tab:'body',history:[]};
+function zoomSVG(svg){return svg.replace('viewBox="0 0 64 64"','viewBox="14 4 36 36"')}
+function openMaker(){mk.draft={...MK_DEFAULT,...profile.avatar};mk.history=[];mk.tab='body';
+  $('#mkDlg').hidden=false;renderMaker();$('#mkRandom').focus({preventScroll:true})}
+function renderMaker(){
+  $('#mkPrev').innerHTML=makerSVG(mk.draft);$('#mkUndo').disabled=!mk.history.length;
+  $('#mkTabs').innerHTML=MK_TABS.map(t=>`<button type="button" role="tab" aria-selected="${t.id===mk.tab}" data-tab="${t.id}">${t.label}</button>`).join('');
+  const tab=MK_TABS.find(t=>t.id===mk.tab);
+  $('#mkPanel').innerHTML=tab.rows.map(r=>{
+    if(r.colors)return `<div class="mkrow"><span>${r.label}</span><div class="swatches">${r.colors.map((c,i)=>`<button type="button" class="sw" style="background:${c}" data-k="${r.key}" data-v="${i}" aria-label="${r.label} ${i+1}" aria-pressed="${mk.draft[r.key]===i}"></button>`).join('')}</div></div>`;
+    const cur=r.list[mk.draft[r.key]];
+    return `<div class="mkrow"><span>${r.label||ROW_LABEL[r.key]}: <b>${cur.label}</b></span><div class="tiles">${r.list.map((o,i)=>{const svg=makerSVG({...mk.draft,[r.key]:i});
+      return `<button type="button" class="tile" data-k="${r.key}" data-v="${i}" aria-label="${o.label}" aria-pressed="${mk.draft[r.key]===i}">${r.zoom?zoomSVG(svg):svg}${r.key==='frame'?`<span class="cap">${o.label}</span>`:''}</button>`}).join('')}</div></div>`;
+  }).join('');
+}
+function mkSet(next){mk.history.push(mk.draft);if(mk.history.length>30)mk.history.shift();mk.draft=next;renderMaker()}
+$('#mkTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;mk.tab=b.dataset.tab;renderMaker()});
+$('#mkPanel').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=+b.dataset.v;if(mk.draft[k]===v)return;mkSet({...mk.draft,[k]:v});haptic('tick')});
+$('#mkRandom').onclick=()=>{mkSet(randomAvatar());haptic('tick')};
+$('#mkUndo').onclick=()=>{if(!mk.history.length)return;mk.draft=mk.history.pop();renderMaker()};
+$('#mkSave').onclick=()=>{profile.avatar=mk.draft;try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile))}catch(e){}closeDlgs();paintMe();render();haptic('strong')};
+$('#meBtn').onclick=openMaker;
+document.addEventListener('click',e=>{if(e.target.closest('[data-me]'))openMaker();else if(e.target.closest('[data-chat]'))openChat()});
+
+/* ---------- time control picker ---------- */
+const TC_ICON={
+  Bullet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 17.5l8.6-8.6c2.4-2.4 5.4-3.6 6.4-2.6s-.2 4-2.6 6.4L8.8 21.3z"/><path d="M3 21l2-3.5M7.2 15.3l3.5 3.5"/></svg>',
+  Blitz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z"/></svg>',
+  Rapid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.8M9.5 2.8h5M18.6 6.4l1.4-1.4"/></svg>',
+  Casual:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.3 6.3l11.4 11.4"/></svg>'
+};
+const CHEV='<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9.5l6 6 6-6"/></svg>';
+let custom={m:5,i:3};
+function setTC(tc){$('#tcInput').value=tc;const t=parseTC(tc);
+  if(t&&!TC_PRESETS.some(g=>g.list.includes(tc)))custom={m:t[0]/60,i:t[1]};
+  $('#tcBtn').innerHTML=`${TC_ICON[tcCat(tc)]}<b>${tcLabel(tc)}</b><small>${t?tcCat(tc):'Play without a clock'}</small>${CHEV}`}
+function buildTC(){const cur=$('#tcInput').value,isCustom=cur!=='none'&&!TC_PRESETS.some(g=>g.list.includes(cur));
+  $('#tcPanel').innerHTML=TC_PRESETS.map(g=>`<div class="tcrow"><span class="tccat">${TC_ICON[g.cat]}${g.cat}</span><div class="tcopts">${g.list.map(tc=>`<button type="button" data-tc="${tc}" aria-pressed="${tc===cur}">${tcLabel(tc)}</button>`).join('')}</div></div>`).join('')
+   +`<div class="tcrow"><span class="tccat">Custom</span><div class="tccustom" data-on="${isCustom}">
+      <div class="step"><button type="button" data-step="m-" aria-label="Fewer minutes">−</button><output>${custom.m}</output><button type="button" data-step="m+" aria-label="More minutes">+</button><small>min</small></div>
+      <div class="step"><button type="button" data-step="i-" aria-label="Less increment">−</button><output>${custom.i}</output><button type="button" data-step="i+" aria-label="More increment">+</button><small>sec per move</small></div></div></div>`
+   +`<button type="button" class="tcnone" data-tc="none" aria-pressed="${cur==='none'}">No clock</button>`}
+const M_STEPS=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30,45,60,90],I_STEPS=[0,1,2,3,5,8,10,15,20,30,45,60];
+const stepIn=(arr,v,d)=>{let i=arr.indexOf(v);if(i<0)i=arr.findIndex(x=>x>v);return arr[Math.max(0,Math.min(arr.length-1,i+d))]};
+$('#tcBtn').onclick=()=>{const open=$('#tcPanel').hidden;$('#tcPanel').hidden=!open;$('#tcBtn').setAttribute('aria-expanded',String(open));if(open)buildTC()};
+$('#tcPanel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-tc]');if(b){setTC(b.dataset.tc);buildTC();$('#tcPanel').hidden=true;$('#tcBtn').setAttribute('aria-expanded','false');return}
+  const st=e.target.closest('[data-step]');if(!st)return;const k=st.dataset.step[0],d=st.dataset.step[1]==='+'?1:-1;
+  if(k==='m')custom.m=stepIn(M_STEPS,custom.m,d);else custom.i=stepIn(I_STEPS,custom.i,d);
+  setTC(`${custom.m}+${custom.i}`);buildTC();
+});
+
+/* ---------- phrase chat (English, no free text) ---------- */
+const PHRASES=[
+  {id:'greet',label:'Greetings',list:['Hello!','Good luck!','Have fun!','Nice to meet you.','Ready when you are.','Let’s have a good game.','Greetings from the embassy.','Long time no see!','Play well.','May the best diplomat win.']},
+  {id:'praise',label:'Compliments',list:['Nice move!','Well played.','Brilliant!','I didn’t see that coming.','Great defence.','Clever diplomat move.','You’re tough to beat.','Strong position.','That was sharp.','Impressive.']},
+  {id:'dip',label:'Diplomacy',list:['Your diplomat is in my way.','Let’s negotiate.','No captures, just talks.','My diplomat is resting.','Diplomatic immunity!','That square is protected.','I propose a ceasefire.','Let’s keep this civil.','Your king needs a diplomat.','An embassy blockade!']},
+  {id:'react',label:'Reactions',list:['Oops!','Wow.','Hmm…','Ouch!','Oh no!','Haha!','Close one.','Interesting…','Lucky!','Phew.']},
+  {id:'bye',label:'Signing off',list:['Good game!','Thanks for the game.','Rematch?','That was fun.','Well deserved.','See you next time.','I learned a lot.','So close!','One more?','Goodbye!']}
+];
+const BOT_REPLIES={
+  pip:{greet:'Hi hi! Let’s go!',praise:'Thanks! I think?',dip:'Diplomat? Oh right, that thing.',react:'Ha! Same.',bye:'Bye! I’m off on another run.'},
+  nell:{greet:'Good evening. Shall we begin?',praise:'How kind. Noted.',dip:'Everything through the proper channels.',react:'Mm. Quite.',bye:'Thank you. I’ll file this one.'},
+  holt:{greet:'At ease. Now fight!',praise:'Flattery won’t save your king!',dip:'Talk is cheap. Attack!',react:'Steady!',bye:'Dismissed!'},
+  odile:{greet:'Enchantée. Shall we?',praise:'Merci. You too.',dip:'Ah, you speak my language.',react:'Oh là là.',bye:'Au revoir, à bientôt.'},
+  varga:{greet:'Charmed, I’m sure.',praise:'I know, darling.',dip:'Diplomacy is gambling in a suit.',react:'Delicious.',bye:'Until next time. Bring higher stakes.'},
+  amara:{greet:'Hello. Good luck.',praise:'Thank you. You’re playing well too.',dip:'Fair point. Let’s see how it plays out.',react:'Hm, okay.',bye:'Thanks. Good game.'},
+  agathe:{greet:'Hello, dear. No rush.',praise:'You’re very kind.',dip:'Protocol is everything, dear.',react:'Oh, my.',bye:'Mind the steps on your way out.'},
+  ilse:{greet:'Good evening.',praise:'Noted.',dip:'Proceed.',react:'Hm.',bye:'Goodbye.'}
+};
+const CHAT_COOLDOWN=2500;let chatTab='greet';
+function openChat(){if(G.settings.mode!=='cpu')return;$('#chatDlg').hidden=false;$('#muteBox').checked=!!G.muted;renderChat()}
+function renderChat(){
+  $('#chatTabs').innerHTML=PHRASES.map(c=>`<button type="button" role="tab" aria-selected="${c.id===chatTab}" data-ct="${c.id}">${c.label}</button>`).join('');
+  $('#phrases').innerHTML=PHRASES.find(c=>c.id===chatTab).list.map((t,i)=>`<button type="button" data-ph="${i}">${t}</button>`).join('');
+}
+$('#chatTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;chatTab=b.dataset.ct;renderChat()});
+$('#phrases').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;
+  const now=performance.now();if(now-G.lastChat<CHAT_COOLDOWN)return;G.lastChat=now;
+  const cat=chatTab,text=PHRASES.find(c=>c.id===cat).list[+b.dataset.ph];closeDlgs();bubble(G.human,text);haptic('tick');
+  /* bots answer in character */
+  const bot=curBot(),reply=BOT_REPLIES[bot.id]&&BOT_REPLIES[bot.id][cat];
+  if(reply&&!G.muted)setTimeout(()=>{if(G.settings.mode==='cpu'&&curBot()===bot)bubble(opp(G.human),reply)},1100+Math.random()*700);
+});
+$('#muteBox').addEventListener('change',e=>{G.muted=e.target.checked;if(G.muted&&G.say)delete G.say[opp(G.human)];render()});
 
 /* clock loop */
 setInterval(()=>{
-  if(!G.clock||G.result||G.phase!=='play'||!G.moves.length)return;
+  if(!G.clock||G.result||G.phase!=='play'||G.moves.length<2)return;
   const c=G.pos.turn,t=clockLeft(c);const el=document.querySelector(`[data-clock="${c}"]`);
-  if(el){el.textContent=fmt(t);el.classList.toggle('low',t<20000)}
+  if(el){el.textContent=fmt(t);el.classList.toggle('low',t<G.clock.low)}
   if(t<=0){G.clock[c]=0;const o=opp(c);const onlyK=G.pos.b.every(x=>!x||x[0]!==o||x[1]==='K'||x[1]==='S');
     endGame(onlyK?{winner:null,reason:'timeout vs insufficient material'}:{winner:o,reason:'on time'})}
 },100);
@@ -789,31 +1313,28 @@ function start(data){
   let saved=data&&data.settings?data:null;
   if(!saved){try{const raw=localStorage.getItem(KEY);if(raw)saved=JSON.parse(raw)}catch(e){}}
   if(saved&&saved.settings){try{restore(saved);render();maybeCPU();return}catch(e){}}
-  newGame({mode:'cpu',colorChoice:'w',color:'w',level:'medium',tc:'none'});
+  newGame({mode:'cpu',colorChoice:'w',color:'w',bot:'odile',tc:'none'});
 }
-window.claude?.hot?.snapshot?.(()=>snapshotData());
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+/* ---------- Android ---------- */
+/* Haptics go through the app's bridge (no vibration permission needed); in a browser this does nothing. */
+function haptic(kind){try{if(window.AndroidBridge)window.AndroidBridge.haptic(kind)}catch(e){}}
+/* The system back gesture closes whatever is open first; the app only exits when nothing is. */
+window.androidBack=function(){
+  if(anyDlg()){closeDlgs();return true}
+  if(G.promo){G.promo=null;render();return true}
+  if(G.result&&G.showEnd){G.showEnd=false;render();return true}
+  if(G.sel>=0){G.sel=-1;G.targets=[];render();return true}
+  if(G.view!=null){G.view=null;render();return true}
+  return false;
+};
+/* Clocks stop while the app is in the background (a phone call should not cost you the game). */
+document.addEventListener('visibilitychange',()=>{
+  if(!G.clock||G.result||G.phase!=='play'||G.moves.length<2)return;const now=performance.now();
+  if(document.hidden){const c=G.pos.turn;G.clock[c]=Math.max(0,G.clock[c]-(now-G.clock.last));G.clock.last=now;save()}
+  else G.clock.last=now;
+});
+paintMe();
+start(null);
 </script>
 
-<style id="site-theme">
-/* Portfolio theme: the site's paper, ink and signal orange instead of the original embassy blue. */
-:root{color-scheme:light;
-  --ink:#f3f2ee; --desk:#ebe9e3; --desk-2:#e0ded6; --desk-3:#d4d1c7; --line:#d6d4cc;
-  --paper:#111111; --muted:#5c5c5c; --faint:#8a8a8a;
-  --brass:#c2410c; --brass-d:#9a3412; --brass-soft:rgba(255,90,31,.14);
-  --seal:#ff5a1f; --seal-d:#c2410c;
-  --sq-l:#f1efe8; --sq-d:#b9b5aa; --coord-l:#8a8578; --coord-d:#f1efe8;
-  --hl:rgba(255,90,31,.32); --sel:rgba(255,90,31,.5);
-  --font:"Instrument Sans",system-ui,sans-serif; --display:"Instrument Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;
-  --ink:#0e0e0e; --desk:#171717; --desk-2:#222; --desk-3:#2e2e2e; --line:#2a2a2a;
-  --paper:#ededed; --muted:#a3a3a3; --faint:#6b6b6b; --brass:#ff7a45; --brass-d:#ff6a2b;
-  --sq-l:#d9d6cd; --sq-d:#6f6b62; --coord-l:#6f6b62; --coord-d:#d9d6cd}}
-html,body{background:var(--ink)!important;color:var(--paper)}
-.brand,.ptop .mode,.endcard h2{font-weight:600!important;letter-spacing:-.03em!important}
-.endcard{background:#f3f2ee!important;color:#111!important}
-.endcard p{color:#5c5c5c!important}
-.boardwrap{box-shadow:0 0 0 1px rgba(0,0,0,.18)!important}
-.btn,.btn.primary,button{border-radius:4px}
-</style>
 </body></html>
