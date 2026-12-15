@@ -709,10 +709,9 @@ const curBot=()=>BOT[G.settings.bot]||BOT.odile;
 
 /* ---------- your portrait (avatar maker) ----------
    Same construction as the bot portraits: seal ground, coat, neck, head, face, hair, then what you wear.
-   Every part works with both frames; the frames differ only in shoulders, neck and jaw. */
+   Everyone shares one body; who you are shows through hair, facial hair, makeup, what you wear and accessories. */
 const MK={
-  frames:[{id:'m',label:'Man',coat:'M8 66c1-13 10.5-20 24-20s23 7 24 20z',nx:28.4,nw:7.2,rx:9.8,ry:11},
-          {id:'f',label:'Woman',coat:'M12 66c1-12.5 8.6-19.4 20-19.4S51 53.5 52 66z',nx:28.9,nw:6.2,rx:9.2,ry:10.8}],
+  body:{coat:'M10 66c1-12.8 9.6-19.7 22-19.7S53 53.2 54 66z',nx:28.65,nw:6.7,rx:9.5,ry:10.9},
   skins:['#f6dcc8','#efc9a8','#e0ae88','#c98e66','#a96e48','#8a5636','#6b3f26','#4a2c1d'],
   hairCols:['#1b1a22','#3b2a22','#7a4a2a','#b0562e','#d8b26a','#8f8a83','#dcdad4','#f1ead9','#3d5bd9','#d77a9a','#2f8f6a'],
   outCols:['#1f2b3e','#2e3544','#e6dfcf','#a9876a','#3d4b36','#6d2f3a','#2f4fa8','#5a3566','#c08a2c','#d9a3a0'],
@@ -751,6 +750,16 @@ const MK={
     {id:'handle',label:'Handlebar',d:'<path d="M24.6 33.2c.4 1.6 1.6 2.2 2.6 1.6 1.6-1.6 3.4-2 4.8-1 1.4-1 3.2-.6 4.8 1 1 .6 2.2 0 2.6-1.6.6 1.8-.4 3.6-2.4 3.6-1.8 0-3.4-.8-5-1.2-1.6.4-3.2 1.2-5 1.2-2 0-3-1.8-2.4-3.6z"/>'},
     {id:'beard',label:'Full beard',d:'<path d="M22.6 30.6c-.2 6.6 3.8 11.6 9.4 11.6s9.6-5 9.4-11.6c-1 2.8-2.4 4.4-4.4 4.8-1.4-1.6-3.2-2.2-5-2.2s-3.6.6-5 2.2c-2-.4-3.4-2-4.4-4.8z"/><path d="M29.6 35.6c1.6.8 3.2.8 4.8 0" stroke="#7a3b35" stroke-width="1.2" fill="none" stroke-linecap="round"/>'},
     {id:'goatee',label:'Goatee',d:'<path d="M28.6 36.8c.6 2.6 1.8 3.8 3.4 3.8s2.8-1.2 3.4-3.8c-1 .6-2.2.8-3.4.8s-2.4-.2-3.4-.8zM28.4 34c1.2-1 2.4-1.2 3.6-.6 1.2-.6 2.4-.4 3.6.6-1.2.6-2.4.7-3.6.3-1.2.4-2.4.3-3.6-.3z"/>'}
+  ],
+  /* makeup: drawn before the eyes and mouth, so their lines stay on top */
+  makeup:[
+    {id:'none',label:'None',d:''},
+    {id:'lipred',label:'Red lips',d:'<path d="M28.8 35.2c1-1.3 2.1-1.6 3.2-1 1.1-.6 2.2-.3 3.2 1-1 1.2-2.1 1.8-3.2 1.8s-2.2-.6-3.2-1.8z" fill="#b3262f"/>'},
+    {id:'lipberry',label:'Berry lips',d:'<path d="M28.8 35.2c1-1.3 2.1-1.6 3.2-1 1.1-.6 2.2-.3 3.2 1-1 1.2-2.1 1.8-3.2 1.8s-2.2-.6-3.2-1.8z" fill="#7d2850"/>'},
+    {id:'blush',label:'Blush',d:'<ellipse cx="25.2" cy="32.6" rx="2.6" ry="1.4" fill="#e0707a" opacity=".45"/><ellipse cx="38.8" cy="32.6" rx="2.6" ry="1.4" fill="#e0707a" opacity=".45"/>'},
+    {id:'liner',label:'Eyeliner',d:'<path d="M25.4 28.2c1.4-.6 2.8-.6 4.2.2l1.4-1M38.6 28.2c-1.4-.6-2.8-.6-4.2.2l-1.4-1" stroke="#11141b" stroke-width="1" fill="none" stroke-linecap="round"/>'},
+    {id:'shadow',label:'Eyeshadow',d:'<path d="M25 28.4c1.4-1.6 3.4-1.8 5-.2-1.6-.4-3.4-.4-5 .2zM39 28.4c-1.4-1.6-3.4-1.8-5-.2 1.6-.4 3.4-.4 5 .2z" fill="#6a4f8c" stroke="#6a4f8c" stroke-width="1.6" stroke-linejoin="round" opacity=".75"/>'},
+    {id:'glam',label:'Full glam',d:'<path d="M25 28.4c1.4-1.6 3.4-1.8 5-.2-1.6-.4-3.4-.4-5 .2zM39 28.4c-1.4-1.6-3.4-1.8-5-.2 1.6-.4 3.4-.4 5 .2z" fill="#8a5a3c" stroke="#8a5a3c" stroke-width="1.6" stroke-linejoin="round" opacity=".75"/><path d="M25.4 28.2c1.4-.6 2.8-.6 4.2.2l1.4-1M38.6 28.2c-1.4-.6-2.8-.6-4.2.2l-1.4-1" stroke="#11141b" stroke-width="1" fill="none" stroke-linecap="round"/><ellipse cx="25.2" cy="32.6" rx="2.6" ry="1.4" fill="#e0707a" opacity=".45"/><ellipse cx="38.8" cy="32.6" rx="2.6" ry="1.4" fill="#e0707a" opacity=".45"/><path d="M28.8 35.2c1-1.3 2.1-1.6 3.2-1 1.1-.6 2.2-.3 3.2 1-1 1.2-2.1 1.8-3.2 1.8s-2.2-.6-3.2-1.8z" fill="#b3262f"/>'}
   ],
   eyewear:[
     {id:'none',label:'None',d:''},
@@ -791,20 +800,19 @@ const MK={
     {id:'bow',label:'Bow tie',d:()=>'<path d="M26.6 46.2l5.4 2.6 5.4-2.6v4.6l-5.4-2-5.4 2z" fill="#7b2621"/><circle cx="32" cy="48.6" r="1.2" fill="#5c1c19"/>'}
   ]
 };
-const MK_KEYS=['frame','skin','hair','hairCol','eyes','mouth','fhair','eyewear','hat','outfit','outCol','acc','seal'];
-const MK_DEFAULT={frame:0,skin:2,hair:2,hairCol:1,eyes:0,mouth:1,fhair:0,eyewear:0,hat:0,outfit:0,outCol:0,acc:0,seal:0};
+const MK_KEYS=['skin','hair','hairCol','eyes','mouth','fhair','makeup','eyewear','hat','outfit','outCol','acc','seal'];
+const MK_DEFAULT={skin:2,hair:2,hairCol:1,eyes:0,mouth:1,fhair:0,makeup:0,eyewear:0,hat:0,outfit:0,outCol:0,acc:0,seal:0};
 const rnd=n=>Math.floor(Math.random()*n);
 const pickW=(n,noneP)=>Math.random()<noneP?0:1+rnd(n-1);
 function randomAvatar(){
-  const frame=rnd(2);
-  return{frame,skin:rnd(MK.skins.length),hair:Math.random()<.06?0:1+rnd(MK.hair.length-1),
+  return{skin:rnd(MK.skins.length),hair:Math.random()<.06?0:1+rnd(MK.hair.length-1),
     hairCol:Math.random()<.22?8+rnd(3):rnd(8),eyes:rnd(MK.eyes.length),mouth:rnd(MK.mouths.length),
-    fhair:pickW(MK.fhair.length,frame===0?.5:.92),eyewear:pickW(MK.eyewear.length,.55),hat:pickW(MK.hats.length,.62),
+    fhair:pickW(MK.fhair.length,.7),makeup:pickW(MK.makeup.length,.65),eyewear:pickW(MK.eyewear.length,.55),hat:pickW(MK.hats.length,.62),
     outfit:rnd(MK.outfits.length),outCol:rnd(MK.outCols.length),acc:pickW(MK.accs.length,.45),seal:rnd(MK.seals.length)};
 }
 let mkN=0;
 function makerSVG(a){
-  a={...MK_DEFAULT,...a};const fr=MK.frames[a.frame],skin=MK.skins[a.skin],hc=MK.hairCols[a.hairCol],oc=MK.outCols[a.outCol],H=MK.hair[a.hair],k='mk'+(++mkN);
+  a={...MK_DEFAULT,...a};if(!MK.makeup[a.makeup])a.makeup=0;const fr=MK.body,skin=MK.skins[a.skin],hc=MK.hairCols[a.hairCol],oc=MK.outCols[a.outCol],H=MK.hair[a.hair],k='mk'+(++mkN);
   const dark=['#1f2b3e','#2e3544','#3d4b36','#5a3566','#6d2f3a'].includes(oc);
   return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${k}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${k})">`
    +`<rect width="64" height="64" fill="${MK.seals[a.seal]}"/><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/>`
@@ -813,7 +821,7 @@ function makerSVG(a){
    +`<rect x="${fr.nx}" y="35" width="${fr.nw}" height="9" fill="${skin}"/><rect x="${fr.nx}" y="40.5" width="${fr.nw}" height="3.5" fill="rgba(0,0,0,.08)"/>`
    +`<ellipse cx="32" cy="28.5" rx="${fr.rx}" ry="${fr.ry}" fill="${skin}"/>`
    +MK.outfits[a.outfit].d(oc)
-   +MK.eyes[a.eyes].d('#172030')+MK.mouths[a.mouth].d
+   +MK.makeup[a.makeup].d+MK.eyes[a.eyes].d('#172030')+MK.mouths[a.mouth].d
    +(MK.fhair[a.fhair].d?`<g fill="${hc}">${MK.fhair[a.fhair].d}</g>`:'')
    +(H.f?`<g fill="${hc}" color="${hc}">${H.f}</g>`:'')
    +MK.eyewear[a.eyewear].d+MK.hats[a.hat].d+MK.accs[a.acc].d()
@@ -1202,17 +1210,18 @@ function paintMe(){$('#meBtn').innerHTML=makerSVG(profile.avatar)}
 
 /* ---------- portrait editor ---------- */
 const MK_TABS=[
-  {id:'body',label:'Body',rows:[{key:'frame',list:MK.frames,zoom:false},{key:'skin',colors:MK.skins,label:'Skin tone'}]},
+  {id:'body',label:'Skin',rows:[{key:'skin',colors:MK.skins,label:'Skin tone'}]},
   {id:'hair',label:'Hair',rows:[{key:'hair',list:MK.hair,zoom:true},{key:'hairCol',colors:MK.hairCols,label:'Hair colour'}]},
   {id:'face',label:'Face',rows:[{key:'eyes',list:MK.eyes,zoom:true,label:'Eyes'},{key:'mouth',list:MK.mouths,zoom:true,label:'Mouth'}]},
   {id:'fhair',label:'Facial hair',rows:[{key:'fhair',list:MK.fhair,zoom:true}]},
+  {id:'makeup',label:'Makeup',rows:[{key:'makeup',list:MK.makeup,zoom:true}]},
   {id:'eyewear',label:'Eyewear',rows:[{key:'eyewear',list:MK.eyewear,zoom:true}]},
   {id:'hat',label:'Headwear',rows:[{key:'hat',list:MK.hats,zoom:true}]},
   {id:'outfit',label:'Outfit',rows:[{key:'outfit',list:MK.outfits,zoom:false},{key:'outCol',colors:MK.outCols,label:'Outfit colour'}]},
   {id:'acc',label:'Accessory',rows:[{key:'acc',list:MK.accs,zoom:false}]},
   {id:'seal',label:'Background',rows:[{key:'seal',colors:MK.seals,label:'Seal colour'}]}
 ];
-const ROW_LABEL={frame:'Body',hair:'Style',fhair:'Style',eyewear:'Style',hat:'Style',outfit:'Style',acc:'Style'};
+const ROW_LABEL={hair:'Style',fhair:'Style',makeup:'Style',eyewear:'Style',hat:'Style',outfit:'Style',acc:'Style'};
 let mk={draft:null,tab:'body',history:[]};
 function zoomSVG(svg){return svg.replace('viewBox="0 0 64 64"','viewBox="14 4 36 36"')}
 function openMaker(){mk.draft={...MK_DEFAULT,...profile.avatar};mk.history=[];mk.tab='body';
@@ -1225,7 +1234,7 @@ function renderMaker(){
     if(r.colors)return `<div class="mkrow"><span>${r.label}</span><div class="swatches">${r.colors.map((c,i)=>`<button type="button" class="sw" style="background:${c}" data-k="${r.key}" data-v="${i}" aria-label="${r.label} ${i+1}" aria-pressed="${mk.draft[r.key]===i}"></button>`).join('')}</div></div>`;
     const cur=r.list[mk.draft[r.key]];
     return `<div class="mkrow"><span>${r.label||ROW_LABEL[r.key]}: <b>${cur.label}</b></span><div class="tiles">${r.list.map((o,i)=>{const svg=makerSVG({...mk.draft,[r.key]:i});
-      return `<button type="button" class="tile" data-k="${r.key}" data-v="${i}" aria-label="${o.label}" aria-pressed="${mk.draft[r.key]===i}">${r.zoom?zoomSVG(svg):svg}${r.key==='frame'?`<span class="cap">${o.label}</span>`:''}</button>`}).join('')}</div></div>`;
+      return `<button type="button" class="tile" data-k="${r.key}" data-v="${i}" aria-label="${o.label}" aria-pressed="${mk.draft[r.key]===i}">${r.zoom?zoomSVG(svg):svg}</button>`}).join('')}</div></div>`;
   }).join('');
 }
 function mkSet(next){mk.history.push(mk.draft);if(mk.history.length>30)mk.history.shift();mk.draft=next;renderMaker()}
