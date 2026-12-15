@@ -659,8 +659,8 @@ def head(title, desc, base):
     <nav class="nav" aria-label="Main">
       <a href="{base}index.html#work">Projects</a>
       <a href="{base}index.html#story">My story</a>
-      <a href="{base}index.html#volunteering">Arash IRL</a>
       <a href="{base}index.html#cv">CV</a>
+      <a href="{base}index.html#volunteering">Arash IRL</a>
       <a href="{base}index.html#contact">Contact</a>
     </nav>
     <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme">{SUN}</button>
@@ -900,6 +900,23 @@ def index_page():
   </div>
 </div></section>
 
+<section class="cv" id="cv" data-shape="noise"><div class="wrap cv-grid">
+  <div>
+    <h2>CV</h2>
+    <p class="muted">Open a line for the details.</p>
+  </div>
+  <div>
+    <ol class="cv-list">
+{chr(10).join(cv)}
+    </ol>
+    <h3 class="cv-sub" id="skills">Skills</h3>
+    <dl class="skill-lines">{skills}
+      <div><dt>Languages</dt><dd>{escape(LANGUAGES.replace(' · ', ', '))}</dd></div>
+      <div><dt>Certificates</dt><dd>{escape(', '.join(CERTS))}</dd></div>
+    </dl>
+  </div>
+</div></section>
+
 <section class="outside" id="volunteering" data-shape="noise"><div class="wrap outside-grid">
   <div>
     <h2>Arash IRL</h2>
@@ -942,23 +959,6 @@ def index_page():
       <a href="projects/poster-design.html">See the posters</a>
       </div>
     </div>
-  </div>
-</div></section>
-
-<section class="cv" id="cv" data-shape="noise"><div class="wrap cv-grid">
-  <div>
-    <h2>CV</h2>
-    <p class="muted">Open a line for the details.</p>
-  </div>
-  <div>
-    <ol class="cv-list">
-{chr(10).join(cv)}
-    </ol>
-    <h3 class="cv-sub" id="skills">Skills</h3>
-    <dl class="skill-lines">{skills}
-      <div><dt>Languages</dt><dd>{escape(LANGUAGES.replace(' · ', ', '))}</dd></div>
-      <div><dt>Certificates</dt><dd>{escape(', '.join(CERTS))}</dd></div>
-    </dl>
   </div>
 </div></section>
 
