@@ -401,7 +401,7 @@ short horizons.</p>
         "cover": "assets/img/ashianeh/home.webp",
         "facts": [("Type", "Volunteer project"), ("Messages analysed", "69,844"), ("Experiences published", "75 of 2,755 candidates"),
                   ("Languages", "Persian, English, German"), ("Runs on", "My own server")],
-        "stack": ["Python", "BeautifulSoup", "lxml", "Regular expressions", "HTML", "CSS", "JavaScript", "Playwright", "Node.js"],
+        "stack": ["Python", "BeautifulSoup", "lxml", "Regular expressions", "HTML", "CSS", "JavaScript"],
         "live": "https://ashianeh.de",
         "role": "I started the project, exported the group chats, decided what may be published and run the site. The processing "
                 "scripts and the website were built with Claude, an AI assistant, and I reviewed every published entry.",
@@ -858,7 +858,7 @@ METHODS = {
     "diplomatic-chess": ["Game AI", "Search algorithms"],
     "ashianeh": ["Data pipeline", "Data cleaning", "Anonymisation", "Text classification",
                  "Multilingual NLP (Persian, German, English)", "Fact checking", "Information architecture",
-                 "Responsive and RTL web design", "Visual regression testing"],
+                 "RTL and LTR web design"],
 }
 
 
