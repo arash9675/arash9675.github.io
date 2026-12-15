@@ -389,6 +389,129 @@ short horizons.</p>
         "shots": [(None, "Telegram alert", "An alert with the calendar screenshot.")],
     },
     {
+        "slug": "ashianeh",
+        "start": "2026-11",
+        "title": "Ashianeh: a guide for Iranians in NRW",
+        "kicker": "Data pipeline · NLP · Web design · Volunteer project",
+        "tags": "data",
+        "year": "11–12/2026",
+        "summary": "A Persian, English and German guide for Iranian newcomers in North Rhine-Westphalia. Official answers sit next to "
+                   "what people actually experienced, distilled from 69,844 messages in two community Telegram groups, with names "
+                   "removed and every rule checked against an official source.",
+        "cover": "assets/img/ashianeh/home.webp",
+        "facts": [("Type", "Volunteer project"), ("Messages analysed", "69,844"), ("Experiences published", "75 of 2,755 candidates"),
+                  ("Languages", "Persian, English, German"), ("Runs on", "My own server")],
+        "stack": ["Python", "BeautifulSoup", "lxml", "Regular expressions", "HTML", "CSS", "JavaScript", "Playwright", "Node.js"],
+        "live": "https://ashianeh.de",
+        "role": "I started the project, exported the group chats, decided what may be published and run the site. The processing "
+                "scripts and the website were built with Claude, an AI assistant, and I reviewed every published entry.",
+        "body": """
+<h2>The problem</h2>
+<p>Iranians who move to North Rhine-Westphalia ask the same questions again and again: how to renew a residence permit,
+whether a blocked account is still needed, where to find a flat, which doctor speaks Persian. The official answers are
+spread over a dozen government sites, and the practical answers are buried in years of group chat. Ashianeh puts both
+side by side, in Persian, English and German.</p>
+
+<h2>From 69,844 messages to 75 experiences</h2>
+<p>The experiences on the site come from two community Telegram groups, one in Bonn (43,290 messages, April 2019 to December 2026)
+and one in Cologne (26,554 messages, October 2021 to December 2026). Telegram exports them in two different formats, JSON and
+paginated HTML, so the first job was to bring both into one table.</p>
+<ol>
+  <li><b>Parse.</b> A Python script reads both exports (JSON directly, the 47 HTML pages with BeautifulSoup and lxml),
+      follows reply links and keeps only text messages: 69,844 in total.</li>
+  <li><b>Anonymise.</b> Each sender is reduced to their initials. Usernames, e-mail addresses, phone numbers, IBANs and
+      Telegram links are masked before anything else happens.</li>
+  <li><b>Tag topics.</b> Keyword lists in Persian, German and English (for example <i>اقامت</i>, <i>Aufenthalt</i>,
+      <i>Sperrkonto</i>, <i>بلوکه</i>) assign each message to 13 topics, from residence permits to driving licences.</li>
+  <li><b>Find first-hand experiences.</b> A score rewards first-person past tense (<i>رفتم</i>, <i>گرفتم</i>, "I applied"),
+      waiting times and amounts, and penalises questions. Messages under 80 characters are dropped. 2,755 candidates remain,
+      each with the question it answered.</li>
+  <li><b>Read and summarise by hand.</b> I read the strongest candidates per topic, recent ones first, and wrote 75 short summaries
+      in 12 categories, each shown with initials, date and city.</li>
+</ol>
+<div class="table-wrap"><table>
+  <thead><tr><th>Topic</th><th>Candidate experiences</th></tr></thead>
+  <tbody>
+    <tr><td>Housing</td><td>760</td></tr><tr><td>University</td><td>574</td></tr><tr><td>Residence permits</td><td>572</td></tr>
+    <tr><td>Health and insurance</td><td>524</td></tr><tr><td>Visas and family visits</td><td>421</td></tr><tr><td>Jobs</td><td>347</td></tr>
+    <tr><td>Passport and embassy</td><td>301</td></tr><tr><td>Law and rights</td><td>300</td></tr><tr><td>Banking</td><td>220</td></tr>
+    <tr><td>Blocked account</td><td>122</td></tr><tr><td>Driving licence</td><td>67</td></tr><tr><td>Anmeldung and offices</td><td>36</td></tr>
+    <tr><td>Citizenship</td><td>33</td></tr>
+  </tbody>
+</table></div>
+<p class="muted">A message can belong to more than one topic, so the rows add up to more than 2,755.</p>
+
+<h2>Privacy</h2>
+<ul>
+  <li><b>Initials and date only.</b> No full names, usernames or profile pictures appear on the site.</li>
+  <li><b>Summaries, not quotes.</b> Every experience is rewritten in my own words, so it cannot be searched back to the original message.</li>
+  <li><b>Contact details removed</b> in the pipeline itself, before any message was read.</li>
+  <li><b>Nothing sensitive about third parties.</b> Names of friends, family or private landlords mentioned inside messages were left out.</li>
+  <li><b>The raw exports stay offline.</b> Only the 75 summaries and the directory are published.</li>
+</ul>
+
+<h2>Fact checking</h2>
+<p>Experiences are personal, so they never stand alone: each topic opens with the official rule and a link to the source,
+and the experiences follow. Before publishing, every rule and figure in the FAQ was checked against official or primary
+sources (Make it in Germany, BAMF, the Federal Foreign Office, city websites) as of November 2026, including:</p>
+<ul>
+  <li>Blue Card salary thresholds for 2026 and the new ones from 1 January 2027</li>
+  <li>the minimum wage and Minijob limit, and the amounts for the Opportunity Card and student blocked accounts</li>
+  <li>the 140 full days / 280 half days that international students may work</li>
+  <li>the end of the three-year fast track to citizenship in October 2025</li>
+  <li>the closure of Iran's consulates in Germany in November 2024, which changed where passports are renewed</li>
+</ul>
+<p>Checking also caught mistakes in the members' messages: an older post quoted the student work limit as 120/240 days,
+and another gave the yearly cap on health insurance co-payments as a fixed sum when it is a share of income. Both are shown
+with a correction next to them.</p>
+
+<h2>The directory</h2>
+<p>Doctors, restaurants and shops come from the group chats too: I counted how often each name was recommended and in which
+years. A doctor is listed only if members recommended them and nobody reported the practice closed; doctors
+with mixed or negative comments were left out rather than rated, because the site is not a review platform. A restaurant a
+member reported closed in 2021 was removed. The first version had 33 entries, 12 of them Persian-speaking doctors, each showing
+how often and when members mentioned it.</p>
+
+<h2>Keeping it current</h2>
+<ul>
+  <li>Every amount that changes each January is shown with the date it was checked.</li>
+  <li>The pipeline can be re-run on a fresh export at any time to surface new experiences for review.</li>
+</ul>
+
+<h2>How the design changed</h2>
+<ol>
+  <li><b>First version (late November).</b> A Persian and English one-page guide: pomegranate red and turquoise, with a row of
+      tiled arches framing Cologne, Bonn and Düsseldorf.</li>
+  <li><b>Community first (early December).</b> Colours from the pink-tiled Nasir al-Molk mosque in Shiraz, the Persian title in
+      Nastaliq script, and experiences drawn as chat bubbles, since that is where they came from.</li>
+  <li><b>A real landing page.</b> Stacking every section on one long page felt cluttered, especially on a phone. The home page became a search bar,
+      "start from your situation" shortcuts and five entry points; every section got its own page and link.</li>
+  <li><b>Liquid glass.</b> Frosted, translucent surfaces and a floating tab bar on phones, in the style of iOS, with solid
+      fallbacks for people who turn transparency off.</li>
+  <li><b>Ashianeh.</b> The site was renamed, German was added, and it moved to its own domain on my server. Restaurants and doctors
+      became sub-sections of the directory with their own pages, and an events section was added. The logo moved away from the
+      arch towards ancient Iranian imagery.</li>
+</ol>
+<p>Every version was checked with Playwright screenshots at phone and desktop width, in light and dark mode, in both reading
+directions (right to left for Persian, left to right for English and German).</p>
+
+<h2>How it is built</h2>
+<ul>
+  <li><b>Data:</b> Python with BeautifulSoup, lxml and regular expressions; JSON Lines and CSV as the working formats.</li>
+  <li><b>Site:</b> hand-written HTML, CSS and JavaScript with no framework, right-to-left and left-to-right layouts from one source,
+      hash links for every section, and a checklist that remembers your progress in the browser.</li>
+  <li><b>Type:</b> Vazirmatn for text and Noto Nastaliq Urdu for the Persian title.</li>
+  <li><b>Hosting:</b> my own server.</li>
+</ul>
+
+<h2>Next</h2>
+<p>A chatbot prototype is ready but parked: it searches the FAQ and the experiences with BM25 keyword search (with Persian spelling
+normalised) and lets a small language model answer only from what it finds, or returns the prepared answer as is when no model is used.</p>
+""",
+        "shots_title": "Screenshots",
+        "shots": [("assets/img/ashianeh/home.webp", "Home page", "The English home page of ashianeh.de.")],
+    },
+    {
         "slug": "tabu-wash",
         "start": "2026-07",
         "title": "Tabu Wash: laundry app for my dormitory",
@@ -750,6 +873,9 @@ METHODS = {
     "termincheck": ["Web scraping", "Browser automation", "Monitoring and alerting", "Deduplication"],
     "unbound-games": ["A/B testing", "User metrics", "KPI analysis", "Data-driven product decisions"],
     "diplomatic-chess": ["Game AI", "Search algorithms"],
+    "ashianeh": ["Data pipeline", "Data cleaning", "Anonymisation", "Text classification",
+                 "Multilingual NLP (Persian, German, English)", "Fact checking", "Information architecture",
+                 "Responsive and RTL web design", "Visual regression testing"],
 }
 
 
@@ -934,7 +1060,7 @@ def index_page():
       in one place, in Persian, English and German: the official answer next to what Iranians in Bonn and Cologne actually
       experienced, plus offices, doctors and Iranian businesses across the region with their current status. I host and run it
       myself on my own server.</p>
-      <a href="https://ashianeh.de">Visit ashianeh.de</a>
+      <a href="projects/ashianeh.html">How I built it</a>
       </div>
     </div>
     <div class="outside-item">
@@ -962,7 +1088,7 @@ def index_page():
 # The dot field behind each project header forms a small piece of data from that project (see GEN in signal.js).
 SHAPE = {"gras-dashboard": "globe", "metaex-lab": "review", "traffic-forecasting": "forecast",
          "n8n-automation": "funnel", "termincheck": "ticks", "unbound-games": "growth",
-         "repolarity-studio": "suspect", "tabu-wash": "ticks", "diplomatic-chess": "board", "skydive": "descent", "poster-design": "crowd"}
+         "repolarity-studio": "suspect", "tabu-wash": "ticks", "diplomatic-chess": "board", "skydive": "descent", "poster-design": "crowd", "ashianeh": "crowd"}
 
 
 def embed_html(p, base):
