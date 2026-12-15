@@ -39,8 +39,8 @@
     <p class="p-meta"><span class="p-year">2026</span> Game design, Rules design, Browser game</p>
     <h1>Diplomatic Chess</h1>
     <p class="lead">Chess plus one piece. Every rule of normal chess stays the same; the only twist is the Diplomat, which can never capture or be captured and simply blocks the square it stands on. A tiny change with new interactions: endgames that are draws in normal chess can now be won.</p>
-    <dl class="facts"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Twist</dt><dd>Chess + 1 piece</dd></div><div><dt>New piece</dt><dd>Diplomat (D)</dd></div><div><dt>Play</dt><dd>Computer or pass and play</dd></div></dl>
-    <p class="skills-used"><span>Skills</span> Game AI, Search algorithms, Game design, Rules design, Playtesting, HTML, CSS, JavaScript, Chess AI (minimax with alpha-beta pruning)</p>
+    <dl class="facts"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Twist</dt><dd>Chess + 1 piece</dd></div><div><dt>New piece</dt><dd>Diplomat (D)</dd></div><div><dt>Play</dt><dd>Eight computer opponents or pass and play</dd></div><div><dt>Platforms</dt><dd>Browser and Android</dd></div></dl>
+    <p class="skills-used"><span>Skills</span> Game AI, Search algorithms, Game design, Rules design, Playtesting, HTML, CSS, JavaScript, Chess AI (minimax with alpha-beta pruning), Android (WebView)</p>
   </section>
   
   <div class="p-layout">
@@ -64,6 +64,12 @@ normal chess, but <b>with the Diplomat and a diplomatic approach they can</b>.</
   <dt>Rests</dt><dd>After it moves, it <b>sits out your next turn</b>. A Diplomat move is your whole turn, so it can get you out of zugzwang.</dd>
   <dt>The rest</dt><dd><b>Unchanged.</b> En passant, promotion, repetition: all normal chess. Written as <b>D</b>, e.g. Df6.</dd>
 </dl>
+<h2>The opponents</h2>
+<p>You can play <b>eight computer opponents</b>, all members of an embassy's staff, from Pip the courier (rated 400)
+to Ilse the ambassador (rated 2150). Each has a style of their own: one grabs every loose piece, one trades whenever
+she can, one marches straight at your king, and one lets her Diplomat do the talking. I checked the order of strength
+by having each opponent play the next one up. You can also make your own portrait, play with chess.com-style time
+controls and chat with set phrases. The same game runs as an <b>offline Android app</b>.</p>
 <h2>Play it</h2>
 <div class="game-embed"><iframe src="../assets/games/chess2.html" title="Diplomatic Chess, playable" loading="lazy"></iframe></div><p class="embed-open"><a href="../assets/games/chess2.html">Open the game full screen</a></p><script>addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".game-embed iframe").forEach(f=>{const fit=()=>{try{const d=f.contentDocument;if(!d)return;d.documentElement.style.overflow="hidden";f.style.height=d.documentElement.scrollHeight+"px"}catch(e){}};f.addEventListener("load",()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});addEventListener("resize",fit);fit()})})</script>
 <h2>Mating patterns</h2>
