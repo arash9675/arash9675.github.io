@@ -478,23 +478,6 @@ how often and when members mentioned it.</p>
   <li>The pipeline can be re-run on a fresh export at any time to surface new experiences for review.</li>
 </ul>
 
-<h2>How the design changed</h2>
-<ol>
-  <li><b>First version (late November).</b> A Persian and English one-page guide: pomegranate red and turquoise, with a row of
-      tiled arches framing Cologne, Bonn and Düsseldorf.</li>
-  <li><b>Community first (early December).</b> Colours from the pink-tiled Nasir al-Molk mosque in Shiraz, the Persian title in
-      Nastaliq script, and experiences drawn as chat bubbles, since that is where they came from.</li>
-  <li><b>A real landing page.</b> Stacking every section on one long page felt cluttered, especially on a phone. The home page became a search bar,
-      "start from your situation" shortcuts and five entry points; every section got its own page and link.</li>
-  <li><b>Liquid glass.</b> Frosted, translucent surfaces and a floating tab bar on phones, in the style of iOS, with solid
-      fallbacks for people who turn transparency off.</li>
-  <li><b>Ashianeh.</b> The site was renamed, German was added, and it moved to its own domain on my server. Restaurants and doctors
-      became sub-sections of the directory with their own pages, and an events section was added. The logo moved away from the
-      arch towards ancient Iranian imagery.</li>
-</ol>
-<p>Every version was checked with Playwright screenshots at phone and desktop width, in light and dark mode, in both reading
-directions (right to left for Persian, left to right for English and German).</p>
-
 <h2>How it is built</h2>
 <ul>
   <li><b>Data:</b> Python with BeautifulSoup, lxml and regular expressions; JSON Lines and CSV as the working formats.</li>
