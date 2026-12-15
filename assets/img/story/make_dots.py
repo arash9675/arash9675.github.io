@@ -75,30 +75,60 @@ def games():
     return p
 
 
+# Passed master's courses (Transcript of Records, Uni Bonn, 15 Oct 2026) with their credits, grouped by area;
+# topics are taken from each course's "Contents" in the module handbook (MSc Computer Science, March 2026).
+COURSES = [
+    ("Data analysis", "k", [
+        ("Foundations of Data Science", 9, "high-dimensional data, SVD, learning"),
+        ("Lab Data Science in Practice", 9, "ML on real-world datasets"),
+        ("Spatio-Temporal Data Analytics", 6, "spatio-temporal data, predictive models"),
+        ("Biomedical Data Science and AI", 6, "Bayesian inference, tests, PCA, HMMs"),
+        ("Seminar Data Mining & Learning", 4, "data-mining and learning papers"),
+    ]),
+    ("Intelligent systems", "k", [
+        ("Robot Learning", 6, "reinforcement learning, MDPs, imitation"),
+        ("Seminar AI Ethics", 4, "AI safety and alignment research"),
+    ]),
+    ("Security and human–AI interaction", "h", [
+        ("Secure Software Engineering", 6, "threat modeling, secure coding"),
+        ("Side Channel Attacks", 6, "timing, cache attacks, Spectre"),
+        ("Human Factors of Security & Privacy", 6, "user studies"),
+        ("Security in Digital Supply Chains", 6, "supply-chain attacks, adversarial ML"),
+    ]),
+]
+# Courses attended (lectures or exercises done) whose exam is not passed yet; Technical Neural Nets left out.
+ATTENDED = "Principles of ML, Algorithms for Data Science, Visual Data Analysis, Artificial Life, Humanoid Robotics, Geometric Deep Learning, Sensor Data Fusion, Audio Signal Processing"
+
+
 def study():
-    # Three fields of the master's, one cluster each; size follows how many course topics
-    # fall in it (from the module handbooks of the passed courses: 12 data analysis, 5 intelligent systems, 9 security).
-    p, r = Pic("sa-study", 320, 272, "Three clusters: data analysis, intelligent systems, and security and human–AI interaction"), random.Random(3)
-    groups = [  # (cx, cy, spread, topics, tone, label, label x, label y, anchor)
-        (96, 92, 32, 12, "k", "data analysis", 96, 160, "middle"),
-        (254, 62, 20, 5, "g", "intelligent systems", 254, 106, "middle"),
-        (214, 178, 26, 9, "h", "security and human–AI", 214, 242, "middle"),
-    ]
-    for cx, cy, sp, n, tone, lab, lx, ly, an in groups:
-        placed = []
-        tries = 0
-        while len(placed) < n * 16 and tries < 20000:
-            tries += 1
-            gx, gy = gauss(r), gauss(r)
-            if gx * gx + gy * gy > 4.4:  # keep each cluster compact so its label sits clear below it
-                continue
-            x, y = cx + gx * sp, cy + gy * sp * 0.8
-            if any((x - a) ** 2 + (y - b) ** 2 < 4.6 ** 2 for a, b in placed):
-                continue
-            placed.append((x, y))
-        for x, y in placed:
-            p.dot(x, y, tone)
-        p.text(lx, ly, lab, "sa-t sa-hott" if tone == "h" else "sa-t", an)
+    # One row per passed course: name and topics on the left, one column of three dots per credit on the right.
+    total = sum(c for _, _, cs in COURSES for _, c, _ in cs)
+    p = Pic("sa-study", 320, 380, f"Passed master's courses by area, one dot column per credit, {total} credits in all")
+    y, x0 = 10, 228
+    for area, tone, courses in COURSES:
+        credits = sum(c for _, c, _ in courses)
+        p.text(0, y + 4, area, "sa-t sa-hott" if tone == "h" else "sa-t sa-strong")
+        p.text(316, y + 4, f"{credits} credits", "sa-t sa-s", "end")
+        y += 18
+        for name, cred, topics in courses:
+            p.text(0, y + 4, name, "sa-t sa-s sa-strong2")
+            p.text(0, y + 16, topics, "sa-t sa-xs")
+            for c in range(cred):
+                for j in range(3):
+                    p.dot(x0 + c * 9.5, y + j * 5, tone)
+            y += 26
+        y += 6
+    p.text(0, y + 6, f"{total} of 120 credits passed, transcript of October 2026", "sa-t sa-s")
+    # attended courses: wrapped small text
+    words, line, lines = ATTENDED.split(", "), "Also attended: ", []
+    for w in words:
+        if len(line) + len(w) > 66:
+            lines.append(line.rstrip()); line = ""
+        line += w + ", "
+    lines.append(line.rstrip(", "))
+    for i, l in enumerate(lines):
+        p.text(0, y + 24 + i * 13, l, "sa-t sa-xs")
+    p.h = int(y + 24 + len(lines) * 13)
     return p
 
 

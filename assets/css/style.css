@@ -641,6 +641,7 @@ h2, .story-head h2, .work-h, .ix-h, .outside h2, .cv-grid h2 { font-weight: 600;
 .sa-lead { fill: none; stroke: var(--signal); stroke-width: 1.2; }
 .sa-lbl { font: 600 12px/1 var(--sans, system-ui), sans-serif; fill: var(--signal); }
 /* dot pictures (assets/img/story/make_dots.py): the same square dots and tones as the dot field */
+.sa-strong { fill: var(--ink); font-weight: 650; } .sa-strong2 { fill: var(--ink); } .sa-xs { font-size: 9.5px; fill: var(--ink-3); }
 .sd-g { fill: rgba(var(--dot), .28); } .sd-k { fill: rgba(var(--dot), .72); } .sd-h { fill: var(--signal); }
 /* pictures fade in as their chapter arrives (signal.js adds .in); without JS or with reduced motion they just show */
 .js-art .story-art { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease-out, ease-out), transform .5s var(--ease-out, ease-out); }
