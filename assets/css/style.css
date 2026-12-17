@@ -730,3 +730,9 @@ a[data-pair].pair-on { background: color-mix(in srgb, var(--signal) 14%, transpa
 .now-card h4 { font: 650 1.1rem/1.25 var(--display, inherit); margin: 0 0 6px; }
 .now-card p { margin: 0; color: var(--ink-2); font-size: .95rem; }
 @media (min-width: 960px) { .story > li.story-now { grid-template-columns: 300px 112px 1fr; } .story-now > .story-when { grid-column: 2; } .story-now > div:not(.now-cards) { grid-column: 3; } }
+
+/* story pictures in motion (story-anim.js): the canvas draws the dots, the SVG keeps text and lines */
+.sa-cv { position: absolute; pointer-events: none; }
+.sa-live path[class^="sd-"] { visibility: hidden; }
+.sa-globe text, .sa-globe .sa-lead { transition: opacity .3s ease; }
+.sa-zoomed text, .sa-zoomed .sa-lead { opacity: 0; }

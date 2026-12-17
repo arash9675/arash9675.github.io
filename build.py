@@ -741,7 +741,7 @@ def head(title, desc, base):
 {FONTS}
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <script src="{base}assets/js/main.js"></script>
-<script src="{base}assets/js/signal.js" defer></script>
+<script src="{base}assets/js/signal.js" defer></script>{'<script src="assets/js/story-anim.js" defer></script>' if not base else ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

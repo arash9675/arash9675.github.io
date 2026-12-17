@@ -301,6 +301,7 @@
         const d = dots[i], dx = d.x - e.clientX, dy = d.y - e.clientY, dd = Math.hypot(dx, dy) || 1;
         const a = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.2, v = (420 + Math.random() * 520) * Math.exp(-dd / 520);
         d.vx = (d.vx || 0) + Math.cos(a) * v; d.vy = (d.vy || 0) + Math.sin(a) * v;
+        d.hold = t + 0.45 + Math.random() * 0.2;  // drift out and hang for a moment before springing home
       }
     });
 
@@ -370,10 +371,11 @@
         if (play && used) {
           // flow: a slow travelling wave keeps the formed shape breathing
           ox += Math.sin(t * 1.1 + d.y * 0.018 + d.ph) * 3.2; oy += Math.cos(t * 0.9 + d.x * 0.016 + d.ph) * 3.2;
-          // scatter spring (underdamped, so dots overshoot a little as they settle back)
+          // scatter spring (underdamped, so dots overshoot a little as they settle back); no pull while the dot hangs after a click
           const ddt = dt / 1000;
           d.sx = d.sx || 0; d.sy = d.sy || 0; d.vx = d.vx || 0; d.vy = d.vy || 0;
-          d.vx += (-d.sx * 38 - d.vx * 5.5) * ddt; d.vy += (-d.sy * 38 - d.vy * 5.5) * ddt;
+          const held = d.hold && t < d.hold, kS = held ? 0 : 38, kD = held ? 4.2 : 5.5;
+          d.vx += (-d.sx * kS - d.vx * kD) * ddt; d.vy += (-d.sy * kS - d.vy * kD) * ddt;
           d.sx += d.vx * ddt; d.sy += d.vy * ddt;
           ox += d.sx; oy += d.sy;
           const sp = Math.min(1, Math.hypot(d.vx, d.vy) / 600); grow += sp * 1.2; glow += sp * 0.6;
