@@ -648,6 +648,7 @@ EXPERIENCE = [
          "Developed more than 5 Power BI and Tableau dashboards that Finance and Operations used to monitor performance KPIs.",
          "Prepared and validated data for the monthly close and maintained reports.",
          "Validated the data migration of the European branches: contracts, vehicles, customers and their relationships across all affected tables.",
+         "Designed the KPI dashboard that showed discrepancies between source and migrated data; built new tables and views in Snowflake with Snowpark.",
          "Documented data quality issues in Jira Service Management and resolved them with IT.",
      ], None),
     ("work", "Co-founder, Project Lead and Game Designer", "Repolarity Studio · Mashhad", "08/2020 – 08/2022", [
@@ -685,7 +686,7 @@ GAME_BTN = '\n    <button class="play-btn" type="button" hidden>Play the curve</
 def story_svg(name):
     return (ROOT / "assets" / "img" / "story" / f"{name}.svg").read_text(encoding="utf-8")
 
-ART_NOW = ('<div class="sa-pair" data-pair="gras">' + story_svg("globe") + '<p class="sa-cap">Forest-map dashboard: Brazil and Uganda</p></div>'
+ART_NOW = ('<div class="sa-pair" data-pair="gras">' + story_svg("globe") + '<p class="sa-cap">Forest-map dashboard: Brazil</p></div>'
            + '<div class="sa-pair" data-pair="metaex">' + story_svg("scan")
            + '<p class="sa-cap">Systematic reviews: paper after paper read and checked (example values)</p></div>')
 ART_GAMES, ART_STUDY, ART_BI = story_svg("games"), story_svg("study"), story_svg("bi")
@@ -964,7 +965,9 @@ def index_page():
     <li><figure class="story-art">{ART_BI}</figure><span class="story-when">2024–26</span><div>
       <h3>Business intelligence at Toyota</h3>
       <p>As a working student at Toyota Kreditbank I built ETL in SQL and Python on Snowflake and Informix, made more than
-      five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches.</p></div></li>
+      five Power BI and Tableau dashboards for Finance and Operations, and validated the data migration of the European branches
+      into Snowflake. There I built new tables and views with Snowpark, and designed the KPI dashboard that showed where the
+      migrated data differed from the source.</p></div></li>
     <li class="story-now"><span class="story-when">Now</span><div>
       <h3>From skills to finished products</h3>
       <p>In my two latest projects I combined what each step taught me and took it all the way to something people can use.</p></div>

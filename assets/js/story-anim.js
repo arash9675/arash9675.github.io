@@ -125,25 +125,32 @@
       };
     },
 
-    // Branch data runs from Europe and Africa into Snowflake; Snowpark streams it out and fills new tables and views.
+    // European branch data runs into Snowflake; Snowpark streams it into new tables and views on the same server. As they
+    // fill, the KPI dashboard below draws source against migrated, and the gaps light up orange.
     'sa-bi'(api) {
       const { dots } = api;
-      const ins = lines(dots, 'in'), outs = lines(dots, 'out');
+      const ins = lines(dots, 'in'), outs = lines(dots, 'out'), kpis = lines(dots, 'kpi');
       const cells = dots.filter(d => d.role === 'cell');
       // each outgoing line fills the table nearest its end, row by row
-      const targets = outs.map(l => {
-        const e = l[l.length - 1];
-        const mine = cells.filter(c => Math.abs(c.y - e.y) < 50);
-        return mine.sort((a, b) => a.y - b.y || a.x - b.x);
-      });
+      const ends = outs.map(l => l[l.length - 1]);
+      const targets = ends.map(() => []);
+      for (const c of cells) {
+        let best = 0;
+        ends.forEach((e, i) => { if (Math.abs(c.y - e.y) < Math.abs(c.y - ends[best].y)) best = i; });
+        targets[best].push(c);
+      }
+      targets.forEach(ts => ts.sort((a, b) => a.y - b.y || a.x - b.x));
+      const bars = dots.filter(d => d.role === 'bar' || d.role === 'gap');
+      const bx0 = Math.min(...bars.map(d => d.x)), bx1 = Math.max(...bars.map(d => d.x));
       const lit = new Set(), parts = [];
-      let spawnIn = 0, spawnOut = .9, full = 0;
+      let spawnIn = 0, spawnOut = .9, spawnK = 1.2, full = 0;
       return (c, t) => {
-        if (t > spawnIn) { const l = ins[Math.floor(Math.random() * ins.length)]; parts.push({ l, t0: t, dur: 1.1 }); spawnIn = t + .16; }
+        if (t > spawnIn) { parts.push({ l: ins[Math.floor(Math.random() * ins.length)], t0: t, dur: 1.1 }); spawnIn = t + .16; }
         if (t > spawnOut && !full) {
           const i = Math.floor(Math.random() * outs.length);
           parts.push({ l: outs[i], t0: t, dur: .9, fill: targets[i] }); spawnOut = t + .12;
         }
+        if (t > spawnK && lit.size) { parts.push({ l: kpis[Math.floor(Math.random() * kpis.length)], t0: t, dur: .8 }); spawnK = t + .3; }
         for (let i = parts.length - 1; i >= 0; i--) {
           const p = parts[i];
           if (t - p.t0 >= p.dur) {
@@ -152,22 +159,26 @@
           }
         }
         if (!full && lit.size === cells.length) full = t;
-        if (full && t - full > 2.4) { lit.clear(); full = 0; spawnOut = t + .6; }  // empty the tables and build them again
+        if (full && t - full > 3.2) { lit.clear(); full = 0; spawnOut = t + .6; }  // empty the tables and build them again
+        const drawn = bx0 + (bx1 - bx0) * (lit.size / cells.length) + .5;  // the dashboard draws as far as the data has come
+        const blink = full ? .5 + .5 * Math.cos((t - full) * 6) : 1;
         for (const d of dots) {
-          if (d.role === 'in' || d.role === 'out') api.dot(d.x, d.y, d.s, 'g');
+          if (d.role === 'in' || d.role === 'out' || d.role === 'kpi') api.dot(d.x, d.y, d.s, 'g');
           else if (d.role === 'cell') api.dot(d.x, d.y, d.s, lit.has(d) ? 'k' : 'g');
+          else if (d.role === 'bar') api.dot(d.x, d.y, d.s, d.x <= drawn ? 'k' : 'g');
+          else if (d.role === 'gap') api.dot(d.x, d.y, d.s + (d.x <= drawn ? 1.2 * blink : 0), d.x <= drawn ? 'h' : 'g');
           else api.dot(d.x, d.y, d.s, d.tone);
         }
         for (const p of parts) { const [x, y] = along(p.l, inOut((t - p.t0) / p.dur)); api.dot(x, y, 2.8, 'h'); }
       };
     },
 
-    // A camera frame closes in on Brazil or Uganda, takes a snapshot, and the map zooms in until the two forest
+    // A camera frame closes in on Brazil, takes a snapshot, and the map zooms in until the two forest
     // maps' disagreement shows pixel by pixel. Proportions are illustrative.
     'sa-globe'(api) {
       const { dots, svg } = api;
       const reg = {};
-      for (const k of ['br', 'ug']) {
+      for (const k of ['br']) {
         const ds = dots.filter(d => d.role === k);
         if (!ds.length) return null;
         const xs = ds.map(d => d.x), ys = ds.map(d => d.y);
@@ -183,13 +194,13 @@
         }
         const q = (arr, share) => { const s = arr.slice().sort((a, b) => b - a); return s[Math.floor(clamp(share, 0, 1) * (s.length - 1))]; };
         const tF = q(px.map(p => p.nF), .9);
-        const forty = px.filter(p => p.nF >= tF), tG = q(forty.map(p => p.nG), k === 'ug' ? .2 : .5);
+        const forty = px.filter(p => p.nF >= tF), tG = q(forty.map(p => p.nG), .5);
         for (const p of px) p.c = p.nF < tF ? 'none' : p.nG >= tG ? 'both' : 'forty';
-        reg[k] = { b, c: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], px, name: k === 'br' ? 'Brazil' : 'Uganda' };
+        reg[k] = { b, c: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], px, name: 'Brazil' };
       }
       const T = 11;  // seconds per snapshot
       return (c, t) => {
-        const cyc = Math.floor(t / T), a = t - cyc * T, R = reg[cyc % 2 ? 'ug' : 'br'];
+        const a = t % T, R = reg.br;
         const W = api.w, H = api.h, mid = [W / 2, H / 2];
         const bw = R.b[2] - R.b[0] + 14, bh = R.b[3] - R.b[1] + 14, Z = Math.min(W / bw, (H - 70) / bh, 5.2);
         const zin = inOut(seg(a, 2.4, 3.8)), zout = inOut(seg(a, 7.6, 8.9)), zf = zin * (1 - zout);

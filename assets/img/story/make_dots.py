@@ -145,73 +145,98 @@ def globe_rows():
 
 
 def bi():
-    # Branch data from Europe and Africa migrates into Snowflake; Snowpark builds new tables and views from it.
-    # Roles for story-anim.js: in/out = flow lines (particles run along them), cell = table cells that fill up.
-    p = Pic("sa-bi", 320, 272, "Data from Europe and Africa migrates into Snowflake, where Snowpark builds new tables and views")
+    # European branch data migrates into Snowflake; on the same server Snowpark builds new tables and views from it.
+    # Below, the KPI dashboard compares source and migrated data; the gaps are orange (illustrative numbers).
+    # Roles for story-anim.js: in/out/kpi = flow lines (particles run along them), cell = table cells that fill up,
+    # bar/gap = dashboard bars that draw as the tables fill.
+    p = Pic("sa-bi", 320, 272, "European branch data migrates into Snowflake, where Snowpark builds new tables and views; "
+            "a KPI dashboard compares source and migrated data and shows where they disagree")
     rows = globe_rows()
+    for j in range(3, 12):  # Europe: a crop of the dot-field world map (cells are twice as tall as wide)
+        for i in range(54, 72):
+            if rows[j][i] in "lh":
+                p.dot(6 + (i - 54) * 3, 46 + (j - 3) * 6, "k", 2)
+    p.text(32, 112, "Europe", "sa-t sa-c")
+    p.text(32, 125, "source", "sa-t sa-xs sa-c")
 
-    def land(r0, r1, c0, c1, ox, oy):  # crop of the dot-field world map (cells are twice as tall as wide)
-        for j in range(r0, r1):
-            for i in range(c0, c1):
-                if rows[j][i] in "lh":
-                    p.dot(ox + (i - c0) * 3, oy + (j - r0) * 6, "k", 2)
-    land(3, 12, 54, 72, 10, 34); p.text(36, 104, "Europe", "sa-t sa-c")
-    land(20, 36, 67, 92, 4, 128); p.text(40, 236, "Africa", "sa-t sa-c")
+    def box(x0, y0, x1, y1):  # a dotted outline
+        for x in range(x0, x1 + 1, 4):
+            p.dot(x, y0, "g", 1.6); p.dot(x, y1, "g", 1.6)
+        for y in range(y0 + 4, y1, 4):
+            p.dot(x0, y, "g", 1.6); p.dot(x1, y, "g", 1.6)
+    box(100, 24, 316, 164)
+    p.text(108, 40, "Snowflake", "sa-t sa-strong")
 
-    cx, cy = 160, 84  # Snowflake drum
-    for ring in range(6):
-        yy = cy + ring * 10
-        for a in range(0, 360, 14):
+    cx, cy = 144, 70  # the migrated data, a drum
+    for ring in range(5):
+        yy = cy + ring * 9
+        for a in range(0, 360, 16):
             t = math.radians(a)
-            x, y = cx + math.cos(t) * 30, yy + math.sin(t) * 7
+            x, y = cx + math.cos(t) * 24, yy + math.sin(t) * 6
             if ring == 0 or math.sin(t) > 0:
                 p.dot(x, y, "k" if ring == 0 else "g")
-    p.text(cx, cy + 78, "Snowflake", "sa-t sa-c sa-strong")
+    p.text(cx, cy + 66, "migrated", "sa-t sa-s sa-c")
 
     def bez(a, b, c, d, n):
         for i in range(n + 1):
             t = i / n
             yield tuple((1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k] for k in (0, 1))
-    for a, d in (((64, 60), (126, 98)), ((86, 170), (126, 116))):  # migration into Snowflake
-        for x, y in bez(a, (100, a[1]), (104, d[1]), d, 14):
-            p.dot(x, y, "h", 1.8, "in")
-    p.text(96, 122, "migrate", "sa-t sa-s sa-c")
-    for d in ((228, 66), (228, 186)):  # Snowpark builds tables and views
-        for x, y in bez((194, 108), (212, 108), (208, d[1]), d, 12):
+    for x, y in bez((58, 78), (82, 78), (96, 88), (116, 88), 12):  # migration into Snowflake
+        p.dot(x, y, "h", 1.8, "in")
+    p.text(80, 102, "migrate", "sa-t sa-xs sa-c")
+    for d in ((226, 64), (226, 124)):  # Snowpark builds tables and views
+        for x, y in bez((172, 94), (196, 94), (200, d[1]), d, 12):
             p.dot(x, y, "h", 1.8, "out")
-    p.text(222, 130, "Snowpark", "sa-t sa-hott")
+    p.text(176, 150, "Snowpark", "sa-t sa-hott")
 
     def table(x, y, cols, nrows, label):
-        p.text(x, y - 10, label, "sa-t sa-s")
+        p.text(x, y - 9, label, "sa-t sa-s")
         for c in range(cols):
             p.dot(x + c * 8, y, "h", 2.4, "head")
         for rr in range(1, nrows + 1):
             for c in range(cols):
                 p.dot(x + c * 8, y + rr * 7, "k", 2.2, "cell")
-    table(236, 52, 10, 5, "new tables")
-    table(236, 176, 10, 4, "views")
+    table(234, 52, 10, 4, "new tables")
+    table(234, 120, 10, 3, "views")
+
+    box(56, 182, 316, 268)
+    p.text(64, 198, "KPI dashboard: source vs migrated", "sa-t sa-strong")
+    for x, y in bez((32, 132), (32, 170), (40, 222), (54, 222), 10):  # source data into the dashboard
+        p.dot(x, y, "h", 1.8, "kpi")
+    for x, y in bez((180, 166), (180, 172), (180, 176), (180, 180), 3):  # migrated data into the dashboard
+        p.dot(x, y, "h", 1.8, "kpi")
+    for k, (name, miss) in enumerate((("contracts", 0), ("vehicles", 4), ("customers", 2))):
+        y = 214 + k * 18
+        p.text(64, y + 5, name, "sa-t sa-xs")
+        for i in range(30):
+            p.dot(132 + i * 5, y, "k", 2, "bar")
+            p.dot(132 + i * 5, y + 6, "h" if i >= 30 - miss else "k", 2, "gap" if i >= 30 - miss else "bar")
+        if miss:
+            p.text(286, y + 6, f"−{miss / 30 * 100:.0f}%", "sa-t sa-xs sa-hott")
     return p
 
 
 def globe():
-    # The forest dashboard's two study countries on a sliced disk: the same grid the dot field uses (signal.js GEN.globe).
+    # Brazil, one of the forest dashboard's study regions, on a sliced disk: the same grid the dot field uses (signal.js GEN.globe).
     rows = globe_rows()
-    p = Pic("sa-globe", 320, 272, "Globe with Brazil and Uganda highlighted")
+    p = Pic("sa-globe", 320, 272, "Globe with Brazil highlighted")
     cx, cy, R = 160, 136, 122
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             x, y = cx - R + (i + .5) / 96 * 2 * R, cy - R + (j + .5) / 48 * 2 * R
             if ch == "l":
                 p.dot(x, y, "k", 1.9)
-            elif ch == "h":  # the two study regions; story-anim.js zooms into them
-                p.dot(x, y, "h", 2.3, "br" if x < cx else "ug")
+            elif ch == "h" and x < cx:  # Brazil; story-anim.js zooms into it
+                p.dot(x, y, "h", 2.3, "br")
+            elif ch == "h":  # Uganda, the other study region, stays plain land
+                p.dot(x, y, "k", 1.9)
             elif ch == "." and i % 2 == 0:
                 p.dot(x, y, "g", 1.3)
     for k in range(180):  # dotted rim
         a = k / 180 * 2 * math.pi
         p.dot(cx + math.cos(a) * (R + 3), cy + math.sin(a) * (R + 3), "g", 1.6)
-    p.extra += ['<path class="sa-lead" d="M87,146 L32,208 H6"/>', '<path class="sa-lead" d="M253,125 L279,91 H318"/>']
-    p.text(6, 202, "Brazil", "sa-lbl"); p.text(318, 86, "Uganda", "sa-lbl", "end")
+    p.extra += ['<path class="sa-lead" d="M87,146 L32,208 H6"/>']
+    p.text(6, 202, "Brazil", "sa-lbl")
     return p
 
 
