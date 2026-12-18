@@ -52,11 +52,9 @@
       };
       api.svg.style.cursor = 'pointer';
       api.svg.addEventListener('click', e => { const [x, y] = api.toBox(e.clientX, e.clientY); burst(x, y, api.time()); });
-      let hinted = false;
       return (c, t, dt) => {
         const a = t % CYC, u = Math.min(1, a / PLAY), hx = X0 + u * (X1 - X0);
         const alpha = a > PLAY + HOLD ? 1 - (a - PLAY - HOLD) / FADE : 1;
-        if (!hinted && t > PLAY + .5) { hinted = true; burst(250, 110, t); }  // one burst on first view shows it can be clicked
         for (const m of marks) m.style.opacity = hx >= +m.dataset.x ? alpha : 0;
         c.globalAlpha = alpha;
         for (const d of dots) {
