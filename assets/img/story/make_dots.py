@@ -22,9 +22,9 @@ class Pic:
     def dot(self, x, y, tone="k", s=S, role=""):
         self.dots.setdefault((tone, role), []).append((x, y, s))
 
-    def text(self, x, y, s, cls="sa-t", anchor=None):
+    def text(self, x, y, s, cls="sa-t", anchor=None, attrs=""):
         a = f' text-anchor="{anchor}"' if anchor else ""
-        self.extra.append(f'<text class="{cls}" x="{x:g}" y="{y:g}"{a}>{s}</text>')
+        self.extra.append(f'<text class="{cls}" x="{x:g}" y="{y:g}"{a}{attrs}>{s}</text>')
 
     def svg(self):
         out = [f'<svg class="{self.cls} sa-dots" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.label}">']
@@ -42,13 +42,15 @@ def gauss(r):
 
 
 def games():
-    # Players per day: flat until the tutorial level update ships, then climbing. Below, an A/B test: one dot per
-    # 100 players in each version (illustrative numbers). story-anim.js lets a click burst the dots apart.
-    p, r = Pic("sa-games", 320, 272, "Players per day stay flat until a tutorial level update, then climb; an A/B test "
-               "where the new version B gets more players than the old version A"), random.Random(7)
-    x0, y0, w, h = 8, 30, 304, 150
-    ev = 0.42  # the update ships here
-    top = lambda u: 0.84 - 0.03 * math.sin(u * 19) - 0.6 / (1 + math.exp(-13 * (u - ev - 0.13))) * (u > ev)
+    # Players per day over half a year (illustrative numbers): flat with a weekly rhythm, then a step up after each
+    # change ships: the tutorial level update, then the A/B test winner. story-anim.js plays it date by date and lets a
+    # click burst the dots apart. Marks with data-x appear when the playhead reaches them.
+    p, r = Pic("sa-games", 320, 214, "Players per day over six months: flat at first, then growing after a tutorial "
+               "level update and again after the winning version of an A/B test ships"), random.Random(7)
+    x0, y0, w, h = 8, 30, 304, 160
+    evs = (0.34, 0.67)  # the two changes ship here
+    rise = lambda u, e, k: k / (1 + math.exp(-16 * (u - e - 0.07))) * (u > e)
+    top = lambda u: 0.8 - 0.045 * math.sin(u * 52) - rise(u, evs[0], 0.24) - rise(u, evs[1], 0.26)
     p.text(x0, 14, "Players per day")
     step = 6
     for gx in range(0, w + 1, step):
@@ -57,22 +59,18 @@ def games():
         while y <= y0 + h:
             p.dot(x0 + gx + r.uniform(-1, 1), y + r.uniform(-1, 1), "g")
             y += step
-    for k in range(0, 61):
-        u = k / 60
-        p.dot(x0 + u * w, y0 + top(u) * h + r.uniform(-.8, .8), "h")
-    ex = x0 + ev * w  # the update: a dotted line through the plot
-    for yy in range(int(y0) + 4, int(y0 + h) + 1, 5):
-        p.dot(ex, yy, "k", 1.6)
-    p.text(ex - 6, y0 + 12, "Tutorial level", "sa-t sa-s sa-strong", "end")
-    p.text(ex - 6, y0 + 25, "update ships", "sa-t sa-s", "end")
-    ya, yb = 234, 254
-    p.text(x0, 214, "A/B test: players in each version", "sa-t sa-s")
-    p.text(x0, ya + 4, "A old", "sa-t sa-s"); p.text(x0, yb + 4, "B new", "sa-t sa-s sa-hott")
-    for i in range(24):
-        p.dot(44 + i * 6, ya, "k")
-    for i in range(36):
-        p.dot(44 + i * 6, yb, "h")
-    p.text(44 + 36 * 6 + 2, yb + 4, "wins", "sa-t sa-s sa-hott")
+    for k in range(0, 77):
+        u = k / 76
+        p.dot(x0 + u * w, y0 + top(u) * h + r.uniform(-.6, .6), "h", role="top")
+    for e, (l1, l2) in zip(evs, (("Tutorial level", "update ships"), ("A/B test:", "version B ships"))):
+        ex = x0 + e * w  # the change: a dotted line through the plot
+        for yy in range(int(y0) + 4, int(y0 + h) + 1, 5):
+            p.dot(ex, yy, "k", 1.6)
+        at = f' data-x="{ex:.0f}"'
+        p.text(ex - 5, y0 + 12, l1, "sa-t sa-s sa-strong", "end", at)
+        p.text(ex - 5, y0 + 25, l2, "sa-t sa-s", "end", at)
+    for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun")):
+        p.text(x0 + i * w / 6, y0 + h + 16, m, "sa-t sa-xs")
     return p
 
 

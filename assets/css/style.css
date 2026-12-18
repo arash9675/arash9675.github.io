@@ -736,3 +736,4 @@ a[data-pair].pair-on { background: color-mix(in srgb, var(--signal) 14%, transpa
 .sa-live path[class^="sd-"] { visibility: hidden; }
 .sa-globe text, .sa-globe .sa-lead { transition: opacity .3s ease; }
 .sa-zoomed text, .sa-zoomed .sa-lead { opacity: 0; }
+.sa-games text[data-x] { transition: opacity .35s; }

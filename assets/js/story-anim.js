@@ -33,9 +33,15 @@
   }
 
   const scenes = {
-    // Click: the dots near the pointer burst apart, hang for a moment, then spring home.
+    // The chart plays date by date: players per day grow after each change ships, and the change's mark appears as the
+    // playhead reaches it. Click: the dots near the pointer burst apart, hang for a moment, then spring home.
     'sa-games'(api) {
-      const { dots } = api;
+      const { dots, svg } = api;
+      const X0 = 8, X1 = 312, Y0 = 30, H = 160;  // plot box as in make_dots.py
+      const tops = dots.filter(d => d.role === 'top').sort((a, b) => a.x - b.x);
+      const marks = [...svg.querySelectorAll('text[data-x]')];
+      const PLAY = 8, HOLD = 3.2, FADE = .6, CYC = PLAY + HOLD + FADE;
+      const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
       const burst = (px, py, t) => {
         for (const d of dots) {
           const dx = d.x - px, dy = d.y - py, dd = Math.hypot(dx, dy) || 1;
@@ -47,8 +53,12 @@
       api.svg.style.cursor = 'pointer';
       api.svg.addEventListener('click', e => { const [x, y] = api.toBox(e.clientX, e.clientY); burst(x, y, api.time()); });
       let hinted = false;
-      return (ctx, t, dt) => {
-        if (!hinted && t > 1.2) { hinted = true; burst(140, 92, t); }  // one burst on first view shows it can be clicked
+      return (c, t, dt) => {
+        const a = t % CYC, u = Math.min(1, a / PLAY), hx = X0 + u * (X1 - X0);
+        const alpha = a > PLAY + HOLD ? 1 - (a - PLAY - HOLD) / FADE : 1;
+        if (!hinted && t > PLAY + .5) { hinted = true; burst(250, 110, t); }  // one burst on first view shows it can be clicked
+        for (const m of marks) m.style.opacity = hx >= +m.dataset.x ? alpha : 0;
+        c.globalAlpha = alpha;
         for (const d of dots) {
           if (d.vx || d.vy || d.ox || d.oy) {
             const springs = t >= d.hold;
@@ -57,9 +67,18 @@
             d.ox += d.vx * dt; d.oy += d.vy * dt;
             if (springs && Math.abs(d.ox) + Math.abs(d.oy) < .02 && Math.abs(d.vx) + Math.abs(d.vy) < .5) d.ox = d.oy = d.vx = d.vy = 0;
           }
+          if (d.x > hx + 1) continue;  // not played yet
           const grow = Math.min(1.4, Math.hypot(d.vx, d.vy) / 120);
           api.dot(d.x + d.ox, d.y + d.oy, d.s + grow, d.tone);
         }
+        // the playhead: today's dot, the date and that day's players
+        let head = tops[0];
+        for (const d of tops) if (d.x <= hx + 1) head = d;
+        api.dot(head.x + head.ox, head.y + head.oy, 4.6, 'h');
+        const day = new Date(2025, 0, 1 + Math.round(u * 180)), n = Math.round((Y0 + H - head.y) / H * 400) * 10;
+        c.font = '500 10px ' + api.font; c.fillStyle = api.ink2(); c.textAlign = 'right'; c.textBaseline = 'alphabetic';
+        c.fillText(fmt.format(day) + '  ·  ' + n.toLocaleString('en') + ' players', X1, 14);
+        c.globalAlpha = 1;
       };
     },
 
