@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Instrument Sans, Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="960" height="520" fill="#f3f2ee"/>
+<text x="48" y="64" font-size="26" font-weight="600" fill="#111111" letter-spacing="-0.5">PEMS-Bay: the graph matters more than the model</text>
+<text x="48" y="94" font-size="16" fill="#555">GPS and Graph Transformer nearly tie; lane information helps most at 1 day.</text>
+<circle cx="55" cy="127" r="7" fill="#ff5a1f"/><text x="70" y="132" font-size="15" fill="#111111">GPS</text>
+<circle cx="125" cy="127" r="6" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><text x="140" y="132" font-size="15" fill="#111111">Graph Transformer</text>
+<text x="48" y="247" font-size="16" fill="#111111">KNN</text>
+<text x="48" y="305" font-size="16" fill="#111111">KNN+Lane</text>
+<text x="48" y="363" font-size="16" fill="#111111">Radius</text>
+<text x="48" y="421" font-size="16" fill="#111111">Radius+Lane</text>
+<text x="180" y="186" font-size="17" font-weight="600" fill="#111111">5 min</text>
+<line x1="180.0" y1="206" x2="180.0" y2="446" stroke="#d6d4cc"/><text x="180.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">3.5</text>
+<line x1="233.0" y1="206" x2="233.0" y2="446" stroke="#d6d4cc"/><text x="233.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">4</text>
+<line x1="286.0" y1="206" x2="286.0" y2="446" stroke="#d6d4cc"/><text x="286.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">4.5</text>
+<line x1="339.0" y1="206" x2="339.0" y2="446" stroke="#d6d4cc"/><text x="339.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">5</text>
+<line x1="392.0" y1="206" x2="392.0" y2="446" stroke="#d6d4cc"/><text x="392.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">5.5</text>
+<line x1="315.7" y1="242" x2="318.8" y2="242" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="318.8" cy="242" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="315.7" cy="242" r="5.5" fill="#ff5a1f"/>
+<line x1="336.5" y1="300" x2="342.6" y2="300" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="342.6" cy="300" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="336.5" cy="300" r="5.5" fill="#ff5a1f"/>
+<line x1="311.0" y1="358" x2="318.5" y2="358" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="318.5" cy="358" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="311.0" cy="358" r="5.5" fill="#ff5a1f"/>
+<text x="311.0" y="343" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">4.74</text>
+<line x1="384.2" y1="416" x2="387.1" y2="416" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="387.1" cy="416" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="384.2" cy="416" r="5.5" fill="#ff5a1f"/>
+<text x="436" y="186" font-size="17" font-weight="600" fill="#111111">1 hour</text>
+<line x1="436.0" y1="206" x2="436.0" y2="446" stroke="#d6d4cc"/><text x="436.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">3.5</text>
+<line x1="489.0" y1="206" x2="489.0" y2="446" stroke="#d6d4cc"/><text x="489.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">4</text>
+<line x1="542.0" y1="206" x2="542.0" y2="446" stroke="#d6d4cc"/><text x="542.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">4.5</text>
+<line x1="595.0" y1="206" x2="595.0" y2="446" stroke="#d6d4cc"/><text x="595.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">5</text>
+<line x1="648.0" y1="206" x2="648.0" y2="446" stroke="#d6d4cc"/><text x="648.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">5.5</text>
+<line x1="558.0" y1="242" x2="558.4" y2="242" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="558.4" cy="242" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="558.0" cy="242" r="5.5" fill="#ff5a1f"/>
+<text x="558.0" y="227" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">4.65</text>
+<line x1="584.3" y1="300" x2="584.5" y2="300" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="584.5" cy="300" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="584.3" cy="300" r="5.5" fill="#ff5a1f"/>
+<line x1="573.6" y1="358" x2="572.8" y2="358" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="572.8" cy="358" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="573.6" cy="358" r="5.5" fill="#ff5a1f"/>
+<line x1="584.2" y1="416" x2="584.0" y2="416" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="584.0" cy="416" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="584.2" cy="416" r="5.5" fill="#ff5a1f"/>
+<text x="692" y="186" font-size="17" font-weight="600" fill="#111111">1 day</text>
+<line x1="692.0" y1="206" x2="692.0" y2="446" stroke="#d6d4cc"/><text x="692.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">3.5</text>
+<line x1="745.0" y1="206" x2="745.0" y2="446" stroke="#d6d4cc"/><text x="745.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">4</text>
+<line x1="798.0" y1="206" x2="798.0" y2="446" stroke="#d6d4cc"/><text x="798.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">4.5</text>
+<line x1="851.0" y1="206" x2="851.0" y2="446" stroke="#d6d4cc"/><text x="851.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">5</text>
+<line x1="904.0" y1="206" x2="904.0" y2="446" stroke="#d6d4cc"/><text x="904.0" y="468" font-size="13" fill="#6b6b6b" text-anchor="middle">5.5</text>
+<line x1="798.9" y1="242" x2="798.9" y2="242" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="798.9" cy="242" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="798.9" cy="242" r="5.5" fill="#ff5a1f"/>
+<line x1="721.1" y1="300" x2="721.1" y2="300" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="721.1" cy="300" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="721.1" cy="300" r="5.5" fill="#ff5a1f"/>
+<text x="721.1" y="285" font-size="14" font-weight="600" fill="#111111" text-anchor="middle">3.77</text>
+<line x1="863.0" y1="358" x2="863.0" y2="358" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="863.0" cy="358" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="863.0" cy="358" r="5.5" fill="#ff5a1f"/>
+<line x1="854.6" y1="416" x2="854.6" y2="416" stroke="#8a8a8a" stroke-width="2"/>
+<circle cx="854.6" cy="416" r="8.5" fill="#f3f2ee" stroke="#111111" stroke-width="2.5"/><circle cx="854.6" cy="416" r="5.5" fill="#ff5a1f"/>
+<text x="48" y="500" font-size="13" fill="#6b6b6b">Test RMSE in mph, lower is better. The axis does not start at zero. The number marks the best result per horizon.</text></svg>

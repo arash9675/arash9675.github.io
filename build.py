@@ -39,7 +39,7 @@ PROJECTS = [
         "summary": "Chess plus one piece. Every rule of normal chess stays the same; the only twist is the Diplomat, "
                    "which can never capture or be captured and simply blocks the square it stands on. "
                    "A tiny change with new interactions: endgames that are draws in normal chess can now be won.",
-        "cover": "assets/img/chess2/cover.png",
+        "cover": "assets/img/chess2/cover.webp",
         "facts": [("Type", "Personal project"), ("Twist", "Chess + 1 piece"), ("New piece", "Diplomat (D)"),
                   ("Play", "Computer or pass and play")],
         "stack": ["Game design", "Rules design", "Playtesting", "HTML", "CSS", "JavaScript", "Chess AI (minimax with alpha-beta pruning)"],
@@ -303,7 +303,7 @@ used user metrics to decide which fixes came first.</p>
         "year": "Summer 2025",
         "summary": "University lab, team of 3 comparing 9 models. I built and evaluated the Graph Transformer and GPS "
                    "models that forecast road speeds 12 steps ahead.",
-        "cover": "assets/img/traffic/gps-vs-gt.webp",
+        "cover": "assets/img/traffic/gps-vs-gt.svg",
         "facts": [("Context", "Lab, University of Bonn"), ("Team", "3 people"), ("Data", "METR-LA · PEMS-Bay"),
                   ("Best RMSE", "3.77 mph (1 day)")],
         "stack": ["Python", "PyTorch", "PyTorch Geometric", "Graph Transformer", "GPS", "Jupyter"],
@@ -326,10 +326,10 @@ Spatio-Temporal Data Analytics”, University of Bonn.</p>
 <p>Across the team's comparison, all learned models beat the historical-average baseline, by the widest margin at
 short horizons.</p>
 """,
-        "shots_title": "Figures from the report",
+        "shots_title": "Results from the report",
         "shots": [
-            ("assets/img/traffic/gps-vs-gt.webp", "GPS vs Graph Transformer", "Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day."),
-            ("assets/img/traffic/adjacency-comparison.webp", "Graph structures on PEMS-Bay", "All models compared across the four adjacency matrices (team figure)."),
+            ("assets/img/traffic/gps-vs-gt.svg", "GPS vs Graph Transformer", "Test RMSE on METR-LA per graph structure, at 5 min, 1 hour and 1 day."),
+            ("assets/img/traffic/pems-bay.svg", "Graph structures on PEMS-Bay", "Test RMSE on PEMS-Bay per graph structure, at 5 min, 1 hour and 1 day."),
         ],
         "shots_two": False,
     },
@@ -728,7 +728,8 @@ def kick(s):
     return escape(s.replace(" · ", ", "))
 
 
-def head(title, desc, base):
+def head(title, desc, base, slug="index"):
+    page = "" if slug == "index" else f"projects/{slug}.html"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -738,6 +739,12 @@ def head(title, desc, base):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arash9675.github.io/{page}">
+<meta property="og:image" content="https://arash9675.github.io/assets/img/og/{slug}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
 {FONTS}
 <link rel="stylesheet" href="{base}assets/css/style.css">
@@ -1118,7 +1125,7 @@ def project_page(i, p):
     if not links:
         links = '<p class="muted">No public repository.</p>'
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
-    return head(f"{p['title']}, {PERSON['name']}", p["summary"], base) + f"""
+    return head(f"{p['title']}, {PERSON['name']}", p["summary"], base, p["slug"]) + f"""
 <div class="wrap">
   <p class="crumbs"><a href="{base}index.html#work">All projects</a></p>
   <section class="p-hero{' has-loop' if p.get('hero_loop') else ''}" data-shape="{SHAPE.get(p['slug'], 'histogram')}" data-top>
