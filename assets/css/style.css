@@ -733,6 +733,7 @@ a[data-pair].pair-on { background: color-mix(in srgb, var(--signal) 14%, transpa
 
 /* story pictures in motion (story-anim.js): the canvas draws the dots, the SVG keeps text and lines */
 .sa-cv { position: absolute; pointer-events: none; }
+main { overflow-x: clip; }  /* the games canvas reaches past the picture; without this, phones widen the whole page to fit it */
 .sa-live path[class^="sd-"] { visibility: hidden; }
 .sa-globe text, .sa-globe .sa-lead { transition: opacity .3s ease; }
 .sa-zoomed text, .sa-zoomed .sa-lead { opacity: 0; }
