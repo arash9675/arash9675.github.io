@@ -42,10 +42,10 @@ def gauss(r):
 
 
 def games():
-    # Players per day over half a year (illustrative numbers): flat with a weekly rhythm, then a step up after each
+    # Players per day (invented curve, labelled as an illustration): flat with a weekly rhythm, then a step up after each
     # change ships: the tutorial level update, then the A/B test winner. story-anim.js plays it date by date and lets a
     # click burst the dots apart. Marks with data-x appear when the playhead reaches them.
-    p, r = Pic("sa-games", 320, 214, "Players per day over six months: flat at first, then growing after a tutorial "
+    p, r = Pic("sa-games", 320, 214, "Illustration, not real figures: players per day are flat at first, then grow after a tutorial "
                "level update and again after the winning version of an A/B test ships"), random.Random(7)
     x0, y0, w, h = 8, 30, 304, 160
     evs = (0.34, 0.67)  # the two changes ship here
@@ -69,8 +69,7 @@ def games():
         at = f' data-x="{ex:.0f}"'
         p.text(ex - 5, y0 + 12, l1, "sa-t sa-s sa-strong", "end", at)
         p.text(ex - 5, y0 + 25, l2, "sa-t sa-s", "end", at)
-    for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun")):
-        p.text(x0 + i * w / 6, y0 + h + 16, m, "sa-t sa-xs")
+    p.text(x0, y0 + h + 16, "Illustration, not real figures", "sa-t sa-xs")
     return p
 
 
@@ -150,7 +149,7 @@ def bi():
     # Roles for story-anim.js: in/out/kpi = flow lines (particles run along them), cell = table cells that fill up,
     # bar/gap = dashboard bars that draw as the tables fill.
     p = Pic("sa-bi", 320, 272, "European branch data migrates into Snowflake, where Snowpark builds new tables and views; "
-            "a KPI dashboard compares source and migrated data and shows where they disagree")
+            "a KPI dashboard compares source and migrated data and shows where they disagree (illustration, not real figures)")
     rows = globe_rows()
     for j in range(3, 12):  # Europe: a crop of the dot-field world map (cells are twice as tall as wide)
         for i in range(54, 72):
@@ -212,7 +211,7 @@ def bi():
             p.dot(132 + i * 5, y, "k", 2, "bar")
             p.dot(132 + i * 5, y + 6, "h" if i >= 30 - miss else "k", 2, "gap" if i >= 30 - miss else "bar")
         if miss:
-            p.text(286, y + 6, f"−{miss / 30 * 100:.0f}%", "sa-t sa-xs sa-hott")
+            p.text(286, y + 6, "gap", "sa-t sa-xs sa-hott")
     return p
 
 

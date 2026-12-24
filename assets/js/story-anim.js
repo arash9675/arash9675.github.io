@@ -37,11 +37,10 @@
     // playhead reaches it. Click: the dots near the pointer burst apart, hang for a moment, then spring home.
     'sa-games'(api) {
       const { dots, svg } = api;
-      const X0 = 8, X1 = 312, Y0 = 30, H = 160;  // plot box as in make_dots.py
+      const X0 = 8, X1 = 312;  // plot box as in make_dots.py
       const tops = dots.filter(d => d.role === 'top').sort((a, b) => a.x - b.x);
       const marks = [...svg.querySelectorAll('text[data-x]')];
       const PLAY = 8, HOLD = 3.2, FADE = .6, CYC = PLAY + HOLD + FADE;
-      const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
       const burst = (px, py, t) => {
         for (const d of dots) {
           const dx = d.x - px, dy = d.y - py, dd = Math.hypot(dx, dy) || 1;
@@ -69,13 +68,10 @@
           const grow = Math.min(1.4, Math.hypot(d.vx, d.vy) / 120);
           api.dot(d.x + d.ox, d.y + d.oy, d.s + grow, d.tone);
         }
-        // the playhead: today's dot, the date and that day's players
+        // the playhead: today's dot (no date or count: the curve is an illustration)
         let head = tops[0];
         for (const d of tops) if (d.x <= hx + 1) head = d;
         api.dot(head.x + head.ox, head.y + head.oy, 4.6, 'h');
-        const day = new Date(2025, 0, 1 + Math.round(u * 180)), n = Math.round((Y0 + H - head.y) / H * 400) * 10;
-        c.font = '500 10px ' + api.font; c.fillStyle = api.ink2(); c.textAlign = 'right'; c.textBaseline = 'alphabetic';
-        c.fillText(fmt.format(day) + '  ·  ' + n.toLocaleString('en') + ' players', X1, 14);
         c.globalAlpha = 1;
       };
     },

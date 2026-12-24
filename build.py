@@ -1034,8 +1034,8 @@ def index_page():
       <p>When a resident's Internet stops working, I'm the person they knock on. I fix their connections and set up
       access for everyone who moves in, so new arrivals are online from their first day.</p>
       <p>Talking to residents, I kept hearing the same complaint about the laundry room: people carried their basket down to the
-      basement only to find every machine busy, and a broken machine could sit unnoticed for days. As my first initiative in the role I launched
-      <a href="projects/tabu-wash.html">Tabu Wash</a>, a web app with an Android wrapper. It shows which washers and dryers in our
+      basement only to find every machine busy, and a broken machine could sit unnoticed for days. So I planned
+      <a href="projects/tabu-wash.html">Tabu Wash</a>, a web app with an Android wrapper, before I was elected, and released it after our first residents' meeting. It shows which washers and dryers in our
       four buildings are free, rings when your cycle is done, and lets neighbours report a faulty machine. Residents make fewer
       wasted trips downstairs, and problems reach the people who can fix them.</p>
       <a href="projects/tabu-wash.html">See the app</a>
