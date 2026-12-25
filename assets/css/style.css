@@ -738,3 +738,10 @@ main { overflow-x: clip; }  /* the games canvas reaches past the picture; withou
 .sa-globe text, .sa-globe .sa-lead { transition: opacity .3s ease; }
 .sa-zoomed text, .sa-zoomed .sa-lead { opacity: 0; }
 .sa-games text[data-x] { transition: opacity .35s; }
+
+/* Diplomatic Chess: the game loads only after a click, because the download is large. The frame is upright, like the game. */
+.game-play { position: relative; margin: 8px 0 6px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: #14281f; }
+.game-play img { display: block; width: 100%; height: auto; }
+.game-play .btn { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; white-space: nowrap; }
+.game-play iframe { display: block; width: 100%; height: min(92vh, 960px); border: 0; }
+.shot.wide { margin: 14px 0 18px; }
