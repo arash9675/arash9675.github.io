@@ -74,15 +74,17 @@ normal chess, but <b>with the Diplomat and a diplomatic approach they can</b>.</
 <figure class="shot wide"><button aria-label="Enlarge: the eight computer opponents"><img src="../assets/img/chess2/opponents.webp" width="1400" height="707" alt="The eight computer opponents: Pip, Nell, Holt, Odile, Varga, Amara, Agathe and Ilse." loading="lazy"></button></figure>
 <p>You can play <b>eight computer opponents</b>, all members of an embassy's staff, from Pip the courier (rated 400)
 to Ilse the ambassador (rated 2150). They all play differently: one grabs every loose piece, one trades whenever
-she can, one marches straight at your king, and one lets her Diplomat do the talking. <b>They talk back</b> too.</p>
+she can, one marches straight at your king, and one lets her Diplomat do the talking. <b>They talk back</b> too.
+I checked the order of strength by having each opponent play the next one up.</p>
 <p>You can also make your own face, play with a clock or without one, take back a move, or play a friend on the same screen.</p>
 <h2>Play it</h2>
 <div class="game-play"><img src="../assets/img/chess2/play.webp" width="1080" height="920" alt="" loading="lazy"><button class="btn" type="button" data-src="../assets/games/diplomatic-chess/index.html">Play Diplomatic Chess</button></div>
 <p class="embed-open"><a href="../assets/games/diplomatic-chess/index.html">Open the game full screen</a></p>
 <script>document.querySelector(".game-play .btn").addEventListener("click",e=>{const b=e.currentTarget,f=document.createElement("iframe");f.src=b.dataset.src;f.title="Diplomatic Chess, playable";f.allow="autoplay; fullscreen";b.parentNode.classList.add("on");b.parentNode.replaceChildren(f);f.addEventListener("load",()=>f.focus())})</script>
+<h2>Screenshots</h2><div class="gallery three upright"><figure class="shot"><button aria-label="Enlarge: A game"><img src="../assets/img/chess2/shot-game.webp" width="900" height="1600" alt="A game: Brigadier Holt gives check and says so." loading="lazy"></button><figcaption><b>A game.</b> Brigadier Holt gives check and says so.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: New game"><img src="../assets/img/chess2/shot-opponents.webp" width="900" height="1600" alt="New game: Pick one of the eight opponents, or play a friend." loading="lazy"></button><figcaption><b>New game.</b> Pick one of the eight opponents, or play a friend.</figcaption></figure><figure class="shot"><button aria-label="Enlarge: Your portrait"><img src="../assets/img/chess2/shot-portrait-maker.webp" width="900" height="1600" alt="Your portrait: Hair, hats, glasses and moustaches." loading="lazy"></button><figcaption><b>Your portrait.</b> Hair, hats, glasses and moustaches.</figcaption></figure></div>
 <h2>Mating patterns</h2>
 <p>Three positions that show what the Diplomat changes. Each was checked with the game's own move generator.</p>
-<div class="game-embed doc"><iframe src="../assets/games/chess2-mates.html" title="Diplomatic Chess mating patterns" loading="lazy"></iframe></div>
+<div class="game-embed doc"><iframe src="../assets/games/chess2-mates.html" title="Diplomatic Chess mating patterns" loading="lazy"></iframe></div><script>addEventListener("DOMContentLoaded",()=>{const f=document.querySelector(".game-embed.doc iframe");const fit=()=>{try{const d=f.contentDocument;if(d&&d.body)f.style.height=d.body.scrollHeight+"px"}catch(e){}};f.addEventListener("load",()=>{fit();new ResizeObserver(fit).observe(f.contentDocument.body)});addEventListener("resize",fit);fit()})</script>
 
       
     </article>
